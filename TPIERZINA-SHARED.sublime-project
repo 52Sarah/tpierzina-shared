@@ -14,9 +14,10 @@
 	"folders":
 	[
 		{
-      "name": "DOTFILES",
+      "name": "TPIERZINA-SHARED",
 			"path": ".",
       "folder_exclude_patterns": [
+        ".git",
         "old",
         "dot_git_hooks",
         "dot_subversion",
@@ -25,7 +26,7 @@
 		},
     {
       "name": "~",
-      "path": "~",
+      "path": "/Users/toddp",
       "folder_include_patterns": [".*", ".*/*"],
       "folder_exclude_patterns": [
         ".android", ".ansible",
@@ -33,9 +34,11 @@
         ".bash_sessions",
         ".config/gcloud/virtenv",
         ".cups",
+        ".fontconfig",
         ".gradle",
         // ".gradle/caches", ".gradle/daemon", ".gradle/jdks", ".gradle/native", ".gradle/.tmp", ".gradle/workers", ".gradle/wrapper",
         ".hawtjni",
+        ".iterm2",
         ".m2",
         ".npm",
         ".oh-my-zsh",
@@ -47,26 +50,10 @@
         ".yarn",
         ".zcompcache", ".zsh_sessions"
       ],
-      "file_include_patterns": [
-        ".*/*",
-        "*.sh", "*.bash", "*.zsh",
-        ".alias",
-        ".bash*",
-        ".git*",
-        ".mailmap",
-        ".pwr",
-        ".secrets",
-        ".sh*",
-        ".z*"
-      ],
       "file_exclude_patterns": [
         ".zcompdump*", ".zsh_history"
       ],
     },    
-    {
-      "name": "~/bin",
-      "path": "~/bin",
-    },
     {
       "name": "/etc",
       "path": "/etc",
@@ -78,6 +65,5 @@
         "zsh*"
       ],
     },
-	]
+  ],
 }
-
