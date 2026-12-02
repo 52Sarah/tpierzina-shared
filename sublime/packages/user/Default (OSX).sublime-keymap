@@ -1,0 +1,411 @@
+/********
+  In an effort to familiarize myself with IntelliJ's key mappings, this mapping file
+  attempts to swap out Sublime's elegant mappings for IntelliJ's insanity. Unless otherwise
+  notes, keystrokes are an attempt to match up with Intellij IDEA.
+*/
+[
+  //  DISABLE UNUSED KEYMAPS:
+  {"command":"noop", "keys":["ctrl+d"]},      // delete forward
+
+
+  //  VIEW - NEXT/PREV:             [^]+RIGHT / [^]+LEFT
+  //  - plus default:               [⌘]+[Shift]+] / [⌘]+[Shift]+[
+  //  - plus default:               [⌘]+[⌥]+RIGHT / [⌘]+[⌥]+LEFT
+  { "keys": ["super+shift+["], "command": "prev_view" },
+  { "keys": ["super+shift+]"], "command": "next_view" },
+
+  //  AUTO-INDENT:                  [⌘]+K, [⌘]+I
+  {"keys":["super+k", "super+i"], "command":"reindent", "args":{"single_line":true}},
+
+  //  Sublime's built-in bookmark system.
+  //  This is an iteration atop IntelliJ's scheme, which I've modified there to line up.
+  //  BOOKMARK, TOGGLE:             [⌘]+F3, plus default: [⌘]+F2
+  //  BOOKMARKS, NEXT/PREV:         F3 / [Shift]+F3, plus default: [^]+F2
+  //    
+  {"keys":["super+f3"], "command":"toggle_bookmark", "args":{"type":"toggle_line" }},
+  {"keys":["f3"], "command":"next_bookmark", "args":{"type":"goto_next"}},
+  {"keys":["shift+f3"], "command":"prev_bookmark", "args":{"type":"goto_previous"}},
+  
+  //  COLOR SCHEME:                 [⌥]+F5
+  {"keys":["alt+f5"], "command":"select_color_scheme"},
+
+  //  COMMAND PALETTE:              [⌘]+[Shift]+A
+  //  - plus default:               [⌘]+[Shift]+P
+  {"keys":["super+shift+a"], "command":"show_overlay", "args":{"overlay":"command_palette"}},
+
+  //  FIND/REPLACE IN FILES:        [⌘]+[⌥]+F
+  //  - plus default:               [⌘]+[Shift]+F
+  {"keys":["super+alt+f"], "command":"show_panel", "args":{"panel":"find_in_files"}},
+  //
+  //  FIND, REPLACE:                [⌘]+R
+  {"keys":["super+r"], "command":"show_panel", "args":{"panel":"replace", "reverse":false}},
+  //
+  //  FIND, TOGGLE REGEX:           [⌘]+K, [⌘]+[Shift]+R
+  //  - default [⌘]+[⌥]+R remapped to PROJECT, REFRESH
+  {"keys":["super+k", "super+shift+r"], "command":"toggle_regex", "args":[{"key":"setting.is_widget", "operator":"equal", "operand":true }],},
+  //
+  //  FIND, TOGGLE CS/CI:           [⌘]+K, [⌘]+[Shift]+C
+  //  - default:                    [⌘]+[⌥]+C clobbered by INSERT TO COLUMN
+  {"keys":["super+k", "super+shift+c"], "command":"toggle_case_sensitive", "args":[{"key":"setting.is_widget", "operator":"equal", "operand":true }],},
+  
+  //  FONT SIZE:                    [^]+[Shift]+LESS_THAN, [^]+[Shift]+GREATER_THAN
+  //  - plus default:               [⌘]+PLUS, [⌘]+MINUS
+  { "keys": ["ctrl+shift+."], "command": "increase_font_size" },
+  { "keys": ["ctrl+shift+,"], "command": "decrease_font_size" },
+  
+  //  GOTO DECLARATION:             [⌘]+B
+  //  - plus default:               [⌘]+[⌥]+DOWN
+  {"keys":["super+b"], "command":"goto_definition"},
+  //
+  //  GOTO LINE START/END:          HOME / END
+  //  SELECT TO LINE START/END:     [Shift]+HOME / [Shift]+END
+  //  - plus defaults:
+  //    GOTO START/END:             [⌘]+LEFT / [⌘]+RIGHT
+  //    SELECT TO START/END:        [⌘]+[Shift]+LEFT / [⌘]+[Shift]+RIGHT
+  {"keys":["home"],       "command":"move_to", "args":{"to":"bol"}},
+  {"keys":["end"],        "command":"move_to", "args":{"to":"eol"}},
+  {"keys":["shift+home"], "command":"move_to", "args":{"to":"bol", "extend":true}},
+  {"keys":["shift+end"],  "command":"move_to", "args":{"to":"eol", "extend":true}},
+  //
+  //  GOTO FILE START/END:          [⌘]+HOME / [⌘]+END
+  //  SELECT TO FILE START/END:     [⌘]+[Shift]+HOME / [⌘]+[Shift]+END
+  //  - plus defaults:
+  //    GOTO START/END:             [⌘]+UP / [⌘]+DOWN
+  //    SELECT TO START/END:        [⌘]+[Shift]+UP / [⌘]+[Shift]+DOWN
+  {"keys":["super+home"],       "command":"move_to", "args":{"to":"bof"}},
+  {"keys":["super+end"],        "command":"move_to", "args":{"to":"eof"}},
+  {"keys":["super+shift+home"], "command":"move_to", "args":{"to":"bof", "extend":true}},
+  {"keys":["super+shift+end"],  "command":"move_to", "args":{"to":"eof", "extend":true}},
+  //
+  //  GOTO PREV/NEXT LOC:           [⌘]+[ / [⌘]+]
+  //  - plus defaults:              [⌃]+MINUS / [⌃]+[Shift]+MINUS
+  //  - clobbers default UNINDENT/INDENT
+  {"keys":["super+["], "command":"jump_back"},
+  {"keys":["super+]"], "command":"jump_forward"},
+  //
+  //  GOTO LINE:                    [⌘]+L
+  //  - clobbers default: expand_selection {"to": "line"}
+  {"keys":["super+l"], "command":"show_overlay", "args":{"overlay":"goto", "text":":"}},
+  //
+  //  GOTO SYMBOL:                  [⌘]+[⌥]+O
+  //  - clobbers default: TOGGLE OVERWRITE
+  {"keys":["super+alt+o"], "command":"show_overlay", "args":{"overlay":"goto", "text":"@"}},
+
+  //  HIPPIE COMPLETION:            [⌘]+; or[⌥]+/ or [⌃]+.
+  //  - plus default:               [⌃]+SPACE
+  {"keys":["super+;"], "command":"auto_complete"},
+  {"keys":["alt+/"],  "command":"auto_complete"},
+  {"keys":["ctrl+."], "command":"auto_complete"},
+  {"keys":["ctrl+ "], "command":"auto_complete"},
+
+  //  KEY BINDINGS:                 [⌘]+[⌃]+COMMA
+  {"keys":["super+ctrl+,"], "command":"edit_settings", "args":{"base_file":"${packages}/Default/Default ($platform).sublime-keymap", "default":"[\n\t$0\n]\n"}},
+
+  //  LINE, DELETE:                 [⌘]+BACKSPACE
+  //  - default [⌘]+D remapped to DUPLICATE LINE
+  {"keys":["super+backspace"], "command":"run_macro_file", "args":{"file":"res://Packages/Default/Delete Line.sublime-macro"}},
+  //
+  //  LINE, DUPLICATE:              [⌘]+D
+  //  - plus default:               [⌘]+[Shift]+D
+  {"keys":["super+d"], "command":"duplicate_line"},
+  //
+  //  LINE, MOVE UP/DOWN:           [⌥]+[Shift]+UP / [⌥]+[Shift]+DOWN
+  //  - plus defaults:              [⌘]+[⌃]+UP / [⌘]+[⌃]+DOWN
+  {"keys":["alt+shift+up"],   "command":"swap_line_up"},
+  {"keys":["alt+shift+down"], "command":"swap_line_down"},
+
+  //  LOCAL HISTORY:                [⌘]+K, [⌘]+[Shift]+L
+  {"keys":["super+k", "super+shift+l"], "command":"history_open"},
+
+  //  MULTI-CURSOR:                 [^]+G
+  //  - default [⌘]+D remapped to DELETE LINE
+  {"keys":["ctrl+g"], "command":"find_under_expand"},
+  //
+  //  MULTI-CURSOR SPLIT LINES:     [⌥]+[Shift]+G
+  //  - plus default:               [⌘]+[Shift]+L
+  { "keys": ["alt+shift+g"], "command": "split_selection_into_lines" },
+  //
+  //  MULTI-CURSOR UNSELECT LAST:   [^]+[Shift]+G
+  { "keys": ["ctrl+shift+g"], "command": "soft_undo" },
+  //
+  //  MULTI-CURSOR SKIP:            [⌘]+K, [^]+G
+  //  - default [⌘]+K, [⌘]+D mapped to FILEDIFFS MENU
+  {"keys":["super+k", "ctrl+g"], "command":"find_under_expand_skip"},
+
+
+  //  PROJECT, EDIT:                [⌘]+[⌥]+COMMA
+  {"keys":["super+alt+,"], "command":"open_file", "args": {"file":"${project}"}},
+  //
+  //  PROJECT, REFRESH (FOLDERS):   [⌘]+[⌥]+R
+  //  - clobbers default: TOGGLE REGEX
+  {"keys":["super+alt+r"], "command":"refresh_folder_list"},
+  //
+  //  PROJECT, CLOSE:                [⌘]+K, [⌘]+[Shift]+W
+  {"keys":["super+k", "super+shift+w"], "command":"close_workspace"},
+  //
+  //  PROJECT, OPEN RECENT:                [⌘]+K, [⌘]+[Shift]+O
+  {"keys":["super+k", "super+shift+o"], "command":"prompt_open_project_or_workspace"},
+
+
+  //  REVERT/RELOAD FILE:           [⌘]+[⌃]+R
+  {"keys":["super+ctrl+r"], "command":"revert"},
+
+
+  //  SHOW FILES:                   [⌘]+[Shift]+O
+  //  - plus default:               [⌘]+T, [⌘]+P
+  { "keys": ["super+shift+o"], "command": "show_overlay", "args": {"overlay": "goto", "show_files": true} },
+  
+
+  //  TOGGLE GUTTER:                [⌘]+[⌥]+U
+  {"keys":["super+alt+u"], "command":"toggle_setting", "args":{"setting":"gutter"}},
+  //
+  //  TOGGLE LINE NUMBERS:          [⌘]+[⌥]+L or [⌘]+K, [⌘]+[Shift]+N
+  {"keys":["super+alt+l"],       "command":"toggle_setting", "args":{"setting":"line_numbers"}},
+  {"keys":["super+k", "super+shift+n"], "command":"toggle_setting", "args":{"setting":"line_numbers"}},
+  //
+  //  TOGGLE SIDE BAR:              [⌘]+[⌥]+[ or [⌘]+[⌥]+S or [⌘]+[Shift]+F12
+  //  - plus default:               [⌘]+K, [⌘]+B
+  {"keys":["super+alt+["],  "command":"toggle_side_bar"},
+  {"keys":["super+alt+s"],  "command":"toggle_side_bar"},
+  {"keys":["super+shift+f12"], "command":"toggle_side_bar"},
+  //
+  //  TOGGLE SPELL CHECK::          [⌘]+K, [⌘]+S
+  {"keys":["super+alt+u"], "command":"toggle_setting", "args":{"setting":"gutter"}},
+  //
+  //  TOGGLE WORD WRAP:             [⌘]+[⌥]+Y or [⌘]+K, [⌘]+W
+  {"keys":["super+alt+y"],       "command":"toggle_setting", "args":{"setting":"word_wrap"}},
+  {"keys":["super+k", "super+w"], "command":"toggle_setting", "args":{"setting":"word_wrap"}},
+
+
+  //
+  //  UPPERCASE:                    [⌘]+[Shift]+U
+  //  - plus default:               [⌘]+K, [⌘]+U
+  { "keys": ["super+shift+u"], "command": "upper_case" },
+
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: BRACKET HIGHLIGHTER
+  //
+  //  TOGGLE GLOBAL ENABLE:       [^]+B, [^]+B
+  //  TOGGLE HIGH-VIS:            [^]+B, [^]+[Shift]+B
+  {"keys":["ctrl+b", "ctrl+b"], "command":"bh_toggle_enable"},
+  {"keys":["ctrl+b", "ctrl+shift+b"], "command":"bh_toggle_high_visibility"},
+  //
+  //  JUMP TO MATCHING BRACKET:   [^]+B, [^]+M
+  //  JUMP TO OFFSCREEN BRACKET:  [^]+B, [^]+[Shift]+M
+  {"keys":["ctrl+b", "ctrl+m"], "command":"bh_key", "args":{"plugin":{"args":{"select":"right", "alternate":true}, "command":"bh_modules.bracketselect", "type":["__all__"]}}, "lines":true, "no_outside_adj":null},
+  {"keys":["ctrl+b", "ctrl+shift+m"], "command":"bh_offscreen_popup"},
+
+  //  JUMP TO LEFT BRACKET:       [^]+B, [^]+UP or [^]+B, [^]+LEFT or [^]+B, [^]+L
+  //  JUMP TO RIGHT BRACKET:      [^]+B, [^]+DOWN or [^]+B, [^]+RIGHT or [^]+B, [^]+R
+  {"keys":["ctrl+b", "ctrl+up"],    "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left"}}}},
+  {"keys":["ctrl+b", "ctrl+left"],  "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left"}}}},
+  {"keys":["ctrl+b", "ctrl+l"],     "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left"}}}},
+  {"keys":["ctrl+b", "ctrl+down"],  "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right"}}}},
+  {"keys":["ctrl+b", "ctrl+right"], "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right"}}}},
+  {"keys":["ctrl+b", "ctrl+r"],     "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right"}}}},
+  //
+  //  SELECT TO LEFT BRACKET:     [^]+B, [^]+[Shift]+UP or [^]+B, [^]+[Shift]+LEFT or [^]+B, [^]+[Shift]+L
+  //  SELECT TO RIGHT BRACKET:    [^]+B, [^]+[Shift]+DOWN or [^]+B, [^]+[Shift]+RIGHT or [^]+B, [^]+[Shift]+R
+  {"keys":["ctrl+b", "ctrl+shift+up"],    "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left", "extend":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+left"],  "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left", "extend":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+l"],     "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"left", "extend":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+down"],  "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right", "extend":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+right"], "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right", "extend":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+r"],     "command":"bh_key", "args":{"no_outside_adj":null, "no_block_mode":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"select":"right", "extend":true}}}},
+  //
+  //  SELECT TEXT INCLUDING BRACKETS: [^]+B, [^]+S
+  //  SELECT TEXT BETWEEN BRACKETS:   [^]+B, [^]+[Shift]+S
+  {"keys":["ctrl+b", "ctrl+s"], "command":"bh_key", "args":{"no_outside_adj":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect", "args":{"always_include_brackets":true}}}},
+  {"keys":["ctrl+b", "ctrl+shift+s"], "command":"bh_key", "args":{"no_outside_adj":null, "lines" : true, "plugin":{"type":["__all__"], "command":"bh_modules.bracketselect"}}},
+  //
+  //  WRAP SELECTION WITH BRACKETS:   [^]+B, [^]+W
+  {"keys":["ctrl+b", "ctrl+w"], "command":"wrap_brackets"},
+
+
+  // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: EXTENDED TAB SWITCHER
+  // //
+  // //  LIST FILES IN WINDOW:         [⌃]+TAB
+  // //  - similar to Intellij
+  // //  LIST FILES IN PANE:           [⌃]+[Shift]+TAB
+  // {"keys":["ctrl+tab"], "command":"extended_switcher", "args":{"list_mode":"window"}},
+  // {"keys":["shift+ctrl+tab"], "command":"extended_switcher", "args":{"list_mode":"active_group"}},
+  // //
+  // //  plus plugin defaults:
+  // //  LIST FILES IN WINDOW:       [⌥]+[⌃]+TAB
+  // //  LIST FILES IN PANE:         [⌥]+[⌃]+[Shift]+TAB
+
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: FILE DIFFS
+  //
+  //  DIFF MENU:                    [⌘]+K, [⌘]+D
+  //  - clobbers default: MULTI-CURSOR SKIP
+  {"keys":["super+k", "super+d"], "command":"file_diff_menu"},
+ 
+
+  // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: FILE HISTORY
+  // //
+  // //  OPEN RECENT FILE (PROJECT):   [⌘]+[Shift]+T
+  // //  - clobbers plugin default: OPEN LATEST CLOSED
+  // //
+  // //  plus plugin defaults:
+  // //  OPEN RECENT FILE (GLOBAL):    [⌘]+[⌥]+[Shift]+T
+  // { "keys": ["super+shift+t"],     "command": "open_recently_closed_file"},
+
+
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: FILTER LINES
+  // //
+  // //  KEEP LINES WITH REGEX:        [⌘]+K, [⌘]+F
+  // //  EXCLUDE LINES W REGEX:        [⌘]+K, [⌘]+[Shift]+F
+  // {"keys":["super+k", "super+f"], "command":"prompt_filter_to_lines", "args":{"invert_search":false, "search_type":"regex"}},
+  // {"keys":["super+k", "super+shift+f"], "command":"prompt_filter_to_lines", "args":{"invert_search":true, "search_type":"regex"}},
+  // //
+  // //  plus plugin defaults:
+  // //  - KEEP LINES WITH REGEX:      [⌘]+K, [⌘]+R
+  // //  - KEEP LINES WITH STRING:     [⌘]+K, [⌘]+S
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: GIT GUTTER
+  //
+  //  NEXT/PREV CHANGE:             F7 / [Shift]+F7
+  //  REVERT CHANGE:                [⌘]+[⌥]+F7
+  //  DIFF POPUP:                   [^]+F7
+  {"keys":["f7"], "command":"git_gutter_next_change"},
+  {"keys":["shift+f7"], "command":"git_gutter_prev_change"},
+  {"keys":["super+alt+f7"], "command":"git_gutter_revert_change"},
+  {"keys":["ctrl+f7"], "command":"git_gutter_diff_popup"},
+  //
+  //  and plugin defaults:
+  //  - COPY FROM COMMIT:           [⌘]+[Shift]+C
+  //  - NEXT/PREV CHANGE:           [⌘]+[⌥]+[Shift]+J / [⌘]+[⌥]+[Shift]+K
+  //  - REVERT CHANGE:              [⌘]+[⌥]+[Shift]+Z
+  //  - BLAME:                      [⌘]+[⌥]+[Shift]+C, [⌘]+B
+  //  - DIFF POPUP:                 [⌘]+[⌥]+[Shift]+C, [⌘]+D
+  //  - SHOW COMPARE:               [⌘]+[⌥]+[Shift]+C, V
+  //  - COMPARE HEAD:               [⌘]+[⌥]+[Shift]+C, H
+  //  - COMPARE ORIGIN:             [⌘]+[⌥]+[Shift]+C, O
+  //  - COMPARE COMMIT:             [⌘]+[⌥]+[Shift]+C, C
+  //  - COMPARE FILE COMMIT:        [⌘]+[⌥]+[Shift]+C, F
+  //  - COMPARE BRANCH:             [⌘]+[⌥]+[Shift]+C, B
+  //  - COMPARE TAG:                [⌘]+[⌥]+[Shift]+C, T
+
+  // // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: INSERT TO COLUMN
+  // //
+  // //  INSERT TO COLUMN:             [⌘]+K, [⌘]+C
+  // //  - clobbers default:           toggle search cvase
+  // {"keys":["super+k", "super+c"], "command":"insert_to_column"},
+ 
+  // // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: LOCAL HISTORY
+  // //
+  // //  OPEN LOCAL HISTORY MENU:      [⌘]+K, [⌘]+H
+  // {"keys":["super+k", "super+h"], "command":"history_menu"},
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: MARKDOWN PREVIEW
+  //
+  //  PREVIEW IN BROWSER:           [⌘]+F12
+  {"keys":["super+f12"], "command":"markdown_preview_select", "args":{"target":"browser"}},
+
+  // // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: OPEN
+  // //
+  // //  plugin default:
+  // //  - OPEN/BROWSE FILES:          [⌘]+[Shift]+O
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: ORIGAMI
+  //
+  //  plugin defaults:
+  //  - FOCUS ON PANE ABOVE:        [⌘]+K, UP             | DOWN | LEFT | RIGHT
+  //  - MOVE FILE TO PANE ABOVE:    [⌘]+K, [Shift]+UP     | DOWN | LEFT | RIGHT
+  //  - CLONE FILE TO PANE ABOVE:   [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
+  //  - CREATE PANE ABOVE:          [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
+  //  - DESTROY PANE ABOVE:         [⌘]+K, [⌥]+[Shift]+UP | DOWN | LEFT | RIGHT
+  //  - CREATE PANE ABOVE:          [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
+  //
+  //  disable noisy, never used plugin defaults:
+  {"command":"noop", "keys":["super+k", "super+alt+up"]},
+  {"command":"noop", "keys":["super+k", "super+alt+right"]},
+  {"command":"noop", "keys":["super+k", "super+alt+down"]},
+  {"command":"noop", "keys":["super+k", "super+alt+left"]},
+
+  // // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: PREFERENCES HELPER
+  // //
+  // //  plugin defaults:
+  // //  - LIST SETTING FILES:         [⌘]+[Shift]+COMMA
+  // //  - FILL SETTING WITH DEFAULTS: [⌘]+[Shift]+SEMICOLON
+  // //  - TOGGLE DEFAULT/USER PREFS:  [⌘]+[⌥]+UP
+
+  // Enabled for Accertify, Oct 2023.
+  ////////////////////////////////////////////////////////////
+  //  plugin: PRETTY JSON
+  //
+  //  plugin defaults:
+  //  - JSON query with jq:         [⌘]+K, [⌘]+J
+  //
+  //  clobbers unfold_all, [⌘]+K, [⌘]+J
+  {"command":"jq_pretty_json", "keys":["super+k", "super+j"]},
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: SIDEBAR ENHANCEMENTS
+  //
+  //  FILE, MOVE:                   F6
+  //  - clobbers default: TOGGLE SPELL CHECK
+  {"keys":["f6"], "command":"side_bar_move"},
+  //
+  //  FILE, DUPLICATE:              F5
+  //  - clobbers default: SORT
+  {"keys":["f5"], "command":"side_bar_duplicate"},
+  //
+  //  FILE, RENAME:                 [Shift]+F6
+  {"keys":["shift+f6"], "command":"side_bar_rename"},
+  //
+  //  FIND IN PATHS:                [⌥]+O
+  {"keys":["alt+o"], "id":"side-bar-find-files", "command":"side_bar_find_files_path_containing"},
+  //
+  //  plugin defaults:
+  //  - OPEN IN BROWSER:            F12
+  {"keys":["f12"], "command":"side_bar_open_in_browser", "args":{"browser":"chrome"}},
+
+  // // Disabled for Accertify, Jan 2023.
+  // ////////////////////////////////////////////////////////////
+  // //  plugin: TEXT PASTRY
+  // //
+  // //  plugin defaults:
+  // //  - SHOW MENU:                  [⌘]+[⌥]+T
+  // //  - SHOW COMMAND LINE:          [⌘]+[⌥]+N
+  // //  - REDO:                       [⌘]+[⌥]+B     
+  // //  default key definitions:
+  // //   {"keys":["super+alt+t"], "command":"text_pastry_show_menu" },
+  // //   {"keys":["super+alt+n"], "command":"text_pastry_show_command_line", "args":{"text":"" } },
+  // //   {"keys":["super+alt+b"], "command":"text_pastry_redo" },
+  // //
+]
+
+//  ECLIPSE
+//
+// eclipse doesn't have an actual "find next instance of last search", but rather [⌘]+G finds next instance of
+// selected text. Its [⌘]+OPTION+G is "find all text in workspace". To emulate this as closely as possible, we would
+// swap [⌘]+G and [⌘]+OPTION+G to be FIND-UNDER and FIND-NEXT; but we won't because Sublime's native behavior matches
+//  Intellij.
+//
+// //  FIND UNDER: [⌘]+G
+// //  - sublime default: find_next
+// , {"keys":["super+g"], "command":"find_under"}
+
+// //  FIND NEXT: [⌘]+[⌥]+G
+// //  - sublime default: find_under
+// , {"keys":["super+alt+g"], "command":"find_next"}
