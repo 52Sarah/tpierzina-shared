@@ -87,7 +87,7 @@
   abbrev = 8
   #! commentChar = #
   editor = subl
-  excludesFile = ~/.gitignore
+  #! excludesFile = ~/.config/git/ignore
   hooksPath = ~/.git_hooks
   pager = less
   whitespace = -trailing-space,tab-in-indent,tabwidth=2

@@ -1,0 +1,8 @@
+Package Control.user-ca-bundle
+*.cache
+*.sublime-package
+*.sublime-package.zip
+*.tmTheme.chback
+
+packages/user/FileHistory_*.json
+
