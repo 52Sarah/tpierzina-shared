@@ -106,4 +106,7 @@
 	"update_check": true,
 	"index_files": false,
 	/*"font_size": 14,*/
+	"file_icon_theme":
+	[
+	],
 }
