@@ -1,0 +1,162 @@
+APPLE MUSIC NOTES
+
+🍏80s-hits
+🍏artist-essntls
+🍏classic-rock-deep-cuts
+🍏classical-essntls
+🍏decade-genre-essntls
+🍏focus-productivity
+🍏focus-wfh
+🍏genre-essntls
+🍏inspirational-essntls
+🍏laurel-canyon-essntls
+🍏movies-essntls
+🍏open-road-rockers-essntls
+🍏power-ballads-essntls
+🍏rock-spatial-audio
+🍏sing-along-essntls
+🍏wrecking-crew-essntls
+
+a.2022
+
+🍏📅-2015
+🍏📅-2016
+🍏📅-2017
+🍏📅-2018
+🍏📅-2019
+🍏📅-2020
+🍏📅-2021
+🍏📅-2022
+
+a.1987 🍏📅-2015 🍏📅-2016 🍏80s-hits
+
+a.2019 🍏📅-2019 🍏artist-essntls
+
+a.2021 🍏artist-essntls 🍏genre-essntls
+a.2021 🍏artist-essntls 🍏genre-essntls 🍏sing-along-essntls 🍏📅-2021 🍏📅-2022
+
+a.2022 💿 🍏power-ballads-essntls 🍏genre-essntls 🍏power-ballads-essntls
+a.2022 🍏60s-summer-hits 🍏artist-essntls 🍏genre-essntls 🍏open-road-rockers-essntls
+a.2022 🍏60s-summer-hits 🍏genre-essntls
+a.2022 🍏80s-hits 🍏artist-essntls
+a.2022 🍏80s-hits 🍏heartland-rock-essntls
+a.2022 🍏80s-hits 🍏genre-essntls 🍏rock-spatial-audio
+a.2022 🍏80s-hits 🍏movies-essntls
+a.2022 🍏artist-essntls 🍏decade-genre-essntls
+a.2022 🍏artist-essntls 🍏focus-wfh 🍏rock-spatial-audio
+a.2022 🍏artist-essntls 🍏genre-essntls
+a.2022 🍏artist-essntls 🍏movies-essntls
+a.2022 🍏artist-essntls 🍏laurel-canyon-essntls
+a.2022 🍏artist-essntls 🍏sing-along-essntls
+a.2022 🍏classical-essntls
+a.2022 🍏genre-essntls 🍏movie-essntls
+a.2022 🍏genre-essntls 🍏rock-spatial-audio
+a.2022 🍏📅-2018 🍏artist-essntls 🍏movies-essntls
+a.2022 🍏📅-2020 🍏📅-2021 🍏80s-hits 🍏inspirational-essntls 🍏sing-along-essntls
+a.2022 🍏📅-2021 🍏📅-2022
+
+#album                💿
+
+#piano-only           🎹-only
+#piano-mostly         🎹-mostly
+#piano-vocal          🎹🎙
+#instrumental
+
+#running              🏃🏻‍♂️
+#running-race         🏃🏻‍♂️🏁
+#no-running
+
+#karaoke              🎤
+#classical-favorites  🎻👍🏻
+#guilty
+
+#orig, #dupe, #not-du[pe]
+
+* #cole               recommended by cole
+* #not-in-<playlist-name-lowercase>, e.g. #not-in-class-of-88
+* #to-try             albums to listen to, then decide
+
+## all comments as of 10/28/22
+
+#album
+#dupe
+#for-ellie-2021-08
+#guilty
+#instrumental
+#karaoke
+#not-88
+#not-dupe
+#not-work
+#orig
+#piano-only
+#piano-vocal
+#symphonic
+#work
+a.2011
+a.2013
+a.2014
+a.2015
+a.2016
+a.2017
+a.2018
+a.2019
+a.2020
+a.2021
+a.2022
+🍏70s-love-songs
+🍏70s-singer-songwriter
+🍏70s-soft-rock
+🍏80s-esntls
+🍏christmas
+🍏classic-rock
+🍏easy-hits
+🍏get-up
+🍏get-up-2021-08
+🍏modern-broadway-esntls
+🍏solid-gold-hits
+🍏★
+🍏☆
+🍏👍🏻
+🍏👍🏻2021
+🍏👍🏻2021-06
+🍏👍🏻2021-07
+🍏👍🏻2021-08
+🍏📅-2012
+🍏📅-2022
+🍏📅-2015
+🍏📅-2016
+🍏📅-2017
+🍏📅-2018
+🍏📅-2019
+🍏📅-2020
+🍏📅-2021
+🏃🏻‍♂️
+🏃🏻‍♂️race
+
+
+## Pop/Rock genre strategy
+  * Classical Pop
+  * Bar Band
+  * Early Pop/Rock
+  * Singer/Songwriter
+  * Soft Rock
+  * Latin Rock
+  * Southern Rock
+  * Blues-Rock
+  * Arena Rock
+  * Album Rock
+  * Alternative Pop/Rock
+  * Alternative/Indie Rock
+  * Indie Rock
+  * Alternative
+  * Pop
+  * Pop/Rock
+
+## other genres
+  * Motown
+  * Soul
+  * R&B
+
+  * Country-Pop
+  * Country
+
