@@ -263,7 +263,7 @@ file-mtime() {
     local elem="$1" && shift
     local elements="$PATH"
     if [[ -z "$elements" ]]; then
-      export PATH="$elem"
+      export $path_var="$elem"
       return 0
     elif [[ "$elements" = "$elem" ]]; then
       return 0
@@ -351,7 +351,7 @@ file-mtime() {
       if is-zsh; then
         typeset -m $name
       else
-        eval $(echo vars="\${!$name}")
+        eval "$(echo vars="\${!$name}")"
         for var in $vars; do
           value="${!var}"
           echo "$var=${!var}"

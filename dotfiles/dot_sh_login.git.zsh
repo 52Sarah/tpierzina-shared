@@ -221,7 +221,7 @@ if [[ "$(.dot-ok-to-skip ~/.sh_login.git)" != 'true' ]]; then
           ((f1)) && f1= || printf '\n'
           [[ ! -e "$d" ]] && echo-error "g-pulld: folder does not exist; aborting" && return 1
           [[ ! -e "$d/.git" ]] && echo-error "g-pulld: folder is not a git repo; bypassing $d" && continue
-          cd "$d"
+          cd "$d" || return 1
           printf '== %s %s\n' "$d" "$(git branch --show-current)"
           eval-quiet git pull --ff-only
           cd ..

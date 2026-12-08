@@ -2,7 +2,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
-    password: test123
+    password: test #123
   jpa:
     show-sql: true
     properties:

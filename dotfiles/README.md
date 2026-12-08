@@ -137,7 +137,7 @@ No references to tick logging in this file.
   - defines following shell functions:
       - echo-status, echo-unescape, echo-variables, echo-glob
       - du-dir (uses `find` to better control `du`)
-      - array/lines functions: join-array, uniq-array, join-lines, splt-lines
+      - array/lines functions: join-array, uniq-array, join-lines, split-lines
       - path-list
       - string helpers: ends-with, starts-with, trim, rtrim, ltrim, upper, lower
       - path helpers: tilde-compress, tilde-expand, home-compress, home-expand

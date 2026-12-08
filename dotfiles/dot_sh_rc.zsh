@@ -84,6 +84,10 @@ source ~/.sh_bootstrap
     path-prepend "$brew_bin"
     .tick-sh-rc "... prepended $brew_bin to PATH"
 
+    # Some VPNs or firewalls block some core-homebrew downloading.
+    export HOMEBREW_NO_INSTALL_FROM_API=1
+    export HOMEBREW_NO_AUTO_UPDATE=1
+
     local openssl_home="$HOMEBREW_PREFIX/opt/openssl@3"
     if [[ -e "$openssl_home" ]]; then
       path-prepend "$openssl_home/bin"
@@ -101,6 +105,14 @@ source ~/.sh_bootstrap
     export SDKMAN_DIR="$HOME/.sdkman"
     source "$SDKMAN_DIR/bin/sdkman-init.sh"
     .tick-sh-rc '... initialized SDKMAN'
+  fi
+
+  #
+  ### direnv (.envrc files)
+  #
+  if [[ -x "$(command -v direnv)" ]]; then
+    eval "$(direnv hook $SHELL)"
+    .tick-sh-rc '... initialized direnv'
   fi
 
   # Make key env vars available to UI apps, esp. IntelliJ

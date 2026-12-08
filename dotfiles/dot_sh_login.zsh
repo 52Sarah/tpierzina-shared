@@ -48,7 +48,7 @@ source ~/.sh_bootstrap
   export EDITOR=vi
   #
   # Note: CLICOLOR_FORCE has an adverse interaction with a few tools.
-  export CLICOLOR=1 CLICOLOR_FORCE=1
+  export CLICOLOR=1 CLICOLOR_FORCE=
 
   #
   ### 'less' setup
@@ -116,6 +116,27 @@ source ~/.sh_bootstrap
     && eval-quiet git co - \
     && eval-quiet git rebase main \
     && eval-quiet git log -n 5
+  }
+  #
+  git-update-mains() {
+    local repos="${@:-.}"
+    for repo in $repos; do
+      if [[ ! -d "$repo" ]]; then
+        echo-error "git-update-mains: $repo does not exist"
+        continue
+      fi
+      pushd "$repo" || return 1
+      if [[ "$(git branch --show-current)" != "main" ]]; then
+        echo-error "git-update-mains: $repo is not on main branch"
+        continue
+      fi
+      eval-quiet git fetch \
+        && eval-quiet git pull --ff-only --progress \
+        && eval-quiet git utimes \
+        && eval-quiet git log -n 1 \
+        || echo-error "git-update-mains: $repo failed to update"
+      popd 2>/dev/null || return
+    done
   }
   #
   alias gl='eval-quiet git log -n 5'
@@ -196,7 +217,7 @@ source ~/.sh_bootstrap
     .tick-sh-login '[skip] pg: brew command not installed'
   else
     .setup-pg() {
-      export HOMEBREW_POSTGRESQL_SERVICE='postgresql@17'
+      export HOMEBREW_POSTGRESQL_SERVICE=$(basename "$(ls -1d --color=never $HOMEBREW_CELLAR/postgresql* | tail -n 1)")
       if [[ ! -e "$HOMEBREW_PREFIX/Cellar/$HOMEBREW_POSTGRESQL_SERVICE" ]]; then
         .tick-sh-login "[skip] .setup-pg, invalid HOMEBREW_POSTGRESQL_SERVICE=$HOMEBREW_POSTGRESQL_SERVICE"
         return 1
