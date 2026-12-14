@@ -1,4 +1,3 @@
-# MapR needs java 11+, but acc code is currently at 8.0
 sdkman_auto_env=true
 sdkman_auto_update=false
 sdkman_selfupdate_feature=false

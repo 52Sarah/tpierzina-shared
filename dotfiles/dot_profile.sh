@@ -27,8 +27,9 @@ source ~/.sh_bootstrap
   .tick-and-source .tick-profile ~/.bash_profile
 
 
-  # Insert initialization here.
-  .tick-profile "... nothing to initialize in ~/$dot_fname"
+  #
+  # Insert Bash-specific ~/.profile initialization here.
+  #
 
   
   .dot-source-extra-files $dot_fname

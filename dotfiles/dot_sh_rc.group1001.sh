@@ -1,4 +1,4 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
 .sh-rc-group1001-wrapper() {
   local dot_fname='.sh_rc.group1001'
@@ -155,4 +155,3 @@
   .tick-sh-rc-group1001 "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }
 .sh-rc-group1001-wrapper && unset -f .sh-rc-group1001-wrapper
-

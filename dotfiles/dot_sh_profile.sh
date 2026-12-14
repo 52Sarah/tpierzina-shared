@@ -1,8 +1,10 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
-# Shell-agnostic definitions for login shells, executed before .bashrc/.zshrc.
-# Functions defined here should depend only on ~/.sh_bootstrap.
-#
+# Shell-agnostic definitions for login shells.
+# - only ever sourced from top of .zprofile or .bash_profile
+# - executed before .bashrc/.zshrc
+# - functions defined here should depend only on ~/.sh_bootstrap (sourced by caller)
+
 # At startup, Zsh reads, in order, from:
 #   1. ~/.zshenv
 #   2. ~/.zprofile for login shells
@@ -16,8 +18,6 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
-source ~/.sh_bootstrap
-
 sh-profile-wrapper() {
   local dot_fname='.sh_profile'
 
@@ -28,13 +28,13 @@ sh-profile-wrapper() {
     eval-quiet source ~/.sh_profile
   }
 
-  export _TICK_INDENT=
   .tick-sh-profile() { .tick -s ".sh_profile" "$SHELL \$\$=$$ $@"; }
   .tick-start-line .tick-sh-profile $dot_fname
 
 
-  # Insert initialization here.
-  .tick-sh-profile "... nothing to initialize in ~/$dot_fname"
+  #
+  # Insert shell-agnostic initialization here.
+  #
 
 
   .dot-source-extra-files $dot_fname
@@ -42,5 +42,5 @@ sh-profile-wrapper() {
 
   .tick-sh-profile "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }
-sh-profile-wrapper $@
-unset -f sh-profile-wrapper .tick-sh-profile
+sh-profile-wrapper
+unset -f sh-profile-wrapper

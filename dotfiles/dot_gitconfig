@@ -1,3 +1,5 @@
+# Settings with the line prefix '#!' are showing the default value.
+
 [alias]
 
   # -C - detect copied lines, even from other files in the same commit
@@ -17,21 +19,21 @@
   br2 = branch --list --ignore-case --sort=-committerdate --column=never --format="%(if)%(HEAD)%(then)%(color:magenta)*%(else)%(color:yellow)\\ %(end)%(objectname:short)\\ \\ %(if)%(HEAD)%(then)%(color:magenta)%(else)%(color:reset)%(end)%(align:14,left)%(committerdate:format:%D\\ %H:%M)%(end)\\ \\ %(align:20,left)%(authorname)%(end)\\ %(align:60,left)%(if)%(HEAD)%(then)%(color:reset)%(else)%(if:equals=refs/remotes)%(refname:rstrip=-2)%(then)%(color:cyan)%(else)%(color:reset)%(end)%(end)%(refname:short)%(color:cyan)%(if)%(upstream)%(then)\\ %(upstream:track)%(end)%(color:reset)%(end)\\ %(contents:subject)"
   br3 = br2
 
-  co =    checkout
-  co-d =  checkout develop
-  co-m =  checkout main
+  co =  checkout
+  cod = checkout develop
+  com = checkout main
 
   cp = cherry-pick --edit
   
-  d =   diff
+  df =  diff
   ds =  diff --stat-graph-width=20
   dss = diff --shortstat
   dds = diff --dirstat
   
   dt =  difftool --dir-diff
 
-  fet =   fetch --progress --verbose
-  fett =  fetch --progress --verbose --tags
+  fet   = fetch --progress --verbose
+  fett  = fetch --progress --verbose --tags
 
   # log format directives:
   #   %C    bold | red/cyan/... | reset
@@ -49,8 +51,8 @@
 
   pushup = push --set-upstream origin HEAD
 
-  rab = rebase --abort
-  rco = rebase --continue
+  rb-ab = rebase --abort
+  rb-co = rebase --continue
 
   st =  status --short
   st1 = status --column=dense --no-show-stash
@@ -86,12 +88,19 @@
 [core]
   abbrev = 8
   #! commentChar = #
-  editor = subl
+  editor = vim
   #! excludesFile = ~/.config/git/ignore
-  hooksPath = ~/.git_hooks
+  #! hooksPath = ~/.config/git/hooks
   pager = less
+
+  # whitespace options (- prefix negates):
+  # - space-before-tab [Default: Yes]
+  # - indent-with-non-tab [Default: No]
+  # - cr-at-eol [Default: No]
+  # - trailing-space
+  # - tab-in-indent
+  # - tabwidth=n
   whitespace = -trailing-space,tab-in-indent,tabwidth=2
-  # whitespace defaults: space-before-tab, -indent-with-non-tab, -cr-at-eol
 
 # See: https://git-scm.com/docs/git-config#Documentation/git-config.txt-diffdirstat  
 #   .dirstat parameters: files|CHANGES|lines, cumulative|NONCUMULATIVE, 3 (cutoff %)
@@ -126,9 +135,6 @@
   follow = true
   #! mailmap = true
 
-[mailmap]
-  file = ~/.mailmap
-
 [merge]
   #! autoStash = false
   directoryRenames = true  # default: conflict
@@ -147,6 +153,12 @@
   rebase = true
 
 [push]
+  # Possible values for push.default:
+  # - nothing
+  # - current
+  # - upstream
+  # - simple (default)
+  # - matching
   #! default = simple  # upstream unless name is different
   useForceIfIncludes = true  # minimize explicit forces
 
@@ -188,9 +200,10 @@
   path = .gitconfig__colors
 
 
-### Group 1001 specifics
-
 [user]
   name = Todd Pierzina
   email = todd.pierzina@gmail.com
 
+
+[credential "https://github.com"]
+  helper = !/opt/homebrew/bin/gh auth git-credential

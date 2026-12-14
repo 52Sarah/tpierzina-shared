@@ -1,4 +1,4 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
 # If .tick-enabled(), .tick logs to ~/.tick.log.
 # Then it also echoes to stdout/stderr if .tick.stdout/err-enabled()
@@ -86,9 +86,9 @@
 .tick-and-source() {
   [[ -z "$2" ]] && echo-error "usage: .tick-and-source tick_fn sh_file"
   local tick_fn="$1" sh_file="$2"
-  if [[ -e $sh_file ]]; then
+  if [[ -e "$sh_file" ]]; then
     $tick_fn " ... reading $sh_file"
-    source $sh_file
+    source "$sh_file"
     $tick_fn " ... done reading $sh_file"
   fi
 }

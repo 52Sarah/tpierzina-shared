@@ -25,11 +25,11 @@ source ~/.sh_bootstrap
   .tick-start-line .tick-zshrc $dot_fname
 
   .tick-and-source .tick-zshrc ~/.sh_rc
-  
-  # Insert initialization here.
-  .tick-zshrc "... nothing to initialize in ~/$dot_fname"
 
-  
+  #
+  # Insert Zsh-specific initialization here.
+  #
+
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 

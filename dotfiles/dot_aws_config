@@ -6,6 +6,6 @@ retry_mode = standard
 output = yaml
 
 
-[profile pwr-base]
+[profile PROFILE-NAME]
 region = us-west-2
 output = json

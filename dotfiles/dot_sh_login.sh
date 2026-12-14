@@ -1,11 +1,10 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
-# Shell-agnostic definitions for login shells, invoked after .zshrc/.bashrc.
-# - functions and aliases
-# - read ~/.secrets
-# - augment PATH with ~/bin and/or ~/.local/bin
-# - tools requiring initialization (e.g., SnowSQL or SDKMAN)
-# Functions defined here should depend only on ~/.sh_bootstrap.
+# Shell-agnostic definitions for login shells.
+# - only ever sourced from top of .zlogin or .bash_login
+# - definitions should depend only on ~/.sh_bootstrap (sourced by caller)
+# - define functions and aliases
+# - tools that expect to be initialized in .zlogin or .bash_login
 
 # At startup, Zsh reads, in order, from:
 #   1. ~/.zshenv
@@ -19,8 +18,6 @@
 #   * interactive shells: ~/.bashrc
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
-
-source ~/.sh_bootstrap
 
 .sh-login-wrapper() {
   local dot_fname='.sh_login'
@@ -48,7 +45,7 @@ source ~/.sh_bootstrap
   export EDITOR=vi
   #
   # Note: CLICOLOR_FORCE has an adverse interaction with a few tools.
-  export CLICOLOR=1 CLICOLOR_FORCE=
+  export CLICOLOR=1 CLICOLOR_FORCE=1
 
   #
   ### 'less' setup
@@ -71,16 +68,6 @@ source ~/.sh_bootstrap
   # -X, --no-init             Do not clear screen when loading
   export LESS='--shift=.33 --SEARCH-SKIP --quit-if-one --status-column --LONG-PR --quit-at-eof --raw --squeeze --HILITE-UNREAD --no-init'
   export LESSEDIT='subl --new-window --wait --stay %f\:%lm'
-
-  #
-  ### 'ack' helpers
-  #
-  if is-command ack; then
-    alias ack-help-types='eval-quiet ack --help-types'
-    alias ack-java='ack --type=java' ackj='ack-java'
-    alias ack-kotlin='ack --type=kotlin' ackk='ack-kotlin'
-    alias ack-mutation='ack --type=mutation'
-  fi
 
   #
   ### GIT (basic aliases and functions)
@@ -118,27 +105,6 @@ source ~/.sh_bootstrap
     && eval-quiet git log -n 5
   }
   #
-  git-update-mains() {
-    local repos="${@:-.}"
-    for repo in $repos; do
-      if [[ ! -d "$repo" ]]; then
-        echo-error "git-update-mains: $repo does not exist"
-        continue
-      fi
-      pushd "$repo" || return 1
-      if [[ "$(git branch --show-current)" != "main" ]]; then
-        echo-error "git-update-mains: $repo is not on main branch"
-        continue
-      fi
-      eval-quiet git fetch \
-        && eval-quiet git pull --ff-only --progress \
-        && eval-quiet git utimes \
-        && eval-quiet git log -n 1 \
-        || echo-error "git-update-mains: $repo failed to update"
-      popd 2>/dev/null || return
-    done
-  }
-  #
   alias gl='eval-quiet git log -n 5'
   alias glo='eval-quiet git log1 -n 5'
   alias glog='eval-quiet git log2 -n 5'
@@ -169,111 +135,14 @@ source ~/.sh_bootstrap
   alias gstatu='eval-quiet git st3'
 
   #
-  ### JENV
+  ### IntelliJ IDEA
   #
-  if is-command jenv; then
-    .setup-java-jenv() {
-      .tick-sh-login '[start] .setup-java-jenv'
-
-      if is-zsh && [[ "$(whence -w jenv)" == "jenv: function" ]]; then
-        .tick-sh-login 'jenv already initialized'
-      elif ! is-zsh && [[ "$(type -t)" == "function" ]]; then
-        .tick-sh-login 'jenv already initialized'
-      else
-        .tick-sh-login '... initializing jenv'
-        eval "$(jenv init --no-rehash -)"
-        path-prepend "$HOME/.jenv/bin"
-        .tick-sh-login "... initialized jenv"
-      fi
-      # .tick-sh-login -e 'echo "... using $(jenv --version)"'
-      # .tick-sh-login -e 'echo "... using java $(jenv version)"'
-      # .tick-sh-login -e 'echo "... $ which javac: $(2>&1 which javac)"'
-      # .tick-sh-login -e 'echo "... $ javac -version: $(2>&1 javac -version)"'
-      
-      local jenv_javahome="$(jenv javahome)"
-      if [[ -z "$jenv_javahome" ]]; then
-        .tick-sh-login "jenv reports a blank JAVA_HOME"
-      elif [[ ! -d "$jenv_javahome" ]]; then
-        .tick-sh-login "jenv reports a non-directory JAVA_HOME: $jenv_javahome"
-      elif [[ ! -d "$jenv_javahome/bin" ]]; then
-        .tick-sh-login "jenv non-directory JAVA_HOME/bin: $jenv_javahome/bin"
-      else
-        export JAVA_HOME="$jenv_javahome"
-      fi
-
-      .tick-sh-login -e "tilde [end] .setup-java-jenv, JAVA_HOME=[$JAVA_HOME], PATH=$PATH"
-    }
-    .setup-java-jenv
-  fi
-
+  # Use `idea` as a command-line launcher for IntelliJ IDEA
+  path-append '/Applications/IntelliJ IDEA.app/Contents/MacOS'
   #
-  ### POSTGRESQL (via HOMEBREW)
-  #
-  if ((_DOT_SKIP_POSTGRES_SETUP)); then
-    .tick-sh-login '[skip] pg: _DOT_SKIP_POSTGRES_SETUP'
-  elif [[ -z "$HOMEBREW_PREFIX" ]]; then
-    .tick-sh-login '[skip] pg: HOMEBREW_PREFIX not defined'
-  elif ! is-command brew; then
-    .tick-sh-login '[skip] pg: brew command not installed'
-  else
-    .setup-pg() {
-      export HOMEBREW_POSTGRESQL_SERVICE=$(basename "$(ls -1d --color=never $HOMEBREW_CELLAR/postgresql* | tail -n 1)")
-      if [[ ! -e "$HOMEBREW_PREFIX/Cellar/$HOMEBREW_POSTGRESQL_SERVICE" ]]; then
-        .tick-sh-login "[skip] .setup-pg, invalid HOMEBREW_POSTGRESQL_SERVICE=$HOMEBREW_POSTGRESQL_SERVICE"
-        return 1
-      fi
-      alias pg-restart='eval-quiet brew services restart $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-start='eval-quiet brew services start $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-stop='eval-quiet brew services stop $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-info='eval-quiet brew services info -v $HOMEBREW_POSTGRESQL_SERVICE'
-    }
-   .setup-pg
-  fi  
-
-  #
-  ### SCHEMASPY
-  #
-  if [[ -f "$HOME/lib/schemaspy.jar" ]]; then
-    schemaspy() {
-      local driver_path="$HOME/lib"
-      local spy_output="schemaspy-out"
-      while [[ "$1" =~ -[a-z] ]]; do case "$1" in
-        -dp|--driver-path)    driver_path="$2"; shift 2;;
-        -o|--outputDirectory) spy_output="$2"; shift 2;;
-        *) break;;
-      esac; done
-      eval-quiet java -jar "$HOME/lib/schemaspy.jar" \
-        -cat '%' \
-        -dp "$driver_path" \
-        -o  "$spy_output" \
-        -noviews -noimplied -nopages -maxdet 9999 \
-        $@
-    }
-    .tick-sh-login 'schemaspy command defined'
-  fi
-
-  #
-  ### PIPENV
-  #
-  if is-command pipenv; then
-    export PIPENV_SHELL="$SHELL"
-    .tick-sh-login "pipenv: set PIPENV_SHELL=$PIPENV_SHELL"
-  fi
-
-  #
-  ### RANCHER DESKTOP
-  #
-  .setup-rancher-desktop() {
-    if ((_DOT_SKIP_RANCHER_DESKTOP_SETUP)); then
-      return 1
-    elif [[ ! -d ~/.rd/bin ]]; then
-      return 1
-    else
-      path-apppend "$HOME/.rd/bin"
-      .tick-sh-login 'Rancher Desktop: appended ~/.rd/bin to PATH'
-    fi
-  }
-  .setup-rancher-desktop
+  # Make key env vars available to UI apps, esp. IntelliJ
+  launchctl setenv PATH "$PATH"
+  launchctl setenv JAVA_HOME "$JAVA_HOME"
 
 
   .dot-source-extra-files $dot_fname

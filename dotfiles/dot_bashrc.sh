@@ -49,4 +49,4 @@ source ~/.sh_bootstrap
 
   .tick-bashrc "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }
-.bashrc-wrapper && unset -f .bashrc-wrapper .tick-bashrc
+.bashrc-wrapper && unset -f .bashrc-wrapper
