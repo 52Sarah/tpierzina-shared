@@ -154,12 +154,12 @@
 
 [push]
   # Possible values for push.default:
-  # - nothing
-  # - current
-  # - upstream
-  # - simple (default)
-  # - matching
-  #! default = simple  # upstream unless name is different
+  # - nothing   push nothing unless branch and remote explicitly named (e.g., git push origin main)
+  # - current   push to remote branch with same name, creating it if needed
+  # - upstream  push to configured upstream branch
+  # - simple    (default) upstream unless name is different
+  # - matching  push all branches with matching local/remote branch names
+  default = current
   useForceIfIncludes = true  # minimize explicit forces
 
 [rebase]
