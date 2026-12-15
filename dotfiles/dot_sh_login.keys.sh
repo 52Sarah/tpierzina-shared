@@ -1,20 +1,7 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 
 # Shell-agnostic functions for managing macOS applicatioon shortcut keys.
 .sh-login-keys-wrapper() {
-  local dot_fname='.sh_login.keys'
-
-  # Do not execute scripts if they have already been run this session and are not modified since.
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-sh-login-keys() {
-    .dot-reset-mtimes
-    eval-quiet source ~/$dot_fname
-  }
-
-  .tick-sh-login-keys() { .tick -s $dot_fname "$SHELL \$\$=$$ $@"; }
-  .tick-start-line .tick-sh-login-keys $dot_fname
-
 
   function keys() {
     local USAGE="usage: keys [--list] or keys --add domain key_string"
@@ -59,7 +46,5 @@
     echo "keys-add $1 $2"
   }
 
-  .dot-store-mtime ~/$dot_fname
-  .tick-sh-login-keys "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }
 .sh-login-keys-wrapper && unset -f .sh-login-keys-wrapper

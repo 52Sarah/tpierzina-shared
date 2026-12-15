@@ -22,16 +22,16 @@
 .sh-login-wrapper() {
   local dot_fname='.sh_login'
 
-  # Do not execute scripts if they have already been run this session and are not modified since.
+  # Do not execute scripts if they have already been sourced this session.
   .dot-ok-to-skip ~/$dot_fname && return 
 
   .reload-sh-login() {
-    .dot-reset-mtimes
+    .dot-reset-loaded
     eval-quiet source ~/.sh_login
   }
 
   export _TICK_INDENT=
-  .tick-sh-login() { .tick -s ".sh_login" "$SHELL \$\$=$$ $@"; }
+  .tick-sh-login() { .tick -s ".sh_login" "$@"; }
   .tick-start-line .tick-sh-login $dot_fname
 
 
@@ -142,6 +142,6 @@
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-sh-login "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-sh-login "[END-FILE]"
 }
 .sh-login-wrapper && unset -f .sh-login-wrapper

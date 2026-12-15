@@ -18,28 +18,17 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
-
-[[ -f ~/.tick ]] && source ~/.tick
-
-shell-name() {
-  echo "${SHELL##*/}"
-}
-is-zsh() {
-  [[ "$0" =~ zsh ]]
-}
-is-bash() {
-  [[ "$0" =~ bash ]]
-}
-is-bash-3() {
-  [[ "$BASH_VERSION" =~ ^3 ]]
-}
 #
-is-shell-interactive() {
-  [[ "$-" =~ i ]]
-}
-is-shell-login() {
-  [[ "$0" =~ ^-.+ ]]
-}
+### Shell detection helpers
+#
+shell-name() { echo "${SHELL##*/}"; }
+is-zsh() { [[ "$0" =~ zsh ]]; }
+is-bash() { [[ "$0" =~ bash ]]; }
+is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
+#
+is-shell-interactive() { [[ "$-" =~ i ]]; }
+is-shell-login() { [[ "$0" =~ ^-.+ ]]; }
+#
 shell-types() {
   local login="login" interactive="interactive"
   is-shell-login || login="!login"
@@ -50,72 +39,62 @@ shell-types() {
 #
 ### Minimize redundant startup file execution, based on whether script modified since last run.
 #
-if is-bash-3; then
-  # echo >&2 ".sh_bootstrap: bash version is $BASH_VERSION, no associative arrays"
-  export _DOT_MTIMES_IGNORE=1
-fi
-#
 file-mtime() {
-  [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: file-mtime path' && return 1
-  stat -L -f '%m' "$1" # epoch seconds
+  local opt_link=
+  [[ -z "$1" || -n "$3" ]] && echo >&2 'usage: file-mtime [-L] path' && return 1
+  [[ "$1" == "-L" ]] && opt_link='-L' && shift 1
+  stat -f '%Sm' -t '%Y%m%d%H%M.%S' $opt_link "$1" # epoch seconds
 }
+#
+.dot-no-dot-basename() {
+  local dot_file="$1"
+  local dot_file_basename="${dot_file##*/}"
+  echo "${dot_file_basename//./_}"
+}
+#
 .dot-ok-to-skip() {
-  # echo >&2 ".dot-ok-to-skip: [$1] START _DOT_MTIMES: $(declare -p _DOT_MTIMES 2> /dev/null)"
   [[ -z "$1" ]] && echo >&2 'usage: .dot-ok-to-skip dot_file' && return 1
   local dot_file="$1"
   [[ ! -e "$dot_file" ]] && echo >&2 ".dot-ok-to-skip: $dot_file: No such file" && return 1
+
   (( _DOT_MTIMES_IGNORE )) && return 1
+  [[ ! -d "${_DOT_MTIMES_DIR}" ]] && return 1
 
-  local dot_file_mtime=$(file-mtime $dot_file)
-  local dot_file_key="${dot_file//./_}"
-  dot_file_key="${dot_file_key//\//_}"
-
-  local cached_mtime=${_DOT_MTIMES[$dot_file_key]}
+  local dot_file_mtime=$(file-mtime -L $dot_file)
+  
+  local nodot_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file")"
+  [[ ! -e "$nodot_file" ]] && return 1
+  
+  local cached_mtime=$(file-mtime "$nodot_file")
   [[ -z "$cached_mtime" ]] && return 1
-  (( $dot_file_mtime == $cached_mtime ))
+
+  [[ $dot_file_mtime == $cached_mtime ]]
 }
 #
 .dot-store-mtime() {
-  # echo >&2 ".dot-store-mtime: [$1] START _DOT_MTIMES: $(declare -p _DOT_MTIMES 2> /dev/null)"
   [[ -z "$1" ]] && echo >&2 'usage: .dot-store-mtime dot_file' && return 1
   local dot_file="$1"
   [[ ! -e "$dot_file" ]] && echo >&2 ".dot-store-mtime: $dot_file: No such file" && return 1
+  
   (( _DOT_MTIMES_IGNORE )) && return 1
 
-  [[ -z "${_DOT_MTIMES[@]}" ]] && .dot-reset-mtimes
+  mkdir -p "$_DOT_MTIMES_DIR"
 
-  local dot_file_mtime=$(file-mtime $dot_file)
-  local dot_file_key="${dot_file//./_}"
-  dot_file_key="${dot_file_key//\//_}"
-
-  if is-zsh; then
-    _DOT_MTIMES[$dot_file_key]=$dot_file_mtime
-    # echo >&2 ".dot-store-mtime: END ... (kv)_DOT_MTIMES[@]=${(kv)_DOT_MTIMES[@]}"
-  else
-    # echo >&2 ".dot-store-mtime: ... executing _DOT_MTIMES+=([$dot_file_key]=$dot_file_mtime)"
-    export _DOT_MTIMES+=([$dot_file_key]=$dot_file_mtime)
-    # echo >&2 ".dot-store-mtime: END ... !_DOT_MTIMES[@] keys=${!_DOT_MTIMES[@]}"
-    # echo >&2 ".dot-store-mtime: END ... _DOT_MTIMES[@] values=${_DOT_MTIMES[@]}"
-  fi
+  local dot_file_mtime=$(file-mtime -L $dot_file)
+  local nodot_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file")"
+  touch -m -t "$dot_file_mtime" "$nodot_file"
 }
 #
 .dot-reset-mtimes() {
-  # echo >&2 ".dot-reset-mtimes: START _DOT_MTIMES: $(declare -p _DOT_MTIMES 2> /dev/null)"
-  (( _DOT_MTIMES_IGNORE )) && return 1
-  if is-zsh; then
-    typeset -g -A _DOT_MTIMES=([foo]=bar)
-    # echo >&2 ".dot-reset-mtimes: ... typeset -g -A _DOT_MTIMES[@]=\${_DOT_MTIMES[@]} type: $(declare -p _DOT_MTIMES 2> /dev/null)"
-  else
-    export -A _DOT_MTIMES=([foo]=bar)
-    # echo >&2 ".dot-reset-mtimes: ... export -A _DOT_MTIMES[@]=\${_DOT_MTIMES[@]} type: $(declare -p _DOT_MTIMES 2> /dev/null)"
-  fi
+  # echo >&2 ".sh_bootstrap: .dot-reset-mtimes _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR"
+  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp}_dot_mtimes"
+  rm -rf "$_DOT_MTIMES_DIR"
 }
-[[ -z "${_DOT_MTIMES[@]}" ]] && .dot-reset-mtimes
+#
+[[ -z "$_DOT_MTIMES_DIR" ]] && .dot-reset-mtimes
 
-# echo >&2 ".sh_bootstrap: _DOT_MTIMES: $(declare -p _DOT_MTIMES 2> /dev/null)"
 
 .sh-bootstrap-wrapper() {
-  # echo >&2 ".sh-bootstrap-wrapper: START $SHELL $- _DOT_MTIMES: $(declare -p _DOT_MTIMES 2> /dev/null)"
   local dot_fname='.sh_bootstrap'
 
   # Do not execute scripts if they have already been run this session and are not modified since.
@@ -863,6 +842,10 @@ file-mtime() {
     fi
   }
 
+
+  [[ -f ~/.tick ]] && ! is-command .tick && source ~/.tick
+
+
   .reload-shell() {
     .dot-reset-mtimes
     eval-quiet exec $SHELL -l
@@ -872,6 +855,5 @@ file-mtime() {
 
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
-  # echo >&2 ".sh-bootstrap-wrapper: END"
 }
 .sh-bootstrap-wrapper && unset -f .sh-bootstrap-wrapper

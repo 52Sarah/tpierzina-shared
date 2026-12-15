@@ -17,11 +17,11 @@ source ~/.sh_bootstrap
   .dot-ok-to-skip ~/$dot_fname && return 
 
   .reload-profile() {
-    .dot-reset-mtimes
+    .dot-reset-loaded
     eval-quiet . ~/.profile
   }
 
-  .tick-profile() { .tick -s '.profile' "$SHELL \$\$=$$ $@"; }
+  .tick-profile() { .tick -s '.profile' "$@"; }
   .tick-start-line .tick-profile $dot_fname
 
   .tick-and-source .tick-profile ~/.bash_profile
@@ -35,6 +35,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-profile "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-profile "[END-FILE]"
 }
 .profile-wrapper && unset -f .profile-wrapper .tick-profile

@@ -19,7 +19,7 @@ source ~/.sh_bootstrap
     eval-quiet source ~/.zprofile
   }
 
-  .tick-zprofile() { .tick -s ".zprofile" "$SHELL \$\$=$$ $@"; }
+  .tick-zprofile() { .tick -s ".zprofile" "$@"; }
   .tick-start-line .tick-zprofile $dot_fname
 
   .tick-and-source .tick-zprofile ~/.sh_profile

@@ -32,7 +32,7 @@
     eval-quiet source ~/.sh_rc
   }
 
-  .tick-sh-rc() { .tick -s '.sh_rc' "$SHELL \$\$=$$ $@"; }
+  .tick-sh-rc() { .tick -s '.sh_rc' "$@"; }
   .tick-start-line .tick-sh-rc $dot_fname
 
 
@@ -120,7 +120,7 @@
         export JAVA_HOME="$jenv_javahome"
       fi
 
-      .tick-sh-rc -e "tilde [end] .setup-java-jenv, JAVA_HOME=[$JAVA_HOME], PATH=$PATH"
+      .tick-sh-rc "[end] .setup-java-jenv, JAVA_HOME=[$JAVA_HOME]"
     }
     .setup-java-jenv
   fi

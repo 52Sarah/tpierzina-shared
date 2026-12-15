@@ -21,7 +21,7 @@ source ~/.sh_bootstrap
     eval-quiet . ~/.zlogin
   }
 
-  .tick-zlogin() { .tick -s ".zlogin" "$SHELL \$\$=$$ $@"; }
+  .tick-zlogin() { .tick -s ".zlogin" "$@"; }
   .tick-start-line .tick-zlogin $dot_fname
 
   # A non-interactive login shell requires the interactive environment setup.

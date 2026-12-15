@@ -14,15 +14,15 @@ source ~/.sh_bootstrap
 .bashrc-wrapper() {
   local dot_fname='.bashrc'
 
-  # Do not execute scripts if they have already been run this session and are not modified since.
+  # Do not execute scripts if they have already been sourced this session.
   .dot-ok-to-skip ~/$dot_fname && return 
 
   .reload-bashrc() {
-    .dot-reset-mtimes
+    .dot-reset-loaded
     eval-quiet source ~/.bashrc
   }
 
-  .tick-bashrc() { .tick -s '.bashrc' "$SHELL \$\$=$$ $@"; }
+  .tick-bashrc() { .tick -s '.bashrc' "$@"; }
   .tick-start-line .tick-bashrc $dot_fname
 
   # Local overrides might be in ~.zshenv; since Bash has no equivalent, read that file here too.
@@ -47,6 +47,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-bashrc "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-bashrc "[END-FILE]"
 }
 .bashrc-wrapper && unset -f .bashrc-wrapper

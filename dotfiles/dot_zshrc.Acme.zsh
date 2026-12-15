@@ -11,7 +11,7 @@
     eval-quiet source ~/.zshrc.Acme
   }
 
-  .tick-zshrc-Acme() { .tick -s '.zshrc.Acme' "$SHELL \$\$=$$ $@"; }
+  .tick-zshrc-Acme() { .tick -s '.zshrc.Acme' "$@"; }
   .tick-start-line .tick-zshrc-Acme $dot_fname
 
   .tick-zshrc-Acme "\$0=$0"

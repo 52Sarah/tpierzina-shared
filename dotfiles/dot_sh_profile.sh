@@ -24,11 +24,11 @@ sh-profile-wrapper() {
   .dot-ok-to-skip ~/$dot_fname && return 
 
   .reload-sh-profile() {
-    .dot-reset-mtimes
+    .dot-reset-loaded
     eval-quiet source ~/.sh_profile
   }
 
-  .tick-sh-profile() { .tick -s ".sh_profile" "$SHELL \$\$=$$ $@"; }
+  .tick-sh-profile() { .tick -s ".sh_profile" "$@"; }
   .tick-start-line .tick-sh-profile $dot_fname
 
 
@@ -40,7 +40,7 @@ sh-profile-wrapper() {
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-sh-profile "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-sh-profile "[END-FILE]"
 }
 sh-profile-wrapper
 unset -f sh-profile-wrapper

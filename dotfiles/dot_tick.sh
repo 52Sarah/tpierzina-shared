@@ -61,25 +61,24 @@
 
   # unindent for [finish]
   if ((_TICK_INDENT >= 2)); then
-    matches "$msg" '\[(finish|end|FINISH|END).*\]' >&/dev/null && ((_TICK_INDENT -= 2))
+    [[ "$msg" =~ END-FILE ]] && ((_TICK_INDENT -= 2))
   fi
 
-  local tick_line="$(printf "%s +%4d %-16s %${_TICK_INDENT}s%s" "$datetime_ms" "$delta" "$script_name" " " "$msg")"
+  local tick_line="$(printf "%s +%4d %-5d %-14s %${_TICK_INDENT}s%s" "$datetime_ms" "$delta" "$$" "$script_name" " " "$msg")"
   echo "$tick_line" >> ~/.tick.log
   .tick.stdout-enabled && echo "$tick_line"
   .tick.stderr-enabled && echo-stderr "$tick_line"
 
   # indent for [start]
-  if matches "$msg" '\[(start|START).*\]'; then
-     ((_TICK_INDENT += 2))
-  fi
+  [[ "$msg" =~ START-FILE ]] && ((_TICK_INDENT += 2))
+
   return 0
 }
 #
 .tick-start-line() {
   [[ -z "$2" ]] && echo-error "usage: .tick-start-line tick_fn dot_fname"
   local tick_fn=$1 dot_fname=$2
-  $tick_fn "[START-FILE] shell:[$SHELL, $(shell-types)], \$PPID=$PPID, CMD='$(ps -o "command" -p $PPID | tail -1), mtime=$(file-mtime ~/$dot_fname)"
+  $tick_fn "[START-FILE] shell:[$(shell-name), $(shell-types)], \$PPID=$PPID, mtime=$(file-mtime ~/$dot_fname)"
 }
 #
 # Source the given file if it exists, logging before and after using the given .tick-* function.
@@ -87,9 +86,10 @@
   [[ -z "$2" ]] && echo-error "usage: .tick-and-source tick_fn sh_file"
   local tick_fn="$1" sh_file="$2"
   if [[ -e "$sh_file" ]]; then
-    $tick_fn " ... reading $sh_file"
+    local sh_file_nice="$(tilde "$sh_file")"
+    $tick_fn " ... reading $sh_file_nice"
     source "$sh_file"
-    $tick_fn " ... done reading $sh_file"
+    $tick_fn " ... done reading $sh_file_nice"
   fi
 }
 
@@ -109,5 +109,7 @@ datetime-epoch-ms() {
 .ticklog-tail()  { touch ~/.tick.log; eval-quiet tail $@ ~/.tick.log; }
 .ticklog-less()  { touch ~/.tick.log; eval-quiet less $@ ~/.tick.log; }
 .ticklog-rm()    { eval-quiet rm -v $@ ~/.tick.log; }
+
+.tick -s ".tick" "loaded"
 
 alias .reload-tick='eval-quiet . ~/.tick'

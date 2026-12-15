@@ -21,7 +21,7 @@ source ~/.sh_bootstrap
     eval-quiet . ~/.bash_profile
   }
 
-  .tick-bash-profile() { .tick -s ".bash_profile" "$SHELL \$\$=$$ $@"; }
+  .tick-bash-profile() { .tick -s ".bash_profile" "$@"; }
   .tick-start-line .tick-bash-profile $dot_fname
 
   .tick-and-source .tick-bash-profile ~/.sh_profile

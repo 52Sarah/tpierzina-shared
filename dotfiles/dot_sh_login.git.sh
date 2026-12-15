@@ -8,15 +8,15 @@ if [[ "$(.dot-ok-to-skip ~/.sh_login.git)" != 'true' ]]; then
   sh-login-git-wrapper() {
     local dot_fname='.sh_login.git'
 
-    # Do not execute scripts if they have already been run this session and are not modified since.
+    # Do not execute scripts if they have already been sourced this session.
     .dot-ok-to-skip ~/$dot_fname && return 
 
     .reload-sh-login-git() {
-      .dot-reset-mtimes
+      .dot-reset-loaded
       eval-quiet source ~/.sh_login.git
     }
 
-    .tick-login-git() { .tick -s ".sh_login.git" "$SHELL \$\$=$$ $@"; }
+    .tick-login-git() { .tick -s ".sh_login.git" "$@"; }
     .tick-start-line .tick-login-git $dot_fname
 
     .setup-git() {
@@ -313,6 +313,6 @@ if [[ "$(.dot-ok-to-skip ~/.sh_login.git)" != 'true' ]]; then
   }
   sh-login-git-wrapper; unset -f sh-login-git-wrapper
 
-  .dot-store-mtime ~/.sh_login.git
-  .tick-login-git "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .dot-store-mtime ~/$dot_fname
+  .tick-login-git "[END-FILE]"
 fi

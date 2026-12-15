@@ -14,7 +14,7 @@
     eval-quiet source ~/.sh_rc.Acme
   }
 
-  .tick-sh-rc-Acme() { .tick -s '.sh_rc.Acme' "$SHELL \$\$=$$ $@"; }
+  .tick-sh-rc-Acme() { .tick -s '.sh_rc.Acme' "$@"; }
   .tick-start-line .tick-sh-rc-Acme $dot_fname
 
 
