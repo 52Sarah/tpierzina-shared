@@ -30,20 +30,32 @@ source ~/.sh_bootstrap
   .tick-and-source .tick-bash-profile ~/.bashrc
 
 
-  # Don't show the 'zsh is the default shell' message.
+  #
+  ### terminal setup for Bash
+  #
+  HISTCONTROL=ignoreboth:erasedups
+  HISTSIZE=100000
+  HISTFILESIZE=$HISTSIZE
+  #
+  export EDITOR=vi
+  #
+  # Note: CLICOLOR_FORCE has an adverse interaction with a few tools.
+  export CLICOLOR=1 CLICOLOR_FORCE=1
+  
+    # Don't show the 'zsh is the default shell' message.
   export BASH_SILENCE_DEPRECATION_WARNING=1
 
-  # Shell scripts executed with Bash will read this file.
+  # Non-interactive shell scripts, executed with bash, will read this file.
   export BASH_ENV=~/.bashrc
 
-  # Shell scripts executed with sh will read this file.
+  # Interactive shell scripts will read this file.
   export ENV=~/.bash_profile
 
   # Exclude from tab completion
-  export FIGNORE='DS_Store:Icon?'
+  FIGNORE='.DS_Store:Icon\r'
 
   # Set prompt: . ~/pwd $
-  export PS1=' \w \$ '
+  PS1=' \w \$ '
 
   #
   ### ITERM shell integration and prompt/display helpers
@@ -51,7 +63,7 @@ source ~/.sh_bootstrap
   if [[ ! -f "$HOME/.iterm2_shell_integration.bash" ]]; then
     .tick-bash-profile '[skip] ~/iterm2: no iterm2_shell_integration.bash file to read'
   else
-    .tick-and-source .tick-bash-profile ~/.iterm2_shell_integration.zsh
+    .tick-and-source .tick-bash-profile ~/.iterm2_shell_integration.bash
     export ITERM_BADGE="$ITERM_PROFILE"
     iterm2_print_user_vars() {
       iterm2_set_user_var badge "$ITERM_BADGE"

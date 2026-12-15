@@ -29,13 +29,32 @@ source ~/.sh_bootstrap
 
   .tick-and-source .tick-zlogin ~/.sh_login
 
-
+  
   # Shell scripts executed with sh will read this file.
   export ENV=~/.zlogin
 
-  # iTerm2 shell integration
-  .tick-and-source .tick-zlogin ~/.iterm2_shell_integration.zsh
+  #
+  ### terminal setup for Zsh
+  #
+  export HISTSIZE=100000
+  export SAVEHIST=$HISTSIZE
+  #
+  export EDITOR=vi
+  #
+  # Note: CLICOLOR_FORCE has an adverse interaction with a few tools.
+  export CLICOLOR=1 CLICOLOR_FORCE=1
+  #
+  setopt no__BANG_HIST        # do not perform ! history expansion
+  setopt EXTENDED_HISTORY     # save timestamp and duration seconds to history file
+  setopt HIST_EXPIRE_DUPS_FIRST
+  setopt HIST_IGNORE_ALL_DUPS
+  setopt HIST_IGNORE_DUPS     # ignore subsequent identical lines
+  setopt HIST_IGNORE_SPACE    # ignore lines beginning with space
+  setopt HIST_REDUCE_BLANKS
+  setopt HIST_VERIFY          # load line into buffer, do not execute immediately
+  setopt SHARE_HISTORY
   
+
   ### See: https://zsh.sourceforge.io/Doc/Release/Options.html
   #
   # ## changing directories
@@ -72,15 +91,6 @@ source ~/.sh_bootstrap
   # setopt WARN_CREATE_GLOBAL   # warn if global parameter created in function
   # setopt WARN_NESTED_VAR      # warn if enclosing function parameter is set
   #
-  # ## history
-  setopt no__BANG_HIST        # do not perform ! history expansion
-  setopt EXTENDED_HISTORY     # save timestamp and duration seconds to history file
-  setopt HIST_EXPIRE_DUPS_FIRST
-  setopt HIST_IGNORE_DUPS     # ignore subsequent identical lines
-  setopt HIST_IGNORE_SPACE    # ignore lines beginning with space
-  setopt HIST_VERIFY          # load line into buffer, do not execute immediately
-  setopt SHARE_HISTORY
-  #
   # ## input/output
   setopt CORRECT              # try to correct only command
   setopt no__CORRECT_ALL      # try to correct spelling of entire line
@@ -95,7 +105,7 @@ source ~/.sh_bootstrap
   # See: https://stackoverflow.com/questions/4405382/how-can-i-read-documentation-about-built-in-zsh-commands
   unalias run-help 2>/dev/null
   autoload run-help
-  export HELPDIR=/usr/share/zsh/5.9/help
+  export HELPDIR=/usr/share/zsh/$ZSH_VERSION/help
 
   # See: https://zsh.sourceforge.io/Doc/Release/Prompt-Expansion.html#Prompt-Expansion
   # Use: green ./red ! based on $?; PWD (~ as $HOME); $
@@ -109,6 +119,10 @@ source ~/.sh_bootstrap
   alias -g NOUT='>& /dev/null'
   alias -g NERR='2> /dev/null'
 
+
+  # iTerm2 shell integration
+  .tick-and-source .tick-zlogin ~/.iterm2_shell_integration.zsh
+  
 
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname

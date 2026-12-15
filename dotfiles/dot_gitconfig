@@ -171,9 +171,6 @@
 [remote]
   #! pushDefault = origin
 
-[remote "master"]
-  pushDefault = PULL_REQUEST_YO
-
 [reset]
   #! quiet = false
 

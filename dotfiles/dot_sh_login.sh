@@ -36,18 +36,6 @@
 
 
   #
-  ### terminal setup
-  #
-  export HISTCONTROL=ignoreboth
-  export HISTSIZE=100000
-  export HISTFILESIZE=$HISTSIZE
-  #
-  export EDITOR=vi
-  #
-  # Note: CLICOLOR_FORCE has an adverse interaction with a few tools.
-  export CLICOLOR=1 CLICOLOR_FORCE=1
-
-  #
   ### 'less' setup
   #
   # See: https://ss64.com/bash/less.html
@@ -78,24 +66,32 @@
   alias gbr-mv='eval-quiet git br-mv'
   alias gbr-cp='eval-quiet git br-cp'
   #
+  git-branch-print() {
+    git branch --show-current
+  }
+  #
   # make a backup copy of current branch using timestamp 'mmdd' as default suffix
   git-branch-bak() {
-    [[ -n "$1" ]] && mmdd="$1" || mmdd="$(date +'%m%d')"
     local mmdd="${1:-$(date +'%m%d')}"
-    eval-quiet git br-cp \"$GIT_BRANCH\" \"${GIT_BRANCH}.BAK.${mmdd}\"
+    local git_branch="$(git-branch-print)"
+    eval-quiet git br-cp \"$git_branch\" \"${git_branch}.BAK.${mmdd}\"
   }
   alias gbr-bak='eval-quiet git-branch-bak'
   #
   git-branch-set-upstream() {
-    eval-quiet git branch --set-upstream-to "origin/$GIT_BRANCH"
+    eval-quiet git branch --set-upstream-to "origin/$(git-branch-print)"
   }
   git-branch-set-upstream-to() { 
-    eval-quiet git branch --set-upstream-to "${@:-origin/$GIT_BRANCH}"
+    eval-quiet git branch --set-upstream-to "${@:-origin/$(git-branch-print)}"
   }
   git-branch-unset-upstream() { 
     eval-quiet git branch --unset-upstream
   }
   #
+  git-rebase-develop() {
+    eval-quiet git fetch \
+    && eval-quiet git rebase origin/develop
+  }
   git-rebase-main() {
     eval-quiet git fetch \
     && eval-quiet git co main \
@@ -111,8 +107,6 @@
   #
   alias gpff='eval-quiet git pull --ff-only --progress'
   #
-  alias git-rebase-develop='eval-quiet git fetch && eval-quiet git rebase origin/develop'
-  # alias git-rebase-main='eval-quiet git fetch && eval-quiet git co main && eval-quiet git pull --ff-only --progress && eval-quiet git rebase origin/main'
   alias git-rebase-abort='eval-quiet git rebase --abort'
   #
   alias gs='eval-quiet git stash'

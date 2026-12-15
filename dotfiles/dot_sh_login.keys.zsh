@@ -59,19 +59,6 @@
     echo "keys-add $1 $2"
   }
 
-  # if ((_DOT_SKIP_ONYX_SETUP)); then
-  #   .tick-sh-login-keys "[skip] Onyx: _DOT_SKIP_ONYX_SETUP"
-  # elif ! is-shell-interactive; then
-  #   .tick-sh-login-keys "[skip] Onyx: shell is not interactive"
-  # else
-  #   .setup-onyx() {
-  #     .tick-sh-login-keys "[start] Onyx initialization"
-
-  #     .tick-sh-login-keys " [end] Onyx initialization"
-  #   }
-  #   .setup-onyx
-  # fi
-
   .dot-store-mtime ~/$dot_fname
   .tick-sh-login-keys "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }

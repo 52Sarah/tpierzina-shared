@@ -29,9 +29,7 @@ source ~/.sh_bootstrap
   # Initialized here in ~/.zprofile (early) since some of the plugins (e.g., gcloud) 
   # impact PATH and other settings that ~/.zshrc and ~/.zlogin depend on.
   #
-  if ((_DOT_SKIP_OHMYZSH_SETUP)); then
-    .tick-zprofile "[skip] Oh My Zsh: _DOT_SKIP_OHMYZSH_SETUP"
-  elif [[ ! -e "$HOME/.oh-my-zsh" ]]; then
+  if [[ ! -e "$HOME/.oh-my-zsh" ]]; then
     .tick-zprofile "[skip] Oh My Zsh: no ~/.oh-my-zsh directory found"
   else
     .setup-oh-my-zsh() {

@@ -145,9 +145,7 @@
   #
   ### POSTGRESQL (via Homebrew)
   #
-  if ((_DOT_SKIP_POSTGRES_SETUP)); then
-    .tick-sh-rc '[skip] pg: _DOT_SKIP_POSTGRES_SETUP'
-  elif [[ -z "$HOMEBREW_PREFIX" ]]; then
+  if [[ -z "$HOMEBREW_PREFIX" ]]; then
     .tick-sh-rc '[skip] pg: HOMEBREW_PREFIX not defined'
   elif ! is-command brew; then
     .tick-sh-rc '[skip] pg: brew command not installed'
@@ -170,12 +168,8 @@
   ### RANCHER DESKTOP
   #
   .setup-rancher-desktop() {
-    if ((_DOT_SKIP_RANCHER_DESKTOP_SETUP)); then
-      return 1
-    elif [[ ! -d ~/.rd/bin ]]; then
-      return 1
-    else
-      path-apppend "$HOME/.rd/bin"
+    if [[ -d ~/.rd/bin ]]; then
+      path-append "$HOME/.rd/bin"
       .tick-sh-rc 'Rancher Desktop: appended ~/.rd/bin to PATH'
     fi
   }

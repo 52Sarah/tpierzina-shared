@@ -63,12 +63,6 @@ Checked in ~/.sh_bootstrap:
 Checked in ~/.sh_bootstrap_login:
   - `_DOT_SKIP_HOMEBREW_SETUP`
   - `_DOT_SKIP_ITERM_SETUP`
-  - `_DOT_SKIP_JENV_SETUP`
-  - `_DOT_SKIP_PIPENV_SETUP`
-  - `_DOT_SKIP_POSTGRES_SETUP`
-  - `_DOT_SKIP_RANCHER_DESKTOP_SETUP`
-  - `_DOT_SKIP_SCHEMASPY_SETUP`
-  - `_DOT_SKIP_SDKMAN_SETUP`
 
 Used in multiple files:
   - `_DOT_MTIMES` is the associative array used to hold mtimes
