@@ -132,7 +132,9 @@
   ### IntelliJ IDEA
   #
   # Use `idea` as a command-line launcher for IntelliJ IDEA
-  path-append '/Applications/IntelliJ IDEA.app/Contents/MacOS'
+  idea() {
+    open -a 'IntelliJ IDEA' $@ 2> /dev/null || open -a 'IntelliJ IDEA CE' $@
+  }
   #
   # Make key env vars available to UI apps, esp. IntelliJ
   launchctl setenv PATH "$PATH"

@@ -109,7 +109,7 @@ source ~/.sh_bootstrap
 
   # See: https://zsh.sourceforge.io/Doc/Release/Prompt-Expansion.html#Prompt-Expansion
   # Use: green ./red ! based on $?; PWD (~ as $HOME); $
-  export PROMPT="%0(?:%B%F{green}.%f%b:%B%F{red}!%f%b) %~ \$ "
+  # export PROMPT="%0(?:%B%F{green}.%f%b:%B%F{red}!%f%b) %~ \$ "
 
   # Global aliases, used anywhere on command line
   alias -g H='| head'

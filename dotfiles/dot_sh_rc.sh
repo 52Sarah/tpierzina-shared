@@ -129,9 +129,9 @@
   ### MISE
   #
   if [[ -x "$HOME/.local/bin/mise" ]]; then
-    .tick-sh-rc '... initializing mise'
+    .tick-sh-rc '... [start] activating mise'
     eval "$(~/.local/bin/mise activate $(shell-name))"
-    .tick-sh-rc '... initialized mise'
+    .tick-sh-rc '... [end] activated mise'
   fi
 
   #
@@ -213,6 +213,15 @@
   if [[ -d "$SNOWSQL_PKG" ]]; then
     path-prepend "$SNOWSQL_PKG"
     .tick-sh-rc " ... prepended $SNOWSQL_PKG to PATH"
+  fi
+
+  #
+  ### STARSHIP: git prompt
+  #
+  if is-command starship; then
+    .tick-sh-rc '... [start] initializing starship'
+    eval "$(starship init "$(shell-name)")"   # zsh or bash
+    .tick-sh-rc "... [end] initialized starship, STARSHIP_SHELL=$STARSHIP_SHELL"
   fi
 
 

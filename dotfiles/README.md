@@ -133,7 +133,7 @@ No references to tick logging in this file.
 - reads ~/.sh_bootstrap
 - checks mtime staleness
 - defines following shell functions:
-    - echo-status, echo-unescape, echo-variables, echo-glob
+    - echo-status, echo-unescape, echo-variables
     - du-dir (uses `find` to better control `du`)
     - array/lines functions: join-array, uniq-array, join-lines, splt-lines
     - path-list

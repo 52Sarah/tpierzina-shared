@@ -241,23 +241,33 @@ file-mtime() {
     [[ "$1" =~ ^(-p|--prepend)$ ]] && opt_prepend=1 && shift 1
     [[ "$1" =~ ^(-v|--variable)$ ]] && path_var="$2" && shift 2
     [[ -z "$1" ]] && echo-stderr "usage: path-append [--prepend] [--variable path_var] elem" && return 1
+    _verbose && echo-variables opt_prepend path_var
 
     local elem="$1" && shift
-    local elements="$PATH"
+    local elements="$(eval echo \$$path_var)"
+    _verbose && echo-variables --no-glob elem elements
+
     if [[ -z "$elements" ]]; then
-      export PATH="$elem"
+      eval export $path_var="$elem"
+      _verbose && echo -n "first: " && echo-variables --no-glob path_var $(echo $path_var)
       return 0
     elif [[ "$elements" = "$elem" ]]; then
+    _verbose && echo "="
       return 0
     fi
+
     elems_minus_elem="$(sed -e 's!:'"$elem"':!:!g' <<< ":$elements:")"
+    _verbose && echo-variables --no-glob elems_minus_elem
+
     if ((opt_prepend)); then
-      export PATH="$elem${elems_minus_elem:0:((${#elems_minus_elem}-1))}"
+      eval export $path_var="'$elem${elems_minus_elem:0:((${#elems_minus_elem}-1))}'"
     else
-      export PATH="${elems_minus_elem:1}$elem"
+      eval export $path_var="'${elems_minus_elem:1}$elem'"
     fi
+    _verbose && echo-variables --no-glob path_var $path_var
   }
   path-prepend() { path-append --prepend "$@"; }
+
 
   #
   ### shell-agnostic globbing functions
@@ -325,11 +335,12 @@ file-mtime() {
   #
   # Bash-friendly substitute for typeset -m name*; print variables (with globbing) and values.
   echo-variables() {
-    [[ -z "$1" ]] && echo-stderr 'usage: echo-variables name[*] [...]'
+    [[ -z "$1" ]] && echo-stderr 'usage: echo-variables [--no-glob] name[*] [...]'
+    local no_glob=; matches "$1" '^(-n|--no-glob)$' && no_glob=1 && shift 1
     local name vars var
     while [[ -n "$1" ]]; do
       name="$1"; shift 1
-      [[ "$name" =~ [^*?]$ ]] && name="${name}*"
+      [[ -z "$no_glob" && "$name" =~ [^*?]$ ]] && name="${name}*"
       if is-zsh; then
         typeset -m $name
       else
@@ -342,7 +353,6 @@ file-mtime() {
     done
   }
   alias ev=echo-variables echo-variable=echo-variables echo-vars=echo-variables echo-var=echo-variables
-  alias eg=echo-variables echo-glob=echo-variables
 
   #
   ### du helpers
