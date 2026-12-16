@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/tpiew/.docker/bin"
+# End of Docker Desktop section.
+
 #!/usr/bin/env zsh
 
 # At startup, Zsh reads, in order, from:
@@ -24,14 +28,14 @@ source ~/.sh_bootstrap
 
   .tick-and-source .tick-zprofile ~/.sh_profile
 
+
   #
   ### OH-MY-ZSH
+  #
   # Initialized here in ~/.zprofile (early) since some of the plugins (e.g., gcloud) 
   # impact PATH and other settings that ~/.zshrc and ~/.zlogin depend on.
   #
-  if [[ ! -e "$HOME/.oh-my-zsh" ]]; then
-    .tick-zprofile "[skip] Oh My Zsh: no ~/.oh-my-zsh directory found"
-  else
+  if [[ -e "$HOME/.oh-my-zsh" ]]; then
     .setup-oh-my-zsh() {
       .tick-zprofile "[start] .setup-oh-my-zsh"
       
@@ -41,11 +45,6 @@ source ~/.sh_bootstrap
       zstyle ':omz:update' mode auto
       zstyle ':omz:update' verbosity minimal
 
-      # Initialize zsh completion system
-      export FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH"
-      [[ -d ~/.zfunc ]] && export FPATH="$FPATH:~/.zfunc"
-      zstyle ':completion:*' menu select
-  
       # See: https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
       ZSH_THEME=robbyrussell
 
@@ -58,11 +57,9 @@ source ~/.sh_bootstrap
 
       # See: https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins
       plugins+=(colored-man-pages)
-      # plugins+=(dotenv)
       plugins+=(gcloud)
       plugins+=(git-extras)
       plugins+=(git-prompt)
-      # plugins+=(iterm2)
       plugins+=(vi-mode)
       
       .tick-and-source .tick-zprofile "$ZSH/oh-my-zsh.sh"
@@ -74,8 +71,6 @@ source ~/.sh_bootstrap
       ZSH_THEME_GIT_PROMPT_PREFIX='('
       ZSH_THEME_GIT_PROMPT_SUFFIX=')'
       ZSH_THEME_GIT_PROMPT_CLEAN="%{$fg_bold[green]%}%{✔%G%}"
-      # ZSH_THEME_GIT_SHOW_UPSTREAM=1
-      # ZSH_THEME_GIT_PROMPT_UPSTREAM_SEPARATOR="%{$reset_color%}|%{$fg[cyan]%}"
 
       .tick-zprofile "[end] .setup-oh-my-zsh, plugins=$plugins"
     }
