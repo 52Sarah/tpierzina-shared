@@ -55,6 +55,11 @@
   .tick-and-source .tick-sh-rc ~/.asdf/asdf.sh
 
   #
+  ### DOCKER
+  #
+  [[ -d ~/.docker/bin ]] && path-append "$HOME/.docker/bin"
+
+  #
   ###  HOMEBREW
   #
   .setup-homebrew() {
