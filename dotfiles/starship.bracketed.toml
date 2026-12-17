@@ -1,0 +1,332 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# See: https://starship.rs/config/
+#
+# Lines commented with "#!" show the default value for the setting.
+#
+# Default path for this file is ~/.config/starship.toml.
+# To change:
+#   export STARSHIP_CONFIG=~/example/non/default/path/starship.toml
+
+# [global_prompt]
+format = """
+$hostname\
+$username\
+$shell\
+$directory\
+$direnv\
+$docker_context$kubernetes\
+$java$kotlin\
+$package\
+$gradle$maven\
+$jobs\
+$battery\
+$memory_usage\
+$all\
+$fill\
+(\\[$git_branch( $git_commit)( $git_state)( $git_metrics)( $git_status)\\])\
+$line_break\
+$character
+"""
+right_format = ''
+add_newline = true            # default: true
+follow_symlinks = true        # default: true
+
+[aws]
+disabled = false              # default: false
+format = '\[[$symbol($profile)(\($region\))(\[$duration\])]($style)\] '
+style = 'bold blue'
+force_display = false         # default: false
+
+
+[battery]
+disabled = false               # default: false
+format = '\[[$symbol$percentage]($style)\] '
+
+[[battery.display]]
+threshold = 10                # default: 10
+style = 'bold red'
+
+
+[character]
+disabled = false              # default: false
+format = '$symbol '
+success_symbol = '[\$](green)'
+error_symbol = '[!\$](bold red)'
+
+[cmd_duration]
+disabled = false              # default: false
+format = '\[[⏱ $duration]($style)\] '
+min_time = 2_000              # default: 2_000 (ms)
+show_milliseconds = true      # default: false
+style = 'bold yellow'
+show_notifications = true     # default: false; Show desktop notifications when command completes
+min_time_to_notify = 45_000   # default: 45_000 (ms); Shortest duration for notification
+
+[container]
+disabled = false              # default: false
+format = '\[[$symbol \[$name\]]($style)\] '
+style = 'bold red dimmed'
+
+[directory]
+disabled = false              # default: false
+format = '[$path]($style)[$read_only]($read_only_style) '
+truncation_length = 3         # default: 3
+truncate_to_repo = false      # default: true
+style = 'cyan'
+truncation_symbol = '…/'      # default: ''
+#! before_repo_root_style     # default: $style
+#! repo_root_style            # default: $style
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '
+home_symbol = '~'
+#! substitutions              # An Array or table of substitutions to be made to the path
+
+[direnv]
+disabled = false              # default: true
+format = '\[[$symbol( $loaded)(/$allowed)]($style)\] '
+symbol = 'direnv'            # default: 'direnv '; The symbol used before displaying the direnv context
+style = 'bold bright-yellow'
+detect_extensions = []
+detect_files = ['.envrc']     # default: ['.envrc']; Which filenames should trigger this module
+detect_folders = []
+detect_env_vars = ['DIRENV_FILE']
+allowed_msg = ''
+not_allowed_msg = 'not allowed'
+denied_msg = 'denied'
+loaded_msg = ''
+unloaded_msg = 'not loaded'
+
+# 12/17/26: doesn't seem to want to light up
+[docker_context]
+disabled = false              # default: false
+format = '\[[$symbol$context]($style)\] '
+only_with_files = true        # default: true; Only show when there's a match
+detect_extensions = []
+detect_files = ['compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
+detect_folders = []
+style = 'blue bold'
+
+[env_var]
+disabled = true              # default: false
+format = "with [$symbol$env_value]($style) "
+symbol = ''
+variable = ''
+default = 'unknown'           # required
+style = 'black bold dimmed'
+
+[fill]
+disabled = false              # default: false
+symbol = '.'
+style = 'black'
+
+
+# Git modules' formats do not include a trailing space since the global format assembles them.
+
+[git_branch]
+disabled = false              # default: false
+format = '[$symbol$branch]($style)[(:$remote_branch)](bold cyan)'
+always_show_remote = true     # default: false
+symbol = ' '
+style = 'bold purple'
+
+[git_commit]
+disabled = false              # default: false
+format = '(\[[$hash$tag]($style)\] )'
+commit_hash_length = 7
+style = 'bold green'
+only_detached = true          # default: true
+tag_disabled = true
+
+[git_metrics]
+disabled = false              # default: true
+format = '([+$added]($added_style)|[-$deleted]($deleted_style))'
+added_style = 'bold green'
+deleted_style = 'bold red'
+only_nonzero_diffs = true
+ignore_submodules = true      # default: false
+
+[git_state]
+disabled = false              # default: false
+format = '([$state ($progress_current/$progress_total)]($style))'
+style = 'bold yellow'
+
+[git_status]
+disabled = false              # default: false
+format = '([$all_status$ahead_behind]($style))'
+style = 'bold purple'
+
+
+[gradle]
+disabled = false              # default: false
+format = '\[[$symbol]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+detect_extensions = ['gradle', 'gradle.kts']
+detect_files = []
+detect_folders = ['gradle']
+symbol = '🅶 '                 # default: '🅶 '
+style = 'bold cyan'
+recursive = true              # default: false
+
+[hostname]
+disabled = false              # default: false
+format = '\[[$ssh_symbol($hostname)]($style)\] '
+ssh_only = true
+trim_at = '.'                 # default: '.'
+detect_env_vars = []
+style = 'bold dimmed green'
+aliases = {}                  # Translate hostnames, works with trim_at
+
+[java]
+disabled = false              # default: false
+format = '\[[$symbol($version)]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+detect_extensions = ['java', 'class', 'jar', 'gradle', 'clj', 'cljc']
+detect_files = ['pom.xml', 'build.gradle.kts', 'build.sbt', '.java-version', 'deps.edn', 'project.clj', 'build.boot', '.sdkmanrc']
+detect_folders = []
+symbol = '☕ '
+style = 'bold 208' # orange
+
+[jobs]
+disabled = false              # default: false
+format = '\[[$symbol( $number)]($style)\] '
+symbol_threshold = 1          # default: 1; Show symbol if the job count is at least symbol_threshold
+number_threshold = 2          # default: 2; Show the number of jobs if the job count is at least number_threshold
+symbol = "J"
+style = 'bold blue'
+
+[kotlin]
+disabled = true              # default: false
+format = '[$symbol($version)]($style)'
+
+[kubernetes]
+# See: https://starship.rs/config/#kubernetes
+disabled = false              # default: true
+format = '\[[$symbol$context( \($namespace\))]($style)\] '
+style = 'cyan bold'
+detect_extensions = []
+detect_files = []
+detect_folders = []
+detect_env_vars = []
+contexts = []                 # Customized styles and symbols for specific contexts
+
+[line_break]
+disabled = false              # default: false
+
+[localip]
+disabled = true              # default: true
+
+[maven]
+disabled = false              # default: false
+format = '\[[$symbol]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+detect_extensions = []
+detect_files = ['pom.xml']
+detect_folders = ['.mvn']
+symbol = '🅼 '                 # default: '🅼 '
+style = 'bold cyan'
+recursive = true              # default: false
+
+[memory_usage]
+disabled = false              # default: true
+format = '\[$symbol[$ram_pct]($style)\] '
+threshold = 80                # Hide the memory usage unless it exceeds this percentage.
+style = 'bold red'
+
+[mise]
+disabled = false              # default: true
+format = '\[[$symbol$health]($style)\] '
+symbol = 'mise '
+style = 'bold purple'
+detect_extensions = []
+detect_files = ['mise.toml', 'mise.local.toml', '.mise.toml', '.mise.local.toml']
+detect_folders = ['.mise']
+healthy_symbol = 'healthy'
+unhealthy_symbol = 'unhealthy'
+
+[os]
+disabled = true               # default: true
+format = '[$symbol]($style)'
+
+[package]
+disabled = true              # default: false
+format = '\[[$symbol$version]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+style = 'bold 208' # orange
+display_private = false
+
+[python]
+disabled = false              # default: false
+format = '\[[${symbol}${pyenv_prefix}(${version})(\($virtualenv\))]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+symbol = '🐍 '
+style = 'yellow bold'
+pyenv_version_name = false    # Use pyenv to get Python version
+pyenv_prefix = 'pyenv '       # Prefix before pyenv version display, only used if pyenv is used
+python_binary = ['python3']   # default: ['python', 'python3', 'python2']
+detect_extensions = ['py', 'ipynb']
+detect_files = ['.python-version', 'Pipfile', '__init__.py', 'pyproject.toml', 'requirements.txt', 'setup.py', 'tox.ini']
+detect_folders = []
+detect_env_vars = ['VIRTUAL_ENV']
+generic_venv_names = []       # Which venv names should be replaced with the parent directory name
+
+[rust]
+disabled = false              # default: false
+format = '\[[$symbol($version)]($style)\] '
+detect_extensions = ['rs']
+detect_files = ['Cargo.toml']
+detect_folders = []
+style = 'bold red'
+
+[shell]
+disabled = false              # default: true
+format = '(\[[$indicator]($style)\])'
+bash_indicator = 'bash'       # default: 'bsh'
+zsh_indicator = ''            # default: 'zsh'
+style = 'white bold'
+
+[shlvl]
+disabled = true              # default: true
+format = '\[[$symbol$shlvl]($style)\] '
+
+[status]
+disabled = true              # default: true
+format = '\[[$symbol]($style)\] '
+symbol = 'X'                  # default: '❌'
+success_symbol = '.'     # \uf00c = 
+not_executable_symbol = '🚫'
+not_found_symbol = '🔍'
+style = 'bold red'
+success_style = 'bold green'
+pipestatus = false            # default: false; Enable pipestatus reporting
+pipestatus_separator = '|'    # The symbol used to separate pipestatus segments (supports formatting)
+pipestatus_format = '\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '
+pipestatus_segment_format = ''
+
+[sudo]
+disabled = false              # default: true
+format = '\[[as $symbol]($style)\] '
+symbol = '🧙 '
+style = 'bold blue'
+
+[terraform]
+disabled = false              # default: false
+format = '\[[$symbol$workspace]($style)\] '
+version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
+detect_extensions = ['tf', 'tofu', 'tfplan', 'tfstate']
+detect_files = []
+detect_folders = ['.terraform']
+style = 'bold 105'
+commands = [ ['terraform','version'], ['tofu','version'] ] # How to detect what the Terraform version is (slow)
+
+[time]
+disabled = true               # default: true
+format = '\[[$time]($style)\] '
+
+[username]
+disabled = false              # default: false
+format = '\[[$user]($style)\] '
+style_root = 'bold red'       # The style used when the user is root/admin
+style_user = 'bold yellow'    # The style used for non-root users
+detect_env_vars = []
+show_always = false           # default: false
+aliases = {}                  # Translate system usernames to something else

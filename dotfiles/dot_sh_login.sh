@@ -128,7 +128,7 @@
   alias gstat='eval-quiet git st2'
   alias gstatu='eval-quiet git st3'
   #
-  alias gacp='git status && git add . && git commit -F - && git push'
+  alias gacp='eval-quiet git status && git add --verbose . && git commit -F - && git push'
 
   #
   ### IntelliJ IDEA

@@ -10,21 +10,21 @@
 
 # [global_prompt]
 format = """
-$hostname\
-$username\
-$shell\
+(\\[$hostname\\] )\
+(\\[$username\\] )\
+(\\[$shell\\] )\
 $directory\
-$direnv\
-$docker_context$kubernetes\
-$java$kotlin\
-$package\
-$gradle$maven\
-$jobs\
-$battery\
-$memory_usage\
+( | $direnv)\
+( | $docker_context)( | $kubernetes)\
+( | $java)( | $kotlin)\
+( | $package)\
+( | $gradle)( | $maven)\
+( | $jobs)\
+( | $battery)\
+( | $memory_usage)\
 $all\
 $fill\
-(\\[$git_branch( $git_commit)( $git_state)( $git_metrics)( $git_status)\\])\
+(\\[$git_branch( | $git_commit)( | $git_state)( | $git_metrics)( | $git_status)\\])\
 $line_break\
 $character
 """
@@ -34,14 +34,14 @@ follow_symlinks = true        # default: true
 
 [aws]
 disabled = false              # default: false
-format = '\[[$symbol($profile)(\($region\))(\[$duration\])]($style)\] '
+format = '[$symbol($profile)(\($region\))(\[$duration\])]($style)'
 style = 'bold blue'
 force_display = false         # default: false
 
 
 [battery]
 disabled = false               # default: false
-format = '\[[$symbol$percentage]($style)\] '
+format = '[$symbol$percentage]($style)'
 
 [[battery.display]]
 threshold = 10                # default: 10
@@ -51,12 +51,12 @@ style = 'bold red'
 [character]
 disabled = false              # default: false
 format = '$symbol '
-success_symbol = '[\$](green)'
+success_symbol = '[\$](bold green)'
 error_symbol = '[!\$](bold red)'
 
 [cmd_duration]
 disabled = false              # default: false
-format = '\[[⏱ $duration]($style)\] '
+format = '[⏱ $duration]($style)'
 min_time = 2_000              # default: 2_000 (ms)
 show_milliseconds = true      # default: false
 style = 'bold yellow'
@@ -65,15 +65,15 @@ min_time_to_notify = 45_000   # default: 45_000 (ms); Shortest duration for noti
 
 [container]
 disabled = false              # default: false
-format = '\[[$symbol \[$name\]]($style)\] '
+format = '[$symbol \[$name\]]($style)'
 style = 'bold red dimmed'
 
 [directory]
 disabled = false              # default: false
-format = '[$path]($style)[$read_only]($read_only_style) '
+format = '[$path]($style)[$read_only]($read_only_style)'
 truncation_length = 3         # default: 3
 truncate_to_repo = false      # default: true
-style = 'cyan'
+style = 'bold white'
 truncation_symbol = '…/'      # default: ''
 #! before_repo_root_style     # default: $style
 #! repo_root_style            # default: $style
@@ -83,7 +83,7 @@ home_symbol = '~'
 
 [direnv]
 disabled = false              # default: true
-format = '\[[$symbol( $loaded)(/$allowed)]($style)\] '
+format = '[$symbol( $loaded)(/$allowed)]($style)'
 symbol = 'direnv'            # default: 'direnv '; The symbol used before displaying the direnv context
 style = 'bold bright-yellow'
 detect_extensions = []
@@ -99,7 +99,7 @@ unloaded_msg = 'not loaded'
 # 12/17/26: doesn't seem to want to light up
 [docker_context]
 disabled = false              # default: false
-format = '\[[$symbol$context]($style)\] '
+format = '[$symbol$context]($style)'
 only_with_files = true        # default: true; Only show when there's a match
 detect_extensions = []
 detect_files = ['compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
@@ -158,7 +158,7 @@ style = 'bold purple'
 
 [gradle]
 disabled = false              # default: false
-format = '\[[$symbol]($style)\] '
+format = '[$symbol]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 detect_extensions = ['gradle', 'gradle.kts']
 detect_files = []
@@ -169,7 +169,7 @@ recursive = true              # default: false
 
 [hostname]
 disabled = false              # default: false
-format = '\[[$ssh_symbol($hostname)]($style)\] '
+format = '[$ssh_symbol($hostname)]($style)'
 ssh_only = true
 trim_at = '.'                 # default: '.'
 detect_env_vars = []
@@ -178,7 +178,7 @@ aliases = {}                  # Translate hostnames, works with trim_at
 
 [java]
 disabled = false              # default: false
-format = '\[[$symbol($version)]($style)\] '
+format = '[$symbol($version)]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 detect_extensions = ['java', 'class', 'jar', 'gradle', 'clj', 'cljc']
 detect_files = ['pom.xml', 'build.gradle.kts', 'build.sbt', '.java-version', 'deps.edn', 'project.clj', 'build.boot', '.sdkmanrc']
@@ -188,7 +188,7 @@ style = 'bold 208' # orange
 
 [jobs]
 disabled = false              # default: false
-format = '\[[$symbol( $number)]($style)\] '
+format = '[$symbol( $number)]($style)'
 symbol_threshold = 1          # default: 1; Show symbol if the job count is at least symbol_threshold
 number_threshold = 2          # default: 2; Show the number of jobs if the job count is at least number_threshold
 symbol = "J"
@@ -201,7 +201,7 @@ format = '[$symbol($version)]($style)'
 [kubernetes]
 # See: https://starship.rs/config/#kubernetes
 disabled = false              # default: true
-format = '\[[$symbol$context( \($namespace\))]($style)\] '
+format = '[$symbol$context( \($namespace\))]($style)'
 style = 'cyan bold'
 detect_extensions = []
 detect_files = []
@@ -217,7 +217,7 @@ disabled = true              # default: true
 
 [maven]
 disabled = false              # default: false
-format = '\[[$symbol]($style)\] '
+format = '[$symbol]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 detect_extensions = []
 detect_files = ['pom.xml']
@@ -228,13 +228,13 @@ recursive = true              # default: false
 
 [memory_usage]
 disabled = false              # default: true
-format = '\[$symbol[$ram_pct]($style)\] '
-threshold = 80                # Hide the memory usage unless it exceeds this percentage.
+format = '$symbol[$ram_pct]($style)'
+threshold = 90                # default: 75; Hide the memory usage unless it exceeds this percentage
 style = 'bold red'
 
 [mise]
 disabled = false              # default: true
-format = '\[[$symbol$health]($style)\] '
+format = '[$symbol$health]($style)'
 symbol = 'mise '
 style = 'bold purple'
 detect_extensions = []
@@ -249,14 +249,14 @@ format = '[$symbol]($style)'
 
 [package]
 disabled = true              # default: false
-format = '\[[$symbol$version]($style)\] '
+format = '[$symbol$version]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 style = 'bold 208' # orange
 display_private = false
 
 [python]
 disabled = false              # default: false
-format = '\[[${symbol}${pyenv_prefix}(${version})(\($virtualenv\))]($style)\] '
+format = '[${symbol}${pyenv_prefix}(${version})(\($virtualenv\))]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 symbol = '🐍 '
 style = 'yellow bold'
@@ -271,7 +271,7 @@ generic_venv_names = []       # Which venv names should be replaced with the par
 
 [rust]
 disabled = false              # default: false
-format = '\[[$symbol($version)]($style)\] '
+format = '[$symbol($version)]($style)'
 detect_extensions = ['rs']
 detect_files = ['Cargo.toml']
 detect_folders = []
@@ -286,11 +286,11 @@ style = 'white bold'
 
 [shlvl]
 disabled = true              # default: true
-format = '\[[$symbol$shlvl]($style)\] '
+format = '[$symbol$shlvl]($style)'
 
 [status]
 disabled = true              # default: true
-format = '\[[$symbol]($style)\] '
+format = '[$symbol]($style)'
 symbol = 'X'                  # default: '❌'
 success_symbol = '.'     # \uf00c = 
 not_executable_symbol = '🚫'
@@ -299,18 +299,18 @@ style = 'bold red'
 success_style = 'bold green'
 pipestatus = false            # default: false; Enable pipestatus reporting
 pipestatus_separator = '|'    # The symbol used to separate pipestatus segments (supports formatting)
-pipestatus_format = '\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '
+pipestatus_format = '$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($styl'
 pipestatus_segment_format = ''
 
 [sudo]
 disabled = false              # default: true
-format = '\[[as $symbol]($style)\] '
+format = '[as $symbol]($style)'
 symbol = '🧙 '
 style = 'bold blue'
 
 [terraform]
 disabled = false              # default: false
-format = '\[[$symbol$workspace]($style)\] '
+format = '[$symbol$workspace]($style)'
 version_format ='v${raw}'     # Available vars are raw [default], major, minor, & patch
 detect_extensions = ['tf', 'tofu', 'tfplan', 'tfstate']
 detect_files = []
@@ -320,11 +320,11 @@ commands = [ ['terraform','version'], ['tofu','version'] ] # How to detect what 
 
 [time]
 disabled = true               # default: true
-format = '\[[$time]($style)\] '
+format = '[$time]($style)'
 
 [username]
 disabled = false              # default: false
-format = '\[[$user]($style)\] '
+format = '[$user]($style)'
 style_root = 'bold red'       # The style used when the user is root/admin
 style_user = 'bold yellow'    # The style used for non-root users
 detect_env_vars = []
