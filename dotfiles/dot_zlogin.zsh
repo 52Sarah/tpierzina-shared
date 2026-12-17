@@ -29,8 +29,16 @@ source ~/.sh_bootstrap
   export ENV=~/.zlogin
 
 
-  # iTerm2 shell integration
-  .tick-and-source .tick-zlogin ~/.iterm2_shell_integration.zsh
+  # iTerm2 shell integration needs to run after all other env setup
+  .setup-iterm() {
+    if [[ -n "$_DOT_SKIP_ITERM_SETUP" ]]; then
+      .tick-sh-rc "[skip] _DOT_SKIP_ITERM_SETUP detected"
+      return 0
+    fi
+  
+    [[ -e ~/.iterm2_shell_integration.zsh ]] && .tick-and-source .tick-zlogin ~/.iterm2_shell_integration.zsh
+  }
+  .setup-iterm
   
 
   .dot-source-extra-files $dot_fname

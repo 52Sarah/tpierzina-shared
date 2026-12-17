@@ -1,10 +1,9 @@
 #!/usr/bin/env zsh
 
 # Scale memory numbers to TB/GB/MB/KB; $1 = bytes, $2 = places [1]
-nice_byte_size() {
-    local orig="$(from_stdin)"
-    [[ -z "$orig" ]] && orig="$1" && shift
-    local places="${1:-1}" && shift
+nice-byte-size() {
+    local orig="$1"
+    local places="${2:-1}"
 
     cleaned_orig="${orig//,/}"
     [[ -z "$cleaned_orig" ]] && return 1
@@ -25,9 +24,9 @@ nice_byte_size() {
 }
 
 # Scale milliseconds to d/h/m/s; $1 = milliseconds, $2 = places [1]
-nice_milliseconds() {
-    local orig="$1"; shift
-    local places="${1:-1}"; shift
+nice-milliseconds() {
+    local orig="$1"
+    local places="${2:-1}"
     cleaned_orig="${orig//,/}"
     [[ -z "$cleaned_orig" ]] && return 1
     [[ ! $cleaned_orig =~ ^[[:digit:]]+$ ]] && echo "$orig" && return 0
@@ -48,7 +47,7 @@ nice_milliseconds() {
 
 # Insert commas into large numbers
 commafy() {
-    local orig="$1"; shift
+    local orig="$1"
     cleaned_orig="${orig//,/}"
     [[ -z "$cleaned_orig" ]] && return 1
     [[ ! $cleaned_orig =~ ^[[:digit:]]+.*$ ]] && eecho "$orig" && return 1
@@ -63,9 +62,9 @@ commafy() {
 }
 
 # Usage: [ms places] [format]
-datetime_plus_ms() {
-  local places="${1:-3}" && shift
-  local format="${1:-%D %T}" && shift
+datetime-plus-ms() {
+  local places="${1:-3}"
+  local format="${2:-%D %T}"
   local ms="$(perl - <<-'EOF'
     use Time::HiRes qw(time);
     my $t = time;

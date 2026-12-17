@@ -16,10 +16,7 @@ source ~/.sh_bootstrap
 
   .dot-ok-to-skip ~/$dot_fname && return 
 
-  .reload-profile() {
-    .dot-reset-loaded
-    eval-quiet . ~/.profile
-  }
+  .reload-profile() { .dot-reset-mtimes; eval-quiet source ~/.profile; }
 
   .tick-profile() { .tick -s '.profile' "$@"; }
   .tick-start-line .tick-profile $dot_fname

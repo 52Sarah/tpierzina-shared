@@ -4,19 +4,6 @@
 # The Acme-specific dotfiles are meant as templates for future hooks.
 
 .sh-rc-Acme-wrapper() {
-  local dot_fname='.sh_rc.Acme'
-
-  # Do not execute scripts if they have already been run this session and are not modified since.
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-sh-rc-Acme() {
-    .dot-reset-mtimes
-    eval-quiet source ~/.sh_rc.Acme
-  }
-
-  .tick-sh-rc-Acme() { .tick -s '.sh_rc.Acme' "$@"; }
-  .tick-start-line .tick-sh-rc-Acme $dot_fname
-
 
   #
   ### GCLOUD aliases
@@ -24,8 +11,8 @@
   alias gcp='gcloud'
   alias gcp-projects-list='eval-quiet gcloud projects list'
   alias gcp-config-list='eval-quiet gcloud config list'
-  alias gcp-config-set-project-sandbox-devl='eval-quiet gcloud config set project sandbox-devl-3470794309'
-  alias gcp-config-set-project-dlic-np-dev='eval-quiet gcloud config set project dlic-np-dev-3824380783'
+  alias gcp-config-set-project-sandbox-devl='eval-quiet gcloud config set project GCP_ID'
+  alias gcp-config-set-project-dlic-np-dev='eval-quiet gcloud config set project GCP_ID'
 
   #
   ### GRADLE aliases
@@ -66,24 +53,19 @@
   ### ONYX environment initialization
   #
   if ! is-shell-interactive; then
-    .tick-sh-rc-Acme "[skip] Onyx: shell is not interactive"
+    .tick-sh-rc "[skip] Onyx: shell is not interactive"
   else
     .setup-onyx() {
-      .tick-sh-rc-Acme "[start] Onyx initialization, INTELLIJ_ENVIRONMENT_READER='$INTELLIJ_ENVIRONMENT_READER'"
+      .tick-sh-rc "[start] Onyx initialization, INTELLIJ_ENVIRONMENT_READER='$INTELLIJ_ENVIRONMENT_READER'"
 
       export ONYX_DEBUG=false; [[ -n "$INTELLIJ_ENVIRONMENT_READER" ]] && export ONYX_DEBUG=false
       export ONYX_TRACE=false
       export ONYX_NO_PROFILE=true
       export LOAD_PARALLEL=true
 
-      .tick-sh-rc-Acme " [end] Onyx initialization"
+      .tick-sh-rc " [end] Onyx initialization"
     }
     .setup-onyx
   fi
-
-  .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
-
-  .tick-sh-rc-Acme "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
 }
 .sh-rc-Acme-wrapper && unset -f .sh-rc-Acme-wrapper

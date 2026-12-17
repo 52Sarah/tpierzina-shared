@@ -25,10 +25,7 @@
   # Do not execute scripts if they have already been sourced this session.
   .dot-ok-to-skip ~/$dot_fname && return 
 
-  .reload-sh-login() {
-    .dot-reset-loaded
-    eval-quiet source ~/.sh_login
-  }
+  .reload-sh-login() { .dot-reset-mtimes; eval-quiet source ~/.sh_login; }
 
   export _TICK_INDENT=
   .tick-sh-login() { .tick -s ".sh_login" "$@"; }
@@ -36,111 +33,8 @@
 
 
   #
-  ### 'less' setup
+  ### Insert .*login specific setup here.
   #
-  # See: https://ss64.com/bash/less.html
-  # -#, --shift               Percent of screen to scroll right and left for wide files
-  # -A, --SEARCH-SKIP-SCREEN  Search just after current line, not visible page
-  # -F, --quit-if-one-screen  Do not display prompt for short files
-  # -g, --hilite-search       Only hilite one search result
-  # -i, --ignore-case         Ignore case unless pattern contains uppercase letters
-  # -J, --status-column       Displays column at left for search matches
-  # -m, --long-prompt         Prompts like 'more'; -M even more verbose
-  # -n, --line-numbers        Suppress line numbers in prompt
-  # -N, --LINE-NUMBERS        Show line numbers at start of each line
-  # -q, --quit-at-eof         Exit second time at eof, not just with 'q'; -Q quits first time
-  # -r, --raw-control-chars   Render all escape sequences properly; -R renders only colors
-  # -s, --squeeze-blank-lines Consecutive blank lines shown as one
-  # -S, --chop-long-lines     Truncate long lines, do not wrap
-  # -w, --hilite-unread       Highlight "new" line after 1+ pages forward movement; -W after any 1+ lines
-  # -X, --no-init             Do not clear screen when loading
-  export LESS='--shift=.33 --SEARCH-SKIP --quit-if-one --status-column --LONG-PR --quit-at-eof --raw --squeeze --HILITE-UNREAD --no-init'
-  export LESSEDIT='subl --new-window --wait --stay %f\:%lm'
-
-  #
-  ### GIT (basic aliases and functions)
-  #
-  alias gbr='eval-quiet git branch'
-  alias gbrv='eval-quiet git brv' # git-extras
-  alias gbr-rm='eval-quiet git br-rm'
-  alias gbr-mv='eval-quiet git br-mv'
-  alias gbr-cp='eval-quiet git br-cp'
-  #
-  git-branch-print() {
-    git branch --show-current
-  }
-  #
-  # make a backup copy of current branch using timestamp 'mmdd' as default suffix
-  git-branch-bak() {
-    local mmdd="${1:-$(date +'%m%d')}"
-    local git_branch="$(git-branch-print)"
-    eval-quiet git br-cp \"$git_branch\" \"${git_branch}.BAK.${mmdd}\"
-  }
-  alias gbr-bak='eval-quiet git-branch-bak'
-  #
-  git-branch-set-upstream() {
-    eval-quiet git branch --set-upstream-to "origin/$(git-branch-print)"
-  }
-  git-branch-set-upstream-to() { 
-    eval-quiet git branch --set-upstream-to "${@:-origin/$(git-branch-print)}"
-  }
-  git-branch-unset-upstream() { 
-    eval-quiet git branch --unset-upstream
-  }
-  #
-  git-rebase-develop() {
-    eval-quiet git fetch \
-    && eval-quiet git rebase origin/develop
-  }
-  git-rebase-main() {
-    eval-quiet git fetch \
-    && eval-quiet git co main \
-    && eval-quiet git pull --ff-only --progress \
-    && eval-quiet git co - \
-    && eval-quiet git rebase main \
-    && eval-quiet git log -n 5
-  }
-  #
-  alias gl='eval-quiet git log -n 5'
-  alias glo='eval-quiet git log1 -n 5'
-  alias glog='eval-quiet git log2 -n 5'
-  #
-  alias gpff='eval-quiet git pull --ff-only --progress'
-  #
-  alias git-rebase-abort='eval-quiet git rebase --abort'
-  #
-  alias gs='eval-quiet git stash'
-  alias gs-help='eval-quiet git stash -h'
-  alias gs-list='eval-quiet git stash list' 
-  alias gs-listd='eval-quiet git stash list --date=short' 
-  alias gs-lists='eval-quiet git stash list --stat' 
-  alias gs-apply='eval-quiet git stash apply' 
-  alias gs-show='eval-quiet git stash show'
-  #
-  alias gsa='eval-quiet gs-apply'
-  alias gsl='eval-quiet gs-list' 
-  alias gsld='eval-quiet gs-listd' 
-  alias gsls='eval-quiet gs-list --stat' 
-  alias gss='eval-quiet gs-show' 
-  #
-  alias gst='eval-quiet git st'
-  alias gsta='eval-quiet git st1'
-  alias gstat='eval-quiet git st2'
-  alias gstatu='eval-quiet git st3'
-  #
-  alias gacp='eval-quiet git status && git add --verbose . && git commit -F - && git push'
-
-  #
-  ### IntelliJ IDEA
-  #
-  # Use `idea` as a command-line launcher for IntelliJ IDEA
-  idea() {
-    open -a 'IntelliJ IDEA' $@ 2> /dev/null || open -a 'IntelliJ IDEA CE' $@
-  }
-  #
-  # Make key env vars available to UI apps, esp. IntelliJ
-  launchctl setenv PATH "$PATH"
-  launchctl setenv JAVA_HOME "$JAVA_HOME"
 
 
   .dot-source-extra-files $dot_fname

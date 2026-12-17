@@ -22,8 +22,8 @@
 ### Shell detection helpers
 #
 shell-name() { echo "${SHELL##*/}"; }
-is-zsh() { [[ "$0" =~ zsh ]]; }
-is-bash() { [[ "$0" =~ bash ]]; }
+is-zsh() { [[ -n "$ZSH_VERSION" ]]; }
+is-bash() { [[ -n "$BASH_VERSION" ]]; }
 is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
 #
 is-shell-interactive() { [[ "$-" =~ i ]]; }
@@ -87,7 +87,7 @@ file-mtime() {
 #
 .dot-reset-mtimes() {
   # echo >&2 ".sh_bootstrap: .dot-reset-mtimes _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR"
-  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp}_dot_mtimes"
+  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp/}_dot_mtimes"
   rm -rf "$_DOT_MTIMES_DIR"
 }
 #
@@ -162,43 +162,124 @@ file-mtime() {
   alias deval=eval-debug veval=eval-verbose qeval=eval-quiet
 
   #
+  ### terminal/pipe helpers
+  #
+  # [[ -t 0 ]] is true if stdin is a terminal, false if via pipe; from: https://stackoverflow.com/a/30520299
+  # Note that 0 is stdin, 1 stdout, 2 stderr
+  #
+  is-stdin-terminal() {
+    [[ -t 0 ]]
+  }
+  is-stdin-pipe() {
+    ! [[ -t 0 ]]
+  }
+  #
+  is-stdout-terminal() {
+    [[ -t 1 ]]
+  }
+  is-stdout-pipe() {
+    ! [[ -t 1 ]]
+  }
+
   ### string helpers
   #
   # Modeled after jakarta-commons-lang's human-readable function names.
   # See: https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/StringUtils.html
   #
-  #
   string-length() {
-    local s="$*"
+    local s
+    if is-stdin-terminal; then
+      s="$*"
+    else
+      read s
+    fi
     echo ${#s}
   }
   #
+  # string indexes are 0-based
   substring() {
-    [[ -z "$2" ]] && >&2 echo "usage: substring text start_inclusive [end_exclusive]" && return 1
-    if [[ -z "$3" ]]; then
-      echo "${1:$2}"
+    local text
+    if is-stdin-terminal; then
+      [[ -z "$2" ]] && echo-stderr "usage: substring text start [len]" && return 1
+      text="$1"
+      shift 1
     else
-      echo "${1:$2:$(($3 - 1))}"
+      [[ -z "$1" ]] && echo-stderr "usage: substring start [len] <<< text" && return 1
+      read text
+    fi
+    local start=$1 len=$2
+    if [[ -z "$len" ]]; then
+      echo "${text:$start}"
+    else
+      echo "${text:$start:$len}"
     fi
   }
   #
   substring-before-first() {
-    echo "${1%%$2*}"
+    local text
+    if is-stdin-terminal; then
+      [[ -z "$2" ]] && >&2 echo "usage: substring-before-first text delim" && return 1
+      text="$1"
+      shift 1
+    else
+      [[ -z "$1" ]] && >&2 echo "usage: substring-before-first delim <<< text" && return 1
+      read text
+    fi
+    echo "${text%%$1*}"
   }
   substring-before-last() {
-    [[ -z "$2" ]] && >&2 echo "usage: substring-before-last text delim" && return 1
-    echo "${1%$2*}"
+    local text
+    if is-stdin-terminal; then
+      [[ -z "$2" ]] && >&2 echo "usage: substring-before-last text delim" && return 1
+      text="$1"
+      shift 1
+    else
+      [[ -z "$1" ]] && >&2 echo "usage: substring-before-last delim <<< text" && return 1
+      read text
+    fi
+    echo "${text%$1*}"
   }
   #
   substring-after-first() {
-    [[ -z "$2" ]] && >&2 echo "usage: substring-after-first text delim" && return 1
-    echo "${1#*$2}"
+    local text
+    if is-stdin-terminal; then
+      [[ -z "$2" ]] && >&2 echo "usage: substring-after-first text delim" && return 1
+      text="$1"
+      shift 1
+    else
+      [[ -z "$1" ]] && >&2 echo "usage: substring-after-first delim <<< text" && return 1
+      read text
+    fi
+    echo "${text#*$1}"
   }
   substring-after-last() {
-    [[ -z "$2" ]] && >&2 echo "usage: substring-after-last text delim" && return 1
-    echo "${1##*$2}"
+    local text
+    if is-stdin-terminal; then
+      [[ -z "$2" ]] && >&2 echo "usage: substring-after-last text delim" && return 1
+      text="$1"
+      shift 1
+    else
+      [[ -z "$1" ]] && >&2 echo "usage: substring-after-last delim <<< text" && return 1
+      read text
+    fi
+    echo "${text##*$1}"
   }
 
+  #
+  ### Introspect executables: alias, keyword, function, builtin, filel
+  #
+  typeof() {
+    [[ -z "$1" ]] && echo-stderr "usage: typeof name" && return 1
+    local name=$1
+    if is-zsh; then
+      local type="$(whence -w $name | substring-after-first ': ')"
+      [[ "$type" == 'none' ]] && return 1
+      echo "$type"
+    else
+      type $name
+    fi
+  }
+  #
   # True if $1 is any kind of executable command: alias, keyword, function, builtin, file
   is-command() {
     [[ -z "$1" ]] && echo-stderr "usage: is-command name" && return 1
@@ -208,15 +289,13 @@ file-mtime() {
       type $1 >& /dev/null
     fi
   }
-
-  # True if $1 is a shell function
+  is-alias() {
+    [[ -z "$1" ]] && echo-stderr "usage: is-alias name" && return 1
+    [[ "$(typeof $1)" == "alias" ]]
+  }
   is-function() {
     [[ -z "$1" ]] && echo-stderr "usage: is-function name" && return 1
-    if is-zsh; then
-      [[ "$(whence -w $1)" == "$1: function" ]]
-    else
-      [[ "$(type -t $1)" == "function" ]]
-    fi
+    [[ "$(typeof $1)" == "function" ]]
   }
 
   # Source given file(s). If a file does not exist, echo a non-quiet warning but ignore the error.
@@ -323,7 +402,7 @@ file-mtime() {
 
   # Replace newlines, carriage-returns and tabs with \n, \r and \t.
   echo-unescape() {
-    if [[ ! -t 0 ]]; then
+    if is-stdin-pipe; then
       sed -E -n 'l;' \
       | join-lines '\\n' \
       | sed -E 's/\$(\\n)/\1/g; s/\$$//g;'
@@ -447,53 +526,53 @@ file-mtime() {
   # from: https://stackoverflow.com/a/30520299
   #
   trim() {
-    [[ ! -t 0 ]] && sed -E -e 's/[[:space:]]*(.*)[[:space:]]*/\1/g' && return 0
+    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)[[:space:]]*/\1/g' && return 0
     trim <<< $@
   }
   rtrim() {
-    [[ ! -t 0 ]] && sed -E -e 's/(.*)[[:space:]]*/\1/g' && return 0
+    is-stdin-pipe && sed -E -e 's/(.*)[[:space:]]*/\1/g' && return 0
     [[ -z "$1" ]] && >&2 echo "usage: rtrim str [...], or ... | rtrim" && return 1
     rtrim <<< $@
   }
   ltrim() {
-    [[ ! -t 0 ]] && sed -E -e 's/[[:space:]]*(.*)/\1/g' && return 0
+    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)/\1/g' && return 0
     [[ -z "$1" ]] && >&2 echo "usage: ltrim str [...], or ... | ltrim" && return 1
     ltrim <<< $@
   }
   #
   upper() {
-    [[ ! -t 0 ]] && tr '[:lower:]' '[:upper:]' && return 0
+    is-stdin-pipe && tr '[:lower:]' '[:upper:]' && return 0
     [[ -z "$1" ]] && >&2 echo "usage: upper word [...], or ... | upper" && return 1
     upper <<< $@
   }
   lower() {
-    [[ ! -t 0 ]] && tr '[:upper:]' '[:lower:]' && return 0
+    is-stdin-pipe && tr '[:upper:]' '[:lower:]' && return 0
     [[ -z "$1" ]] && >&2 echo "usage: lower word [...], or ... | lower" && return 1
     lower <<< $@
   }
   #
   # Compress value of $HOME to ~
   tilde() {
-    [[ ! -t 0 ]] && _tilde-home-compress-expand 'tilde' '${path//$HOME/\~}' $@ && return 0
+    is-stdin-pipe && _tilde-home-compress-expand 'tilde' '${path//$HOME/\~}' $@ && return 0
     [[ -z "$1" ]] && printf '\n' && return 0
     tilde <<< $@
   }
   alias tilde-compress=tilde
   # Expand '~' to value of $HOME
   tilde-expand() {
-    [[ ! -t 0 ]] && _tilde-home-compress-expand 'tilde-expand' '${path//\~/$HOME}' && return 0
+    is-stdin-pipe && _tilde-home-compress-expand 'tilde-expand' '${path//\~/$HOME}' && return 0
     [[ -z "$1" ]] && echo-stderr "usage: tilde-expand path [...]" && return 1
     tilde-expand <<< $@
   }
   #
   # Compress user's home folder to the literal string '$HOME' (for writing commands to a script file, generally)
   home-compress() {
-    [[ ! -t 0 ]] && _tilde-home-compress-expand 'home-compress' '${path//$HOME/\$HOME}' $@ && return 0
+    is-stdin-pipe && _tilde-home-compress-expand 'home-compress' '${path//$HOME/\$HOME}' $@ && return 0
     [[ -z "$1" ]] && echo-stderr "usage: home-compress path [...]" && return 1
     home-compress <<< $@
   }
   home-expand() {
-    [[ ! -t 0 ]] && _tilde-home-compress-expand 'home-expand' '${path//\$HOME/$HOME}' $@ && return 0
+    is-stdin-pipe && _tilde-home-compress-expand 'home-expand' '${path//\$HOME/$HOME}' $@ && return 0
     [[ -z "$1" ]] && echo-stderr "usage: home-expand path [...]" && return 1
     home-expand <<< $@
   }

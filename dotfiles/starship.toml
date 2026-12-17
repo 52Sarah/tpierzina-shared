@@ -233,7 +233,7 @@ threshold = 90                # default: 75; Hide the memory usage unless it exc
 style = 'bold red'
 
 [mise]
-disabled = false              # default: true
+disabled = true               # default: true
 format = '[$symbol$health]($style)'
 symbol = 'mise '
 style = 'bold purple'

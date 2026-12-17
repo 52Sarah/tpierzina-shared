@@ -9,10 +9,7 @@
   # Do not execute scripts if they have already been sourced this session.
   .dot-ok-to-skip ~/$dot_fname && return 
 
-  .reload-bashrc-Acme() {
-    .dot-reset-loaded
-    eval-quiet source ~/.bashrc.Acme
-  }
+  .reload-bashrc-Acme() { .dot-reset-mtimes; eval-quiet source ~/.bashrc.Acme; }
 
   .tick-bashrc-Acme() { .tick -s '.bashrc.Acme' "$@"; }
   .tick-start-line .tick-bashrc-Acme $dot_fname

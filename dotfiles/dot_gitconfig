@@ -118,7 +118,7 @@
 
 [fetch]
   output = compact  # branchName -> origin/* instead of origin/branchName
-  #! prune = true
+  prune = true
   #! showForcedUpdates = true
   writeCommitGraph = true
 
@@ -126,6 +126,9 @@
   fallbackToNoIndex = true
   lineNumber = true
   patternType = extended
+
+[init]
+  defaultBranch = main
 
 [log]
   abbrevCommit = true  #! false
@@ -139,18 +142,18 @@
   #! autoStash = false
   directoryRenames = true  # default: conflict
   ff = only
-  guitool = bc
   renames = copies
   #! stat = true
-  tool = bc
   #! verbosity = 2  # 2 is conflicts and file changes
 
-[mergetool "bc"]
-  trustExitCode = true
+  # If BeyondCompare is installed, activate these lines
+  #   guitool = bc
+  #   tool = bc
+  # [mergetool "bc"]
+  #   trustExitCode = true
 
 [pull]
   ff = only
-  rebase = true
 
 [push]
   # Possible values for push.default:

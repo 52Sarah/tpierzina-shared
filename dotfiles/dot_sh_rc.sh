@@ -49,21 +49,16 @@
     .tick-sh-rc '... prepended ~/bin to PATH'
   fi
 
-  #
-  ### ASDF
-  #
-  .tick-and-source .tick-sh-rc ~/.asdf/asdf.sh
 
   #
-  ### DOCKER
-  #
-  [[ -d ~/.docker/bin ]] && path-append "$HOME/.docker/bin"
-
-  #
-  ###  HOMEBREW
-  #
+  ### HOMEBREW: Several tools rely on Homebrew being set up, so initialiaze it first.
+  # 
   .setup-homebrew() {
-    .tick-sh-rc "[start] .setup-homebrew, INTELLIJ_ENVIRONMENT_READER=$INTELLIJ_ENVIRONMENT_READER"
+    if [[ -n "$_DOT_SKIP_HOMEBREW_SETUP" ]]; then
+      .tick-sh-rc "[skip] _DOT_SKIP_HOMEBREW_SETUP detected"
+      return 0
+    fi
+    .tick-sh-rc "[start] .setup-homebrew"
 
     local brew_binary="$(glob-path-first /usr/local/bin/brew /opt/homebrew/bin/brew)"
     if [[ ! -e "$brew_binary" ]]; then
@@ -97,38 +92,240 @@
   .setup-homebrew
 
   #
+  ### ASDF
+  #
+  [[ -e ~/.asdf/asdf.sh ]] && .tick-and-source .tick-sh-rc ~/.asdf/asdf.sh
+
+  #
+  ### DOCKER
+  #
+  .setup-docker() {
+    if ! is-command docker; then
+      [[ ! -d ~/.docker/bin ]] && return 1
+      path-append "$HOME/.docker/bin"
+    fi
+    
+    docker-ls-containers() { 
+      eval-quiet docker container ls --all \
+        --format "'table {{.ID}}\\t{{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.RunningFor}}\t{{.Networks}}\\t{{.Ports}}'" $@
+      }
+    docker-ls-images() { 
+      eval-quiet docker image ls --all \
+        --format "'table {{.ID}}\\t{{.Image}}\\t{{.CreatedAt}}\\t{{.Size}}\\t{{.Networks}}\\t{{.Ports}}'" $@
+      }
+  }
+  .setup-docker
+
+  #
+  ### GIT
+  #
+  .setup-git() {
+    alias gbr='eval-quiet git branch'
+    alias gbrv='eval-quiet git brv' # git-extras
+    alias gbr-rm='eval-quiet git br-rm'
+    alias gbr-mv='eval-quiet git br-mv'
+    alias gbr-cp='eval-quiet git br-cp'
+    #
+    git-branch-print() {
+      git branch --show-current
+    }
+    #
+    # make a backup copy of current branch using timestamp 'mmdd' as default suffix
+    git-branch-bak() {
+      local mmdd="${1:-$(date +'%m%d')}"
+      local git_branch="$(git-branch-print)"
+      eval-quiet git br-cp \"$git_branch\" \"${git_branch}.BAK.${mmdd}\"
+    }
+    alias gbr-bak='eval-quiet git-branch-bak'
+    #
+    git-branch-set-upstream() {
+      eval-quiet git branch --set-upstream-to "origin/$(git-branch-print)"
+    }
+    git-branch-set-upstream-to() { 
+      eval-quiet git branch --set-upstream-to "${@:-origin/$(git-branch-print)}"
+    }
+    git-branch-unset-upstream() { 
+      eval-quiet git branch --unset-upstream
+    }
+    #
+    git-rebase-develop() {
+      eval-quiet git fetch \
+      && eval-quiet git rebase origin/develop
+    }
+    git-rebase-main() {
+      eval-quiet git fetch \
+      && eval-quiet git co main \
+      && eval-quiet git pull --ff-only --progress \
+      && eval-quiet git co - \
+      && eval-quiet git rebase main \
+      && eval-quiet git log -n 5
+    }
+    #
+    alias gl='eval-quiet git log -n 5'
+    alias glo='eval-quiet git log1 -n 5'
+    alias glog='eval-quiet git log2 -n 5'
+    #
+    alias gpff='eval-quiet git pull --ff-only --progress'
+    #
+    alias git-rebase-abort='eval-quiet git rebase --abort'
+    #
+    alias gs='eval-quiet git stash'
+    alias gs-help='eval-quiet git stash -h'
+    alias gs-list='eval-quiet git stash list' 
+    alias gs-listd='eval-quiet git stash list --date=short' 
+    alias gs-lists='eval-quiet git stash list --stat' 
+    alias gs-apply='eval-quiet git stash apply' 
+    alias gs-show='eval-quiet git stash show'
+    #
+    alias gsa='eval-quiet gs-apply'
+    alias gsl='eval-quiet gs-list' 
+    alias gsld='eval-quiet gs-listd' 
+    alias gsls='eval-quiet gs-list --stat' 
+    alias gss='eval-quiet gs-show' 
+    #
+    alias gst='eval-quiet git st'
+    alias gsta='eval-quiet git st1'
+    alias gstat='eval-quiet git st2'
+    alias gstatu='eval-quiet git st3'
+    #
+    alias gacp='eval-quiet git status && git add --verbose . && git commit -F - && git push'
+
+  }
+  .setup-git
+
+  #
+  ### IntelliJ IDEA
+  #
+  # Use `idea` as a command-line launcher for IntelliJ IDEA
+  idea() {
+    open -a 'IntelliJ IDEA' $@ 2> /dev/null || open -a 'IntelliJ IDEA CE' $@
+  }
+  #
+  # Make key env vars available to UI apps, esp. IntelliJ
+  launchctl setenv PATH "$PATH"
+  launchctl setenv JAVA_HOME "$JAVA_HOME"
+
+  #
+  ### LESS
+  #
+  # See: https://ss64.com/bash/less.html
+  # -#, --shift               Percent of screen to scroll right and left for wide files
+  # -A, --SEARCH-SKIP-SCREEN  Search just after current line, not visible page
+  # -F, --quit-if-one-screen  Do not display prompt for short files
+  # -g, --hilite-search       Only hilite one search result
+  # -i, --ignore-case         Ignore case unless pattern contains uppercase letters
+  # -J, --status-column       Displays column at left for search matches
+  # -m, --long-prompt         Prompts like 'more'; -M even more verbose
+  # -n, --line-numbers        Suppress line numbers in prompt
+  # -N, --LINE-NUMBERS        Show line numbers at start of each line
+  # -q, --quit-at-eof         Exit second time at eof, not just with 'q'; -Q quits first time
+  # -r, --raw-control-chars   Render all escape sequences properly; -R renders only colors
+  # -s, --squeeze-blank-lines Consecutive blank lines shown as one
+  # -S, --chop-long-lines     Truncate long lines, do not wrap
+  # -w, --hilite-unread       Highlight "new" line after 1+ pages forward movement; -W after any 1+ lines
+  # -X, --no-init             Do not clear screen when loading
+  export LESS='--shift=.33 --SEARCH-SKIP --quit-if-one --status-column --LONG-PR --quit-at-eof --raw --squeeze --HILITE-UNREAD --no-init'
+  export LESSEDIT='subl --new-window --wait --stay %f\:%lm'
+
+  #
   ### JENV
   #
-  if is-command jenv; then
-    .setup-java-jenv() {
-      .tick-sh-rc '[start] .setup-java-jenv'
+  .setup-jenv() {
+    if [[ -d ~/.jenv ]] then
+      .tick-sh-rc '[start] .setup-jenv'
 
-      if is-zsh && [[ "$(whence -w jenv)" == "jenv: function" ]]; then
-        .tick-sh-rc 'jenv already initialized'
-      elif ! is-zsh && [[ "$(type -t)" == "function" ]]; then
-        .tick-sh-rc 'jenv already initialized'
-      else
+      if ! is-command jenv; then
         .tick-sh-rc '... initializing jenv'
         eval "$(jenv init --no-rehash -)"
-        path-prepend "$HOME/.jenv/bin"
         .tick-sh-rc "... initialized jenv"
       fi
 
       local jenv_javahome="$(jenv javahome)"
       if [[ -z "$jenv_javahome" ]]; then
-        .tick-sh-rc "jenv reports a blank JAVA_HOME"
-      elif [[ ! -d "$jenv_javahome" ]]; then
-        .tick-sh-rc "jenv reports a non-directory JAVA_HOME: $jenv_javahome"
+        .tick-sh-rc "WARNING: jenv reports a blank JAVA_HOME"
       elif [[ ! -d "$jenv_javahome/bin" ]]; then
-        .tick-sh-rc "jenv non-directory JAVA_HOME/bin: $jenv_javahome/bin"
+        .tick-sh-rc "WARNING: jenv non-directory JAVA_HOME/bin: $jenv_javahome/bin"
       else
         export JAVA_HOME="$jenv_javahome"
       fi
 
-      .tick-sh-rc "[end] .setup-java-jenv, JAVA_HOME=[$JAVA_HOME]"
+      .tick-sh-rc "[end] .setup-jenv, JAVA_HOME=[$JAVA_HOME]"
+    fi
+  }
+  .setup-jenv
+
+  #
+  ### KUBECTL
+  #
+  .setup-kubectl() {
+    ! is-command kubectl && return
+
+    .tick-sh-rc '[start] .setup-kubectl'
+
+    k-less()      { qeval kubectl $@ | less; }
+    
+    k-help()      { k-less "$@" --help; }
+    k-config()    { k-less config "$@"; }
+    k-get()       { k-less get "$@"; }
+    k-describe()  { k-less describe "$@"; }
+    k-explain()   { k-less explain "$@"; }
+    k-logs()      { k-less logs "$@"; }
+    alias k='k-less' kh='k-help' kc='k-config' kg='k-get' kd='k-describe' ke='k-explain' kl='k-logs'
+    
+    # get $1 resources (pods/deployments/etc.) for $2 app
+    k-get-resource-for-app() {
+      local res= app=
+      while [[ -n "$1" ]]; do
+        [[ "$1" = "-r" ]] && res="$2" && shift 2
+        [[ "$1" = "-a" ]] && app="$2" && shift 2
+      done
+      [[ -z "$res" && -z "$app" ]] && eecho 'usage: k-get-resource-for-app -r res -a app [kubectl_opts ...]' && return 1
+      eeval k-get $res -l "app=$app" -L 'alt-name,app,version' "$@"
     }
-    .setup-java-jenv
-  fi
+    alias kg-res-app='k-get-resource-for-app'
+
+    kg-ns() { qeval k-get namespaces "$@"; }
+
+    kg-pods() { qeval k-get pods -L alt-name,app,version "$@"; }
+    alias kgp='kg-pods'
+
+    # get pods for app $1      
+    kg-pods-app() {
+      [[ -z "$1" ]] && eecho 'usage: kg-pods-app app [kubectl_opts ...]' && return 1
+      qeval k-getres--app -r pods -a "$1"
+    }
+    kgp-app() { k-getpods--app "$@"; }
+    
+    kg-pods-grep() {
+      [[ -z "$1" ]] && echo-stderr 'usage: kg-pods-grep pattern [...]' && return 1
+      local patterns=
+      while [[ -n "$1" ]]; do patterns="$patterns|$1"; shift; done
+      qeval "kg-pods | egrep '^NAME $patterns' | egrep -v 'Completed'"
+    }
+    alias kgp-grep='kg-pods-grep'
+
+    
+    # delete all pods for app $1      
+    k-deletepods--app() {
+      [[ -z "$1" ]] && eecho 'usage: k-deletepods--app app [kubectl_opts ...]' && return 1
+      local app="$1" && shift
+      eeval kubectl delete pods -l "app=$app" "$@"
+    }
+    
+    k-logs--app() {
+      [[ -z "$1" ]] && eecho "usage: k-logs--app app [kubectl_opts ...]" && return 1
+      local app="$1" && shift
+      local now="$(date +'%Y%m%d_%H%M%S')"
+      local ns="$(kubens --current)"
+      eeval "kubectl logs -l app=$app --tail -1 $@" \
+        "| grep -E '^\{'" \
+        "| tee $ns-$app.$now.FULL.log.json" \
+        "| jq '{timestamp, logger, thread, level, message}'" \
+        " > $ns-$app.$now.log.json"
+      ls -pghF "$ns-$app.${now:0:8}_"*
+    }
+  }
+  .setup-kubectl
 
   #
   ### MISE
@@ -140,45 +337,34 @@
   fi
 
   #
-  ### PIPENV
-  #
-  if is-command pipenv; then
-    export PIPENV_SHELL="$SHELL"
-    .tick-sh-rc "pipenv: set PIPENV_SHELL=$PIPENV_SHELL"
-  fi
-
-  #
   ### POSTGRESQL (via Homebrew)
   #
-  if [[ -z "$HOMEBREW_PREFIX" ]]; then
-    .tick-sh-rc '[skip] pg: HOMEBREW_PREFIX not defined'
-  elif ! is-command brew; then
-    .tick-sh-rc '[skip] pg: brew command not installed'
-  else
-    .setup-pg() {
-      export HOMEBREW_POSTGRESQL_SERVICE='postgresql@17'
+  .setup-pg() {
+    if [[ -z "$HOMEBREW_PREFIX" ]]; then
+      .tick-sh-rc '[skip] pg: HOMEBREW_PREFIX not defined'
+    else
+      local HOMEBREW_POSTGRESQL_SERVICE='postgresql@17'
       if [[ ! -e "$HOMEBREW_PREFIX/Cellar/$HOMEBREW_POSTGRESQL_SERVICE" ]]; then
         .tick-sh-rc "[skip] .setup-pg, invalid HOMEBREW_POSTGRESQL_SERVICE=$HOMEBREW_POSTGRESQL_SERVICE"
         return 1
       fi
+      export HOMEBREW_POSTGRESQL_SERVICE
       alias pg-restart='eval-quiet brew services restart $HOMEBREW_POSTGRESQL_SERVICE'
       alias pg-start='eval-quiet brew services start $HOMEBREW_POSTGRESQL_SERVICE'
       alias pg-stop='eval-quiet brew services stop $HOMEBREW_POSTGRESQL_SERVICE'
       alias pg-info='eval-quiet brew services info -v $HOMEBREW_POSTGRESQL_SERVICE'
-    }
-   .setup-pg
-  fi
+      .tick-sh-rc "... defined pg-* aliases for $HOMEBREW_POSTGRESQL_SERVICE"
+    fi
+  }
+ .setup-pg
 
   #
   ### RANCHER DESKTOP
   #
-  .setup-rancher-desktop() {
-    if [[ -d ~/.rd/bin ]]; then
-      path-append "$HOME/.rd/bin"
-      .tick-sh-rc 'Rancher Desktop: appended ~/.rd/bin to PATH'
-    fi
-  }
-  .setup-rancher-desktop
+  if [[ -d ~/.rd/bin ]]; then
+    path-append "$HOME/.rd/bin"
+    .tick-sh-rc '... Rancher Desktop: appended ~/.rd/bin to PATH'
+  fi
 
   #
   ### SCHEMASPY
@@ -221,7 +407,7 @@
   fi
 
   #
-  ### STARSHIP: git prompt
+  ### STARSHIP: prompt
   #
   if is-command starship; then
     .tick-sh-rc '... [start] initializing starship'

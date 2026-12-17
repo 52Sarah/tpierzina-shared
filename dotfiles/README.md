@@ -26,7 +26,7 @@ The `-s` option to `ln` creates a symbolic link, and `-f` forces the link to be 
 
 ```bash
 DOTFILES=~/tpierzina-shared/dotfiles
-ALLSTATE_DOTFILES=~/tpiew-private/dotfiles
+PRIVATE_DOTFILES=~/tpiew-private/dotfiles # e.g., employer-internal
 
 ln -sfv $DOTFILES/dot_sh_bootstrap.sh ~/.sh_bootstrap
 
@@ -45,8 +45,8 @@ touch ~/.tick.enabled
 ln -sfv $DOTFILES/dot_gitconfig ~/.config/git/config
 ln -sfv $DOTFILES/dot_gitignore ~/.config/git/ignore
 
-ln -sfv $ALLSTATE_DOTFILES/dot_zshrc.allstate.zsh ~/.zshrc.allstate
-ln -sfv $ALLSTATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
+ln -sfv $PRIVATE_DOTFILES/dot_zshrc.allstate.zsh ~/.zshrc.allstate
+ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
 ```
 
 ## Environment variables and files
@@ -60,7 +60,7 @@ Checked in ~/.sh_bootstrap:
   - `_DOT_MTIMES_IGNORE`: if 1 then `.dot-ok-to-skip` will always return false
   - `_DEBUG`, `_VERBOSE`, `_QUIET`: used to control echo/printf/eval helpers, set to 1 if enabled
 
-Checked in ~/.sh_bootstrap_login:
+Checked in ~/.sh_rc:
   - `_DOT_SKIP_HOMEBREW_SETUP`
   - `_DOT_SKIP_ITERM_SETUP`
 

@@ -17,10 +17,7 @@ source ~/.sh_bootstrap
   # Do not execute scripts if they have already been sourced this session.
   .dot-ok-to-skip ~/$dot_fname && return 
 
-  .reload-bashrc() {
-    .dot-reset-loaded
-    eval-quiet source ~/.bashrc
-  }
+  .reload-bashrc() { .dot-reset-mtimes; eval-quiet source ~/.bashrc; }
 
   .tick-bashrc() { .tick -s '.bashrc' "$@"; }
   .tick-start-line .tick-bashrc $dot_fname

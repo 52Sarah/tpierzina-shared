@@ -23,10 +23,7 @@ sh-profile-wrapper() {
 
   .dot-ok-to-skip ~/$dot_fname && return 
 
-  .reload-sh-profile() {
-    .dot-reset-loaded
-    eval-quiet source ~/.sh_profile
-  }
+  .reload-sh-profile() { .dot-reset-mtimes; eval-quiet source ~/.sh_profile; }
 
   .tick-sh-profile() { .tick -s ".sh_profile" "$@"; }
   .tick-start-line .tick-sh-profile $dot_fname

@@ -25,11 +25,6 @@ source ~/.sh_bootstrap
 
 
   #
-  ### DIRENV
-  #
-  is-command direnv && eval "$(direnv hook zsh)"
-
-  #
   ### ZSH
   #
   .setup-zsh() {
@@ -141,6 +136,11 @@ source ~/.sh_bootstrap
     .tick-zshrc "[end] .setup-zsh"
   }
   .setup-zsh
+
+  #
+  ### DIRENV
+  #
+  is-command direnv && eval "$(direnv hook zsh)"
 
 
   .dot-source-extra-files $dot_fname
