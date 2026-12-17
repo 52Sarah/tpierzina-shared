@@ -12,6 +12,3 @@
 **/*.BAK.*
 
 **/build/
-
-# Private Alfred snippets
-**/Z.LOCAL-ONLY

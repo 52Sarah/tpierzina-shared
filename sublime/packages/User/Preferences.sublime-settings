@@ -76,7 +76,7 @@
 		".svn",
 		".vscode"
 	],
-	"font_face": "Hack",
+	"font_face": "Hack Nerd Font Mono",
 	"font_size": 14,
 	"highlight_line": true,
 	"highlight_modified_tabs": true,

@@ -25,6 +25,11 @@ source ~/.sh_bootstrap
 
 
   #
+  ### DIRENV
+  #
+  is-command direnv && eval "$(direnv hook zsh)"
+
+  #
   ### ZSH
   #
   .setup-zsh() {
