@@ -46,8 +46,10 @@ touch ~/.tick.enabled
 ln -sfv $DOTFILES/dot_.gitconfig ~/.config/git/config
 ln -sfv $DOTFILES/dot_.gitignore ~/.config/git/ignore
 
-ln -sfv $PRIVATE_DOTFILES/dot_zshrc.allstate.zsh ~/.zshrc.allstate
+ln -sfv $PRIVATE_DOTFILES/dot_zshrc.Acme.zsh ~/.zshrc.Acme.zsh
 ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
+ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
+ln -sfv $PRIVATE_DOTFILES/dot_.gitconfig-home ~/.gitconfig-home
 ```
 
 ## Environment variables and files

@@ -216,5 +216,5 @@
   # - bold, dim, ul (underline), blink, and reverse
   path = ~/.gitconfig__colors
 
-  #### local overrides (not checked into tpierzina-shared/dotfiles)
-  path = ~/.gitconfig__local
+  #### local overrides stored in $HOME (not checked into tpierzina-shared/dotfiles)
+  path = ~/.gitconfig-home
