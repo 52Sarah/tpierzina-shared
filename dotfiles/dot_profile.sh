@@ -32,6 +32,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-profile "[END-FILE]"
+  .tick-end-line .tick-profile $dot_fname
 }
 .profile-wrapper && unset -f .profile-wrapper .tick-profile

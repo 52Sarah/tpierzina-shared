@@ -77,7 +77,7 @@
 		".vscode"
 	],
 	"font_face": "Hack Nerd Font Mono",
-	"font_size": 16,
+	"font_size": 17,
 	"highlight_line": true,
 	"highlight_modified_tabs": true,
 	"ignored_packages": [

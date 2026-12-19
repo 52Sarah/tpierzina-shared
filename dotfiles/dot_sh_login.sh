@@ -40,6 +40,7 @@
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-sh-login "[END-FILE]"
+  .tick-end-line .tick-sh-login $dot_fname
+
 }
 .sh-login-wrapper && unset -f .sh-login-wrapper

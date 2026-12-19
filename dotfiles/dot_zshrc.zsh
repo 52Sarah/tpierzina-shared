@@ -31,7 +31,7 @@ source ~/.sh_bootstrap
     .tick-zshrc "[start] .setup-zsh"
 
     [[ -d "$HOMEBREW_PREFIX/share/zsh/site-functions" ]] && path-prepend -v FPATH "$HOMEBREW_PREFIX/share/zsh/site-functions"
-    [[ -d ~/.zfunc ]] && path-append -v FPATH "$HOME/.zfunc"
+    [[ -d ~/.local/share/zsh/site-functions ]] && path-append -v FPATH "$HOME/.local/share/zsh/site-functions"
 
     # Terminal setup for Zsh.
     # Settings commented with "#!" represent the Zsh default.
@@ -146,7 +146,7 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-zshrc "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-zshrc $dot_fname
 }
 .zshrc-wrapper && unset -f .zshrc-wrapper
 

@@ -35,6 +35,7 @@ ln -sfv $DOTFILES/dot_sh_profile.sh ~/.sh_profile
 ln -sfv $DOTFILES/dot_sh_rc.sh ~/.sh_rc
 ln -sfv $DOTFILES/dot_sh_login.sh ~/.sh_login
 
+ln -sfv $DOTFILES/dot_zshenv.IGNORE.zsh ~/.zshenv
 ln -sfv $DOTFILES/dot_zprofile.zsh ~/.zprofile
 ln -sfv $DOTFILES/dot_zshrc.zsh ~/.zshrc
 ln -sfv $DOTFILES/dot_zlogin.zsh ~/.zlogin
@@ -42,8 +43,8 @@ ln -sfv $DOTFILES/dot_zlogin.zsh ~/.zlogin
 ln -sfv $DOTFILES/dot_tick.sh ~/.tick
 touch ~/.tick.enabled
 
-ln -sfv $DOTFILES/dot_gitconfig ~/.config/git/config
-ln -sfv $DOTFILES/dot_gitignore ~/.config/git/ignore
+ln -sfv $DOTFILES/dot_.gitconfig ~/.config/git/config
+ln -sfv $DOTFILES/dot_.gitignore ~/.config/git/ignore
 
 ln -sfv $PRIVATE_DOTFILES/dot_zshrc.allstate.zsh ~/.zshrc.allstate
 ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
@@ -62,12 +63,12 @@ Checked in ~/.sh_bootstrap:
 
 Checked in ~/.sh_rc:
   - `_DOT_SKIP_HOMEBREW_SETUP`
+  - `_DOT_SKIP_MISE_SETUP`
+  - `_DOT_SKIP_STARSHIP_SETUP`
   - `_DOT_SKIP_ITERM_SETUP`
 
-Used in multiple files:
-  - `_DOT_MTIMES` is the associative array used to hold mtimes
-
 Used internally in .tick:
+  - `_DOT_MTIMES` - the associative array used to hold mtimes
   - `_TICK_LAST_MS` - used to determine gap between calls to .tick
   - `_TICK_INDENT` - indents at [start] lines, outdents at [end]/[finish] lines
 
@@ -91,29 +92,28 @@ The main dotfiles make use of several "bootstrap" files, as noted above.
 
 ### ~/.sh_bootstrap
 
-Shell-agnostic pre-bootstrap functions for all login shells.
-Functions defined here should not depend on any other startup files.
-No references to tick logging in this file.
+Shell-agnostic mimimal bootstrap functions for all login scripts.
+Functions defined here do not depend on any other startup files.
+Tick logging is loaded (lazily) in this file, but no logging calls are made from here.
 
+Highlights:
 - initializes mtime staleness map and related functions: `.dot-ok-to-skip` and `.dot-store-mtime`
-- checks its own mtime staleness
-- defines following shell functions:
-    - is-zsh
-    - is-macos, is-cygwin, is-ubuntu, is-centos, is-amazon
-    - commands to check "echo log level": `_debug`, `_verbose`, `_quiet`
-    - echo-stderr, printf-stderr
-    - "echo if" commands: echo-debug, echo-verbose, echo-quiet
-    - "printf if" commands: printf-debug, printf-verbose, printf-quiet
-    - shell agnostic regex match: matches
-    - "echo and evaluate" commands: eval-echo, eval-debug, eval-verbose, eval-quiet
-    - string helpers: substring, substring-before-first, etc.
-    - is-command
-    - safe-source
-    - path-append, path-prepend
-    - glob-path-count, glob-path-exists, glob-path-first
-    - .reload-shell (first clears mtimes)
-    - .dot-source-extra-files (sources any files with given prefix)
-- at end: loads any ~/.sh_bootstrap.* files, saves mtime
+- shell detection
+- quiet/verbose/debug handling: echo/printf, eval
+- terminal/pipe handling
+- string functions
+- reflection/inspections functions
+- safe-source function
+- path and glob handling
+- echo-status, echo-unescape, and echo-variables functions
+- du helpers
+- tilde/home handling
+- launchtctl helpers
+- ln-valid function
+- many command aliases and helper functions
+- .dot-source-extra-files (sources any files with given prefix)
+- .reload-shell
+- at end: loads any ~/.sh_bootstrap.* files
 
 ### ~/.sh_profile
 

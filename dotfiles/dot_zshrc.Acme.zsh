@@ -22,7 +22,8 @@
 
 
   .dot-store-mtime ~/$dot_fname
-  .tick-zshrc-Acme "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-zshrc-Acme $dot_fname
+
 }
 .zshrc-Acme-wrapper && unset -f .zshrc-Acme-wrapper
 

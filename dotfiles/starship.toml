@@ -15,11 +15,11 @@ format = """
 (\\[$shell\\] )\
 $directory\
 ( | $direnv)\
+( | $jobs)\
 ( | $docker_context)( | $kubernetes)\
 ( | $java)( | $kotlin)\
 ( | $package)\
 ( | $gradle)( | $maven)\
-( | $jobs)\
 ( | $battery)\
 ( | $memory_usage)\
 $all\
@@ -33,7 +33,7 @@ add_newline = true            # default: true
 follow_symlinks = true        # default: true
 
 [aws]
-disabled = false              # default: false
+disabled = true              # default: false
 format = '[$symbol($profile)(\($region\))(\[$duration\])]($style)'
 style = 'bold blue'
 force_display = false         # default: false
@@ -116,7 +116,7 @@ style = 'black bold dimmed'
 
 [fill]
 disabled = false              # default: false
-symbol = '.'
+symbol = ' '
 style = 'black'
 
 
@@ -187,7 +187,7 @@ symbol = '☕ '
 style = 'bold 208' # orange
 
 [jobs]
-disabled = false              # default: false
+disabled = true               # default: false
 format = '[$symbol( $number)]($style)'
 symbol_threshold = 1          # default: 1; Show symbol if the job count is at least symbol_threshold
 number_threshold = 2          # default: 2; Show the number of jobs if the job count is at least number_threshold
@@ -200,7 +200,7 @@ format = '[$symbol($version)]($style)'
 
 [kubernetes]
 # See: https://starship.rs/config/#kubernetes
-disabled = false              # default: true
+disabled = true               # default: true
 format = '[$symbol$context( \($namespace\))]($style)'
 style = 'cyan bold'
 detect_extensions = []
@@ -213,7 +213,7 @@ contexts = []                 # Customized styles and symbols for specific conte
 disabled = false              # default: false
 
 [localip]
-disabled = true              # default: true
+disabled = true               # default: true
 
 [maven]
 disabled = false              # default: false
@@ -303,7 +303,8 @@ pipestatus_format = '$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_
 pipestatus_segment_format = ''
 
 [sudo]
-disabled = false              # default: true
+# Tries to invoke sudo to check if the user has sudo privileges. Not sure why it happens on some machines but not others.
+disabled = true               # default: true
 format = '[as $symbol]($style)'
 symbol = '🧙 '
 style = 'bold blue'

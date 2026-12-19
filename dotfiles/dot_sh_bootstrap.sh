@@ -264,9 +264,44 @@ file-mtime() {
     fi
     echo "${text##*$1}"
   }
+  #
+  ends-with() {
+    [[ -z "$2" ]] && echo-stderr "usage: ends-with text suffix_to_test" && return 1
+    [[ "$1" =~ .*$2$ ]]
+  }
+  starts_with() {
+    [[ -z "$2" ]] && echo-stderr "usage: starts_with text prefix_to_test" && return 1
+    [[ "$1" =~ ^$2.*$ ]]
+  }
+  #
+  trim() {
+    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)[[:space:]]*/\1/g' && return 0
+    trim <<< $@
+  }
+  rtrim() {
+    is-stdin-pipe && sed -E -e 's/(.*)[[:space:]]*/\1/g' && return 0
+    [[ -z "$1" ]] && >&2 echo "usage: rtrim str [...], or ... | rtrim" && return 1
+    rtrim <<< $@
+  }
+  ltrim() {
+    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)/\1/g' && return 0
+    [[ -z "$1" ]] && >&2 echo "usage: ltrim str [...], or ... | ltrim" && return 1
+    ltrim <<< $@
+  }
+  #
+  upper() {
+    is-stdin-pipe && tr '[:lower:]' '[:upper:]' && return 0
+    [[ -z "$1" ]] && >&2 echo "usage: upper word [...], or ... | upper" && return 1
+    upper <<< $@
+  }
+  lower() {
+    is-stdin-pipe && tr '[:upper:]' '[:lower:]' && return 0
+    [[ -z "$1" ]] && >&2 echo "usage: lower word [...], or ... | lower" && return 1
+    lower <<< $@
+  }
 
   #
-  ### Introspect executables: alias, keyword, function, builtin, filel
+  ### Inspect executables: alias, keyword, function, builtin, filel
   #
   typeof() {
     [[ -z "$1" ]] && echo-stderr "usage: typeof name" && return 1
@@ -346,7 +381,14 @@ file-mtime() {
     _verbose && echo-variables --no-glob path_var $path_var
   }
   path-prepend() { path-append --prepend "$@"; }
-
+  #
+  # List path variable's elements, 1 per line. Defaults to PATH, delimiter ':'.
+  path-list() {
+    local var="${1:-PATH}" delim="${2:-:}" elems
+    is-zsh && elems="${(P)var}" || elems="${!var}"
+    split-lines "$delim" <<< "$elems"
+  }
+  alias path-echo=path-list
 
   #
   ### shell-agnostic globbing functions
@@ -434,7 +476,7 @@ file-mtime() {
   alias ev=echo-variables echo-variable=echo-variables echo-vars=echo-variables echo-var=echo-variables
 
   #
-  ### du helpers
+  ### 'du' helpers
   #
   du-dir() {
     local USAGE="usage: du-dir [--depth n] [--units h|k|m|:properties :start  --info  --no-build-cache --no-configuration-cache --no-configure-on-demand] [dir]"
@@ -500,57 +542,6 @@ file-mtime() {
   }
 
   #
-  ### path helpers
-  #
-  # List path variable's elements, 1 per line. Defaults to PATH, delimiter ':'.
-  path-list() {
-    local var="${1:-PATH}" delim="${2:-:}" elems
-    is-zsh && elems="${(P)var}" || elems="${!var}"
-    split-lines "$delim" <<< "$elems"
-  }
-  alias path-echo=path-list
-
-  #
-  ## string/list handling helpers
-  #
-  ends-with() {
-    [[ -z "$2" ]] && echo-stderr "usage: ends-with text suffix_to_test" && return 1
-    [[ "$1" =~ .*$2$ ]]
-  }
-  starts_with() {
-    [[ -z "$2" ]] && echo-stderr "usage: starts_with text prefix_to_test" && return 1
-    [[ "$1" =~ ^$2.*$ ]]
-  }
-  #
-  # The following functions operate on stdin OR $@; [[ -t 0 ]] is true if stdin is a terminal
-  # from: https://stackoverflow.com/a/30520299
-  #
-  trim() {
-    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)[[:space:]]*/\1/g' && return 0
-    trim <<< $@
-  }
-  rtrim() {
-    is-stdin-pipe && sed -E -e 's/(.*)[[:space:]]*/\1/g' && return 0
-    [[ -z "$1" ]] && >&2 echo "usage: rtrim str [...], or ... | rtrim" && return 1
-    rtrim <<< $@
-  }
-  ltrim() {
-    is-stdin-pipe && sed -E -e 's/[[:space:]]*(.*)/\1/g' && return 0
-    [[ -z "$1" ]] && >&2 echo "usage: ltrim str [...], or ... | ltrim" && return 1
-    ltrim <<< $@
-  }
-  #
-  upper() {
-    is-stdin-pipe && tr '[:lower:]' '[:upper:]' && return 0
-    [[ -z "$1" ]] && >&2 echo "usage: upper word [...], or ... | upper" && return 1
-    upper <<< $@
-  }
-  lower() {
-    is-stdin-pipe && tr '[:upper:]' '[:lower:]' && return 0
-    [[ -z "$1" ]] && >&2 echo "usage: lower word [...], or ... | lower" && return 1
-    lower <<< $@
-  }
-  #
   # Compress value of $HOME to ~
   tilde() {
     is-stdin-pipe && _tilde-home-compress-expand 'tilde' '${path//$HOME/\~}' $@ && return 0
@@ -589,7 +580,7 @@ file-mtime() {
     printf '\n'
   }
 
-#
+  #
   ### 'cd' helpers
   #
   # Change directory to the given link's target, either the file's parent or the directory itself.

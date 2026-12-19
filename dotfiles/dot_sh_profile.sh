@@ -37,7 +37,7 @@ sh-profile-wrapper() {
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-sh-profile "[END-FILE]"
+  .tick-end-line .tick-sh-profile $dot_fname
+
 }
-sh-profile-wrapper
-unset -f sh-profile-wrapper
+sh-profile-wrapper && unset -f sh-profile-wrapper

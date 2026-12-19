@@ -1,0 +1,8 @@
+# If this file is symlinked to ~/.gitconfig, it will be read after ~/.config/git/config,
+# so can be used to override the defaults in the main config file.
+#
+# E.g., employer- or client-specific values can be kept here.
+
+[user]
+  name = Todd Pierzina
+  email = Todd.Pierzina@Acme.com

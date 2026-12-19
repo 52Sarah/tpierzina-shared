@@ -44,6 +44,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-bashrc "[END-FILE]"
+  .tick-end-line .tick-bashrc $dot_fname
 }
 .bashrc-wrapper && unset -f .bashrc-wrapper

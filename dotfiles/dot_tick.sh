@@ -80,6 +80,11 @@
   local tick_fn=$1 dot_fname=$2
   $tick_fn "[START-FILE] shell:[$(shell-name), $(shell-types)], \$PPID=$PPID, mtime=$(file-mtime ~/$dot_fname)"
 }
+.tick-end-line() {
+  [[ -z "$2" ]] && echo-error "usage: .tick-end-line tick_fn dot_fname"
+  local tick_fn=$1 dot_fname=$2
+  $tick_fn "[END-FILE] $dot_fname"
+}
 #
 # Source the given file if it exists, logging before and after using the given .tick-* function.
 .tick-and-source() {

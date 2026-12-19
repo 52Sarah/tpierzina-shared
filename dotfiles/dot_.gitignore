@@ -8,7 +8,13 @@
 *.iml
 .sdkmanrc
 
+**/build/
+
+.envrc
+mise.toml
+
 **/*.BAK
 **/*.BAK.*
 
-**/build/
+**/*.IGNORE
+**/*.IGNORE.*

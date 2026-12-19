@@ -21,7 +21,7 @@
   .tick-bashrc-Acme "... nothing to initialize in ~/$dot_fname"
 
   .dot-store-mtime ~/$dot_fname
-  .tick-bashrc-Acme "[END-FILE]"
+  .tick-end-line .tick-bashrc-Acme $dot_fname
 }
 .bashrc-Acme-wrapper && unset -f .bashrc-Acme-wrapper
 

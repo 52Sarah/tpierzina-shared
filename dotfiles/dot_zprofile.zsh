@@ -77,6 +77,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-zprofile "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-zprofile $dot_fname
 }
 .zprofile-wrapper && unset -f .zprofile-wrapper

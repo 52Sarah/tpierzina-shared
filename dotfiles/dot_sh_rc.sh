@@ -194,6 +194,11 @@
   .setup-git
 
   #
+  ### GRADLE
+  #
+  alias gw='./gradlew'
+
+  #
   ### IntelliJ IDEA
   #
   # Use `idea` as a command-line launcher for IntelliJ IDEA
@@ -330,31 +335,39 @@
   #
   ### MISE
   #
-  if [[ -x "$HOME/.local/bin/mise" ]]; then
-    .tick-sh-rc '... [start] activating mise'
-    eval "$(~/.local/bin/mise activate $(shell-name))"
-    .tick-sh-rc '... [end] activated mise'
-  fi
+  .setup-mise() {
+    [[ -n "$_DOT_SKIP_MISE_SETUP" ]] && return 0
+    [[ ! -x "$HOME/.local/bin/mise" ]] && return 0
+    .tick-sh-rc "[start] .setup-mise"
+
+    eval "$(mise activate $(shell-name))"
+
+    .tick-sh-rc "[end] .setup-mise"
+  }
+  .setup-mise
 
   #
   ### POSTGRESQL (via Homebrew)
   #
   .setup-pg() {
-    if [[ -z "$HOMEBREW_PREFIX" ]]; then
-      .tick-sh-rc '[skip] pg: HOMEBREW_PREFIX not defined'
-    else
-      local HOMEBREW_POSTGRESQL_SERVICE='postgresql@17'
-      if [[ ! -e "$HOMEBREW_PREFIX/Cellar/$HOMEBREW_POSTGRESQL_SERVICE" ]]; then
-        .tick-sh-rc "[skip] .setup-pg, invalid HOMEBREW_POSTGRESQL_SERVICE=$HOMEBREW_POSTGRESQL_SERVICE"
-        return 1
-      fi
-      export HOMEBREW_POSTGRESQL_SERVICE
-      alias pg-restart='eval-quiet brew services restart $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-start='eval-quiet brew services start $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-stop='eval-quiet brew services stop $HOMEBREW_POSTGRESQL_SERVICE'
-      alias pg-info='eval-quiet brew services info -v $HOMEBREW_POSTGRESQL_SERVICE'
-      .tick-sh-rc "... defined pg-* aliases for $HOMEBREW_POSTGRESQL_SERVICE"
+    [[ -n "$_DOT_SKIP_PG_SETUP" ]] && return 0
+    [[ -z "$HOMEBREW_PREFIX" ]] && .tick-sh-rc '[skip] pg: HOMEBREW_PREFIX not defined' && return 1
+    .tick-sh-rc "[start] .setup-pg"
+
+    local HOMEBREW_POSTGRESQL_SERVICE='postgresql@17'
+    if [[ ! -e "$HOMEBREW_PREFIX/Cellar/$HOMEBREW_POSTGRESQL_SERVICE" ]]; then
+      .tick-sh-rc "[skip] .setup-pg, invalid HOMEBREW_POSTGRESQL_SERVICE=$HOMEBREW_POSTGRESQL_SERVICE"
+      return 1
     fi
+    export HOMEBREW_POSTGRESQL_SERVICE
+
+    alias pg-restart='eval-quiet brew services restart $HOMEBREW_POSTGRESQL_SERVICE'
+    alias pg-start='eval-quiet brew services start $HOMEBREW_POSTGRESQL_SERVICE'
+    alias pg-stop='eval-quiet brew services stop $HOMEBREW_POSTGRESQL_SERVICE'
+    alias pg-info='eval-quiet brew services info -v $HOMEBREW_POSTGRESQL_SERVICE'
+    .tick-sh-rc "... defined pg-* aliases for $HOMEBREW_POSTGRESQL_SERVICE"
+
+    .tick-sh-rc "[end] .setup-pg"
   }
  .setup-pg
 
@@ -409,16 +422,20 @@
   #
   ### STARSHIP: prompt
   #
-  if is-command starship; then
+  .setup-starship() {
+    [[ -n "$_DOT_SKIP_STARSHIP_SETUP" ]] && return 0
     .tick-sh-rc '... [start] initializing starship'
+
     eval "$(starship init "$(shell-name)")"   # zsh or bash
+
     .tick-sh-rc "... [end] initialized starship, STARSHIP_SHELL=$STARSHIP_SHELL"
-  fi
+  }
+  .setup-starship
 
 
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-sh-rc "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-sh-rc $dot_fname
 }
 .sh-rc-wrapper && unset -f .sh-rc-wrapper

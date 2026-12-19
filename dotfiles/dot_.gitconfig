@@ -207,3 +207,14 @@
 
 [credential "https://github.com"]
   helper = !/opt/homebrew/bin/gh auth git-credential
+
+
+[include]
+
+  ### available colors, attributes
+  # - normal, black, red, green, yellow, blue, magenta, cyan, or white
+  # - bold, dim, ul (underline), blink, and reverse
+  path = ~/.gitconfig__colors
+
+  #### local overrides (not checked into tpierzina-shared/dotfiles)
+  path = ~/.gitconfig__local

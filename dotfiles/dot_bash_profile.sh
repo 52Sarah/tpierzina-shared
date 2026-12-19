@@ -100,6 +100,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-bash-profile "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-bash-profile $dot_fname
 }
 .bash-profile-wrapper && unset -f .bash-profile-wrapper

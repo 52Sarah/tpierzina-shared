@@ -44,6 +44,6 @@ source ~/.sh_bootstrap
   .dot-source-extra-files $dot_fname
   .dot-store-mtime ~/$dot_fname
 
-  .tick-zlogin "[END-FILE] mtime=$(file-mtime ~/$dot_fname)"
+  .tick-end-line .tick-zlogin $dot_fname
 }
 .zlogin-wrapper && unset -f .zlogin-wrapper
