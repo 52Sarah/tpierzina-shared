@@ -21,13 +21,27 @@
 #
 ### Shell detection helpers
 #
-shell-name() { echo "${SHELL##*/}"; }
+shell-name() {
+  if [ -n "$ZSH_VERSION" ]; then
+    echo "zsh"
+  elif [ -n "$BASH_VERSION" ]; then
+    echo "bash"
+  fi
+}
 is-zsh() { [[ -n "$ZSH_VERSION" ]]; }
 is-bash() { [[ -n "$BASH_VERSION" ]]; }
 is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
 #
 is-shell-interactive() { [[ "$-" =~ i ]]; }
-is-shell-login() { [[ "$0" =~ ^-.+ ]]; }
+is-shell-login() { 
+  if [[ -n "$ZSH_VERSION" ]]; then
+   [[ -o login ]]
+  elif [ -n "$BASH_VERSION" ]; then
+    shopt -q login_shell
+  else
+    [[ "$0" =~ ^-.+ ]]
+  fi
+}
 #
 shell-types() {
   local login="login" interactive="interactive"
@@ -87,8 +101,8 @@ file-mtime() {
 #
 .dot-reset-mtimes() {
   # echo >&2 ".sh_bootstrap: .dot-reset-mtimes _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR"
-  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp/}_dot_mtimes"
-  rm -rf "$_DOT_MTIMES_DIR"
+  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp}/_dot_mtimes"
+  rm -f "$_DOT_MTIMES_DIR/*"
 }
 #
 [[ -z "$_DOT_MTIMES_DIR" ]] && .dot-reset-mtimes
