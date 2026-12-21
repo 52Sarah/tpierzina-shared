@@ -2,7 +2,7 @@
   "bundleId" : "com.knollsoft.Rectangle",
   "defaults" : {
     "SUEnableAutomaticChecks" : {
-      "bool" : false
+      "bool" : true
     },
     "allowAnyShortcut" : {
       "bool" : true
@@ -97,6 +97,9 @@
     "experimentalWindowAnimations" : {
       "bool" : true
     },
+    "fitBesideSnappedWindows" : {
+      "bool" : false
+    },
     "footprintAlpha" : {
       "double" : 0.3
     },
@@ -153,6 +156,18 @@
     },
     "launchOnLogin" : {
       "bool" : true
+    },
+    "layoutHelper" : {
+      "int" : 0
+    },
+    "layoutHelperCloseButton" : {
+      "bool" : true
+    },
+    "layoutHelperDenseGrids" : {
+      "bool" : false
+    },
+    "layoutHelperKeyboard" : {
+      "bool" : false
     },
     "minimumWindowHeight" : {
       "double" : 0.25
@@ -366,11 +381,11 @@
     },
     "center" : {
       "keyCode" : 8,
-      "modifierFlags" : 786432
+      "modifierFlags" : 917504
     },
     "centerHalf" : {
       "keyCode" : 8,
-      "modifierFlags" : 917504
+      "modifierFlags" : 786432
     },
     "centerThird" : {
       "keyCode" : 87,
@@ -501,5 +516,5 @@
       "modifierFlags" : 786432
     }
   },
-  "version" : "112"
+  "version" : "113"
 }

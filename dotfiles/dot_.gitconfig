@@ -1,3 +1,5 @@
+#! ~/.config/git/config
+
 # Settings with the line prefix '#!' are showing the default value.
 
 [alias]
@@ -217,4 +219,4 @@
   path = ~/.gitconfig__colors
 
   #### local overrides stored in $HOME (not checked into tpierzina-shared/dotfiles)
-  path = ~/.gitconfig-home
+  path = ~/.gitconfig
