@@ -1,3 +1,5 @@
+# /Users/tpiew/.gitconfig
+
 # If this file is symlinked to ~/.gitconfig, it will be read after ~/.config/git/config,
 # so can be used to override the defaults in the main config file.
 #

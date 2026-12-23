@@ -55,9 +55,9 @@ shell-types() {
 #
 file-mtime() {
   local opt_link=
-  [[ -z "$1" || -n "$3" ]] && echo >&2 'usage: file-mtime [-L] path' && return 1
   [[ "$1" == "-L" ]] && opt_link='-L' && shift 1
-  stat -f '%Sm' -t '%Y%m%d%H%M.%S' $opt_link "$1" # epoch seconds
+  [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: file-mtime [-L] path' && return 1
+  stat -f '%Sm' -t '%Y%m%d%H%M.%S' $opt_link "$1"
 }
 #
 .dot-no-dot-basename() {
@@ -67,42 +67,61 @@ file-mtime() {
 }
 #
 .dot-ok-to-skip() {
-  [[ -z "$1" ]] && echo >&2 'usage: .dot-ok-to-skip dot_file' && return 1
-  local dot_file="$1"
+  [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: .dot-ok-to-skip dot_file' && return 1
+  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $*; _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR, _DOT_MTIMES_IGNORE=$_DOT_MTIMES_IGNORE"
+
+  local dot_file dot_file_mtime nodot_mtime_file cached_mtime
+
+  dot_file="$1"
   [[ ! -e "$dot_file" ]] && echo >&2 ".dot-ok-to-skip: $dot_file: No such file" && return 1
 
   (( _DOT_MTIMES_IGNORE )) && return 1
-  [[ ! -d "${_DOT_MTIMES_DIR}" ]] && return 1
+  [[ ! -d "$_DOT_MTIMES_DIR" ]] && return 1
 
-  local dot_file_mtime=$(file-mtime -L $dot_file)
-  
-  local nodot_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file")"
-  [[ ! -e "$nodot_file" ]] && return 1
-  
-  local cached_mtime=$(file-mtime "$nodot_file")
+  dot_file_mtime="$(file-mtime -L "$dot_file")"
+  nodot_mtime_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file").$$"
+  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file, dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file'"
+  [[ ! -e "$nodot_mtime_file" ]] && return 1
+
+  cached_mtime=$(file-mtime "$nodot_mtime_file")
+  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file, dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file', cached_mtime='$cached_mtime'"
   [[ -z "$cached_mtime" ]] && return 1
 
-  [[ $dot_file_mtime == $cached_mtime ]]
+  if [[ "$dot_file_mtime" == "$cached_mtime" ]]; then
+    # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file: OK to skip"
+    return 0
+  else
+    # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file: NOT OK to skip"
+    return 1
+  fi
 }
 #
 .dot-store-mtime() {
   [[ -z "$1" ]] && echo >&2 'usage: .dot-store-mtime dot_file' && return 1
-  local dot_file="$1"
-  [[ ! -e "$dot_file" ]] && echo >&2 ".dot-store-mtime: $dot_file: No such file" && return 1
-  
+  # echo >&2 ".sh_bootstrap: .dot-store-mtime $*; _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR, _DOT_MTIMES_IGNORE=$_DOT_MTIMES_IGNORE"
+
+  local dot_file dot_file_mtime nodot_mtime_file
+
+  dot_file="$1"
+  if [[ ! -e "$dot_file" ]]; then
+    # echo >&2 ".dot-store-mtime: $dot_file: No such file"
+    return 1
+  fi
+
   (( _DOT_MTIMES_IGNORE )) && return 1
 
   mkdir -p "$_DOT_MTIMES_DIR"
 
-  local dot_file_mtime=$(file-mtime -L $dot_file)
-  local nodot_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file")"
-  touch -m -t "$dot_file_mtime" "$nodot_file"
+  dot_file_mtime=$(file-mtime -L "$dot_file")
+  nodot_mtime_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file").$$"
+  # echo >&2 ".sh_bootstrap: .dot-store-mtime $dot_file; dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file'"
+  touch -m -t "$dot_file_mtime" "$nodot_mtime_file"
 }
 #
 .dot-reset-mtimes() {
   # echo >&2 ".sh_bootstrap: .dot-reset-mtimes _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR"
-  export _DOT_MTIMES_DIR="${TMPDIR:-/var/tmp}/_dot_mtimes"
-  rm -f "$_DOT_MTIMES_DIR/*"
+  export _DOT_MTIMES_DIR='/var/tmp/_dot_mtimes'
+  rm -rf "$_DOT_MTIMES_DIR"
 }
 #
 [[ -z "$_DOT_MTIMES_DIR" ]] && .dot-reset-mtimes

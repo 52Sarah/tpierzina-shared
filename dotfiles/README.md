@@ -1,11 +1,17 @@
 # dotfiles README
 
-At startup, standard Zsh reads in order from:
+At startup, Zsh reads, in order, from:
   1. ~/.zshenv
   2. ~/.zprofile for login shells
   3. ~/.zshrc for interactive shells
-  4. ~/.zlogin for login shells
+  4. ~/.zlogin for login shells; should only include late-init items
 See: https://zsh.sourceforge.io/Doc/Release/Files.html
+
+At startup, Bash reads from:
+  * login shells: first of ~/.bash_profile, ~/.bash_login, ~/.profile
+  * interactive shells: ~/.bashrc
+  * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
+See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
 ## Overview
 
@@ -40,6 +46,10 @@ ln -sfv $DOTFILES/dot_zprofile.zsh ~/.zprofile
 ln -sfv $DOTFILES/dot_zshrc.zsh ~/.zshrc
 ln -sfv $DOTFILES/dot_zlogin.zsh ~/.zlogin
 
+ln -sfv $DOTFILES/dot_bash_profile.sh ~/.bash_profile
+ln -sfv $DOTFILES/dot_bashrc.sh ~/.bashrc
+ln -sfv $DOTFILES/dot_profile.sh ~/.profile
+
 ln -sfv $DOTFILES/dot_tick.sh ~/.tick
 touch ~/.tick.enabled
 
@@ -49,7 +59,7 @@ ln -sfv $DOTFILES/dot_.gitignore ~/.config/git/ignore
 ln -sfv $PRIVATE_DOTFILES/dot_zshrc.Acme.zsh ~/.zshrc.Acme.zsh
 ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
 ln -sfv $PRIVATE_DOTFILES/dot_m2_settings.xml ~/.m2/settings.xml
-ln -sfv $PRIVATE_DOTFILES/dot_.gitconfig-home ~/.gitconfig-home
+ln -sfv $PRIVATE_DOTFILES/dot_.gitconfig.HOME ~/.gitconfig
 ```
 
 ## Environment variables and files
@@ -70,7 +80,7 @@ Checked in ~/.sh_rc:
   - `_DOT_SKIP_ITERM_SETUP`
 
 Used internally in .tick:
-  - `_DOT_MTIMES` - the associative array used to hold mtimes
+  - `_DOT_MTIMES_DIR` - the directory used to hold saved mtimes
   - `_TICK_LAST_MS` - used to determine gap between calls to .tick
   - `_TICK_INDENT` - indents at [start] lines, outdents at [end]/[finish] lines
 
@@ -86,20 +96,20 @@ Checked in tick logging files:
 
 ## Startup file loading
 
-The startup dotfiles are executed in this fashion, building on the standard startup files.
+Almost all logic is in the shell-agnostic files, which are read by the shell-specific files. This allows
+for simpler setups to possibly omit certain files from startup. 
 
-## Bootstrap files
-
-The main dotfiles make use of several "bootstrap" files, as noted above.
+Care is taken to avoid extraneous executions, by checking the file's mtime against the mtime of the file when last read. 
+This allows, for example. .zprofile to read .zshrc without worrying about triggering a recursion or needless re-loading.
 
 ### ~/.sh_bootstrap
 
-Shell-agnostic mimimal bootstrap functions for all login scripts.
+Shell-agnostic minimal bootstrap functions for all login scripts.
 Functions defined here do not depend on any other startup files.
 Tick logging is loaded (lazily) in this file, but no logging calls are made from here.
 
 Highlights:
-- initializes mtime staleness map and related functions: `.dot-ok-to-skip` and `.dot-store-mtime`
+- initializes mtime staleness directory and related functions: `.dot-ok-to-skip` and `.dot-store-mtime`
 - shell detection
 - quiet/verbose/debug handling: echo/printf, eval
 - terminal/pipe handling
@@ -213,11 +223,6 @@ The descriptions here are for Zsh, but the same applies to Bash with the corresp
 
 Each file is intended to have as few dependencies on the others as possible. This allows
 for simpler setups to possibly omit certain files from startup.
-
-Care is taken to avoid extraneous executions, by checking the file's mtime against the 
-mtime of the file when last read. This allows, for example. .zprofile to read
-.zshrc without worrying about triggering a recursion or needless re-loading. The `_DOT_MTIMES`
-associative array stores the mtimes.
 
 The .reload-* functions will always force a reload by removing the mtime for the specified file.
 
