@@ -213,12 +213,18 @@
   #
   ### JAVA
   #
-  alias jh='eval-quiet /usr/libexec/java_home'
-  alias jh-25='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 25)'
-  alias jh-21='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 21)'
-  alias jh-17='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 17)'
-  alias jh-11='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 11)'
-  alias jh-08='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 08)'
+  jh() {
+    if [[ -z "$1" || "$1" == "-V" ]]; then
+      eval-quiet /usr/libexec/java_home -V
+      return 0
+    elif [[ -n "$2" ]]; then
+      echo-stderr 'usage: jh [25|21|17|11|1.8|...]'
+      return 1
+    fi
+    local try_java_home="$(/usr/libexec/java_home -F -v $1 2> /dev/null)"
+    [[ -z "$try_java_home" ]] && echo-stderr "jh: unable to locate a Java Runtime that supports: $1" && return 1
+    eval-quiet export JAVA_HOME="$try_java_home"
+  }
 
   #
   ### LESS
