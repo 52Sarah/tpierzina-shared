@@ -22,22 +22,33 @@
 ### Shell detection helpers
 #
 shell-name() {
-  if [ -n "$ZSH_VERSION" ]; then
-    echo "zsh"
-  elif [ -n "$BASH_VERSION" ]; then
+  if [ -n "$BASH_VERSION" ]; then
     echo "bash"
+  elif [ -n "$ZSH_VERSION" ]; then
+    echo "zsh"
   fi
 }
+shell-path() {
+  lsof -a -p $$ -d txt -Fn 2>/dev/null | awk '/^n/ { print substr($0, 2); exit }'
+}
+shell-version() {
+  if [ -n "$BASH_VERSION" ]; then
+    echo "$BASH_VERSION"
+  elif [ -n "$ZSH_VERSION" ]; then
+    echo "$ZSH_VERSION"
+  fi
+}
+#
 is-zsh() { [[ -n "$ZSH_VERSION" ]]; }
 is-bash() { [[ -n "$BASH_VERSION" ]]; }
 is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
 #
 is-shell-interactive() { [[ "$-" =~ i ]]; }
 is-shell-login() { 
-  if [[ -n "$ZSH_VERSION" ]]; then
-   [[ -o login ]]
-  elif [ -n "$BASH_VERSION" ]; then
+  if [ -n "$BASH_VERSION" ]; then
     shopt -q login_shell
+  elif [[ -n "$ZSH_VERSION" ]]; then
+   [[ -o login ]]
   else
     [[ "$0" =~ ^-.+ ]]
   fi
@@ -961,7 +972,7 @@ file-mtime() {
 
   .reload-shell() {
     .dot-reset-mtimes
-    eval-quiet exec $SHELL -l
+    eval-quiet exec $(shell-path) -l
   }
   alias .rs='eval-verbose .reload-shell'
 

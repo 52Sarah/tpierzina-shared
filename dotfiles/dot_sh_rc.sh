@@ -252,7 +252,7 @@
   ### JENV
   #
   .setup-jenv() {
-    if [[ -d ~/.jenv ]] then
+    if [[ -d ~/.jenv ]]; then
       .tick-sh-rc '[start] .setup-jenv'
 
       if ! is-command jenv; then
