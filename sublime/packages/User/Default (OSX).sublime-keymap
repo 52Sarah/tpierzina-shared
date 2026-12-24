@@ -154,7 +154,6 @@
   //  SHOW FILES:                   [⌘]+[Shift]+O
   //  - plus default:               [⌘]+T, [⌘]+P
   { "keys": ["super+shift+o"], "command": "show_overlay", "args": {"overlay": "goto", "show_files": true} },
-  
 
   //  TOGGLE GUTTER:                [⌘]+[⌥]+U
   {"keys":["super+alt+u"], "command":"toggle_setting", "args":{"setting":"gutter"}},
@@ -175,8 +174,6 @@
   //  TOGGLE WORD WRAP:             [⌘]+[⌥]+Y or [⌘]+K, [⌘]+W
   {"keys":["super+alt+y"],       "command":"toggle_setting", "args":{"setting":"word_wrap"}},
   {"keys":["super+k", "super+w"], "command":"toggle_setting", "args":{"setting":"word_wrap"}},
-
-
   //
   //  UPPERCASE:                    [⌘]+[Shift]+U
   //  - plus default:               [⌘]+K, [⌘]+U
@@ -222,22 +219,6 @@
   //  WRAP SELECTION WITH BRACKETS:   [^]+B, [^]+W
   {"keys":["ctrl+b", "ctrl+w"], "command":"wrap_brackets"},
 
-
-  // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: EXTENDED TAB SWITCHER
-  // //
-  // //  LIST FILES IN WINDOW:         [⌃]+TAB
-  // //  - similar to Intellij
-  // //  LIST FILES IN PANE:           [⌃]+[Shift]+TAB
-  // {"keys":["ctrl+tab"], "command":"extended_switcher", "args":{"list_mode":"window"}},
-  // {"keys":["shift+ctrl+tab"], "command":"extended_switcher", "args":{"list_mode":"active_group"}},
-  // //
-  // //  plus plugin defaults:
-  // //  LIST FILES IN WINDOW:       [⌥]+[⌃]+TAB
-  // //  LIST FILES IN PANE:         [⌥]+[⌃]+[Shift]+TAB
-
-
   ////////////////////////////////////////////////////////////
   //  plugin: FILE DIFFS
   //
@@ -245,19 +226,6 @@
   //  - clobbers default: MULTI-CURSOR SKIP
   {"keys":["super+k", "super+d"], "command":"file_diff_menu"},
  
-
-  // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: FILE HISTORY
-  // //
-  // //  OPEN RECENT FILE (PROJECT):   [⌘]+[Shift]+T
-  // //  - clobbers plugin default: OPEN LATEST CLOSED
-  // //
-  // //  plus plugin defaults:
-  // //  OPEN RECENT FILE (GLOBAL):    [⌘]+[⌥]+[Shift]+T
-  // { "keys": ["super+shift+t"],     "command": "open_recently_closed_file"},
-
-
   // ////////////////////////////////////////////////////////////
   // //  plugin: FILTER LINES
   // //
@@ -295,61 +263,31 @@
   //  - COMPARE BRANCH:             [⌘]+[⌥]+[Shift]+C, B
   //  - COMPARE TAG:                [⌘]+[⌥]+[Shift]+C, T
 
-  // // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: INSERT TO COLUMN
-  // //
-  // //  INSERT TO COLUMN:             [⌘]+K, [⌘]+C
-  // //  - clobbers default:           toggle search cvase
-  // {"keys":["super+k", "super+c"], "command":"insert_to_column"},
- 
-  // // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: LOCAL HISTORY
-  // //
-  // //  OPEN LOCAL HISTORY MENU:      [⌘]+K, [⌘]+H
-  // {"keys":["super+k", "super+h"], "command":"history_menu"},
+  ////////////////////////////////////////////////////////////
+  //  plugin: LOCAL HISTORY
+  //
+  //  OPEN LOCAL HISTORY MENU:      [⌘]+K, [⌘]+H
+  {"keys":["super+k", "super+h"], "command":"history_menu"},
 
   ////////////////////////////////////////////////////////////
   //  plugin: MARKDOWN PREVIEW
   //
   //  PREVIEW IN BROWSER:           [⌘]+F12
-  {"keys":["super+f12"], "command":"markdown_preview_select", "args":{"target":"browser"}},
-
-  // // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: OPEN
-  // //
-  // //  plugin default:
-  // //  - OPEN/BROWSE FILES:          [⌘]+[Shift]+O
 
   ////////////////////////////////////////////////////////////
-  //  plugin: ORIGAMI
+  //  plugin: RECENT ACTIVE FILES
+  //
+  //  RECENT ACTIVE FILES:          [⌘]+E
+  {"keys":["super+e"], "command":"recent_active_files"},
+
+  ////////////////////////////////////////////////////////////
+  //  plugin: PREFERENCES HELPER
   //
   //  plugin defaults:
-  //  - FOCUS ON PANE ABOVE:        [⌘]+K, UP             | DOWN | LEFT | RIGHT
-  //  - MOVE FILE TO PANE ABOVE:    [⌘]+K, [Shift]+UP     | DOWN | LEFT | RIGHT
-  //  - CLONE FILE TO PANE ABOVE:   [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
-  //  - CREATE PANE ABOVE:          [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
-  //  - DESTROY PANE ABOVE:         [⌘]+K, [⌥]+[Shift]+UP | DOWN | LEFT | RIGHT
-  //  - CREATE PANE ABOVE:          [⌘]+K, [⌥]+UP         | DOWN | LEFT | RIGHT
-  //
-  //  disable noisy, never used plugin defaults:
-  {"command":"noop", "keys":["super+k", "super+alt+up"]},
-  {"command":"noop", "keys":["super+k", "super+alt+right"]},
-  {"command":"noop", "keys":["super+k", "super+alt+down"]},
-  {"command":"noop", "keys":["super+k", "super+alt+left"]},
+  //  - LIST SETTING FILES:         [⌘]+[Shift]+COMMA
+  //  - FILL SETTING WITH DEFAULTS: [⌘]+[Shift]+SEMICOLON
+  //  - TOGGLE DEFAULT/USER PREFS:  [⌘]+[⌥]+UP
 
-  // // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: PREFERENCES HELPER
-  // //
-  // //  plugin defaults:
-  // //  - LIST SETTING FILES:         [⌘]+[Shift]+COMMA
-  // //  - FILL SETTING WITH DEFAULTS: [⌘]+[Shift]+SEMICOLON
-  // //  - TOGGLE DEFAULT/USER PREFS:  [⌘]+[⌥]+UP
-
-  // Enabled for Accertify, Oct 2023.
   ////////////////////////////////////////////////////////////
   //  plugin: PRETTY JSON
   //
@@ -379,33 +317,4 @@
   //  plugin defaults:
   //  - OPEN IN BROWSER:            F12
   {"keys":["f12"], "command":"side_bar_open_in_browser", "args":{"browser":"chrome"}},
-
-  // // Disabled for Accertify, Jan 2023.
-  // ////////////////////////////////////////////////////////////
-  // //  plugin: TEXT PASTRY
-  // //
-  // //  plugin defaults:
-  // //  - SHOW MENU:                  [⌘]+[⌥]+T
-  // //  - SHOW COMMAND LINE:          [⌘]+[⌥]+N
-  // //  - REDO:                       [⌘]+[⌥]+B     
-  // //  default key definitions:
-  // //   {"keys":["super+alt+t"], "command":"text_pastry_show_menu" },
-  // //   {"keys":["super+alt+n"], "command":"text_pastry_show_command_line", "args":{"text":"" } },
-  // //   {"keys":["super+alt+b"], "command":"text_pastry_redo" },
-  // //
 ]
-
-//  ECLIPSE
-//
-// eclipse doesn't have an actual "find next instance of last search", but rather [⌘]+G finds next instance of
-// selected text. Its [⌘]+OPTION+G is "find all text in workspace". To emulate this as closely as possible, we would
-// swap [⌘]+G and [⌘]+OPTION+G to be FIND-UNDER and FIND-NEXT; but we won't because Sublime's native behavior matches
-//  Intellij.
-//
-// //  FIND UNDER: [⌘]+G
-// //  - sublime default: find_next
-// , {"keys":["super+g"], "command":"find_under"}
-
-// //  FIND NEXT: [⌘]+[⌥]+G
-// //  - sublime default: find_under
-// , {"keys":["super+alt+g"], "command":"find_next"}

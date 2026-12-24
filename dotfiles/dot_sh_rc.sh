@@ -211,6 +211,16 @@
   launchctl setenv JAVA_HOME "$JAVA_HOME"
 
   #
+  ### JAVA
+  #
+  alias jh='eval-quiet /usr/libexec/java_home'
+  alias jh-25='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 25)'
+  alias jh-21='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 21)'
+  alias jh-17='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 17)'
+  alias jh-11='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 11)'
+  alias jh-08='eval-quiet export JAVA_HOME=$(/usr/libexec/java_home -F -v 08)'
+
+  #
   ### LESS
   #
   # See: https://ss64.com/bash/less.html
