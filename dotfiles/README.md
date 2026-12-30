@@ -80,6 +80,9 @@ Checked in ~/.sh_rc:
   - `_DOT_SKIP_ITERM_SETUP`
   - `_DOT_JAVA_VERSION`
 
+Checked in ~/.zprofile:
+  - `_DOT_OPTIN_OHMYZSH` must be 1 for oh-my-zsh to be loaded, even if ~/.oh-my-zsh is present
+
 Used internally in .tick:
   - `_DOT_MTIMES_DIR` - the directory used to hold saved mtimes
   - `_TICK_LAST_MS` - used to determine gap between calls to .tick

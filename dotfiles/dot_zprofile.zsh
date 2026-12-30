@@ -26,12 +26,12 @@ source ~/.sh_bootstrap
 
 
   #
-  ### OH-MY-ZSH
+  ### OH-MY-ZSH: opt-in only
   #
-  # Initialized here in ~/.zprofile (early) since some of the plugins (e.g., gcloud) 
+  # Initialized here in ~/.zprofile (early) since some of the plugins 
   # impact PATH and other settings that ~/.zshrc and ~/.zlogin depend on.
   #
-  if [[ -e "$HOME/.oh-my-zsh" ]]; then
+  if (( _DOT_OPTIN_OHMYZSH )) && [[ -e "$HOME/.oh-my-zsh" ]]; then
     .setup-oh-my-zsh() {
       .tick-zprofile "[start] .setup-oh-my-zsh"
       
