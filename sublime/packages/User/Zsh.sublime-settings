@@ -1,4 +1,4 @@
 // These settings override both User and Default settings for the Zsh syntax
 {
-  "color_scheme": "Packages/BlackBird-ColorScheme/BlackBird-Theme.tmTheme",
+  // "color_scheme": "Monokai.sublime-color-scheme",
 }

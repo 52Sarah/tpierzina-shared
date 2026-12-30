@@ -10,9 +10,10 @@
 		"printf",
 		"dev",
 		"jq",
-		"fi"
+		"fi",
+		"https",
+		"packagecontrol",
 	],
-	"auto_complete": false,
 	"auto_complete_cycle": true,
 	"binary_file_patterns":
 	[
@@ -28,21 +29,15 @@
     "*.lib",
     "*.ncb",
     "*.o", "*.obj",
-		"*.pdb", "*.pdf", "*.png", "*.psd", "*.pyc", "*.pyo", 
+		"*.pdb", "*.pdf", "*.png", "*.psd", "*.pyc", "*.pyo",
     "*.sdf", "*.so", "*.suo", "*.swf",
     "*.tar", "*.tga",	"*.tgz", "*.ttf",
     "*.war",
     "*.xls",
 	  "*.zip",
 	],
-	"bold_folder_labe∞ls": true,
-  // "color_scheme": "Breakers.sublime-color-scheme",
-  // "color_scheme": "Mariana.sublime-color-scheme",
-  // "color_scheme": "Packages/1337 Color Scheme/1337.tmTheme",
-  // "color_scheme": "Packages/3024 Color Scheme/3024 Day.tmTheme",
-  // "color_scheme": "Packages/BlackBird-ColorScheme/BlackBird-Theme.tmTheme",
-  // "color_scheme": "Packages/10% Too Dull for My Tastes Color Scheme/scotchy.tmTheme",
-	"detect_indentation": false,
+
+  "detect_indentation": false,
 	"drag_text": false,
 	"draw_white_space": "none",
 	"file_exclude_patterns":
@@ -76,12 +71,25 @@
 		".svn",
 		".vscode"
 	],
-	"font_face": "Hack Nerd Font Mono",
-	"font_size": 18,
+  // See: https://packagecontrol.io/packages/10%25%20Too%20Dull%20for%20My%20Tastes%20Color%20Scheme
+	"font_face": "RobotoMono Nerd Font",
+  // "font_face": "Hack Nerd Font Mono",
+  "font_options": [
+    "gray_antialias",
+    "subpixel_antialias"
+	],
+
+	"font_size": 17,
 	"highlight_line": true,
 	"highlight_modified_tabs": true,
+
 	"ignored_packages": [
-		"Vintage",
+    "Vintage",
+	],
+
+  "indent_guide_options": [
+    "draw_normal",
+    "draw_active",
 	],
 	"keymaps":
 	{
@@ -90,23 +98,77 @@
 	"line_numbers": true,
 	"match_brackets_angle": true,
 	"native_tabs": "disabled",
+  "overlay_scroll_bars": "enabled",
 	"save_on_focus_lost": true,
 	"shell_environment": false,
 	"shift_tab_unindent": false,
-	"show_full_path": true,
+
+  // See: https://packagecontrol.io/packages/10%25%20Too%20Dull%20for%20My%20Tastes%20Color%20Scheme
+  "show_definitions": false,
+
+  "show_full_path": true,
 	"show_tab_close_buttons": false,
+  // "spell_check": true,
 	"tab_completion": false,
 	"tab_size": 2,
 
   "table_editor_border_style": "grid",
   "table_editor_keep_space_left": true,
 
-	"theme": "Adaptive.sublime-theme",
+  "theme": "Adaptive.sublime-theme",
+
+	"theme_agila_compact_sidebar": true,
+	"theme_agila_sidebar_mini": true,
+	// "theme_agila_sidebar_xsmall": true,
+	// "theme_agila_sidebar_small": true,
+	// "theme_agila_sidebar_medium": true,
+	// "theme_agila_sidebar_large": true,
+	// "theme_agila_sidebar_selected_entry_white": true,
+	// "theme_agila_sidebar_selected_entry_gray": true,
+	// "theme_agila_sidebar_selected_entry_lightblue": true,
+	"theme_agila_sidebar_selected_entry_yellow": true,
+	// "theme_agila_sidebar_selected_entry_pink": true,
+	"theme_agila_compact_tab": true,
+	"theme_agila_active_tab_entry_yellow": true,
+
+
 	"translate_tabs_to_spaces": true,
+  "trim_trailing_white_space_on_save": "all",
+  "trim_only_modified_white_space": true,
+
+  // Set to true to ensure the last line of the file ends in a newline
+  // character when saving
+  "ensure_newline_at_eof_on_save": false,
+
 	"update_check": true,
 	"index_files": false,
 	/*"font_size": 14,*/
 	"file_icon_theme":
 	[
 	],
+
+  "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-ashes.tmTheme", // dark, pastels
+
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-tomorrow-night.tmTheme", // dark
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-material-darker.tmTheme", // dark, dim comments
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-ia-dark.tmTheme", // dark, blue/green/orange
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-gruvbox-dark-pale.tmTheme", // dark
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-eighties.tmTheme", // dark
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-default-dark.tmTheme", // dark
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-chalk.tmTheme", // dark, pastels, pink
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-black-metal-bathory.tmTheme", // dark, comments dim
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-atelier-plateau-light.tmTheme", // light, few colors
+  // "color_scheme": "Packages/Base16 Color Schemes/Themes/base16-ashes.tmTheme", // dark, pastels
+
+  // "color_scheme": "Packages/Agila Theme/Agila Oceanic Next.tmTheme", // dark, pastel-ish
+  // "color_scheme": "Packages/Agila Theme/Agila Neon Monocyanide.tmTheme", // dark
+	// "color_scheme": "Packages/Agila Theme/Markdown/Dracula Markdown.tmTheme", // dark
+	// "color_scheme": "Packages/Agila Theme/Agila Dracula.tmTheme", // dark, good for bash
+
+	// "color_scheme": "Packages/Acme Color Scheme/Acme.tmTheme",
+	// "color_scheme": "Packages/10% Too Dull for My Tastes Color Scheme/scotchy.tmTheme", // dark, pastels
+
+  // "color_scheme": "Breakers.sublime-color-scheme",
+  // "color_scheme": "Mariana.sublime-color-scheme",
+  // "color_scheme": "Celeste.sublime-color-scheme" // light, good for md
 }
