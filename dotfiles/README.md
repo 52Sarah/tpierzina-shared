@@ -78,6 +78,7 @@ Checked in ~/.sh_rc:
   - `_DOT_SKIP_MISE_SETUP`
   - `_DOT_SKIP_STARSHIP_SETUP`
   - `_DOT_SKIP_ITERM_SETUP`
+  - `_DOT_JAVA_VERSION`
 
 Used internally in .tick:
   - `_DOT_MTIMES_DIR` - the directory used to hold saved mtimes

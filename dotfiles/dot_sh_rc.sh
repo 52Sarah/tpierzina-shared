@@ -68,7 +68,7 @@
       return 1
     fi
 
-    eval "$($brew_binary shellenv $SHELL 2>/dev/null)"
+    eval "$($brew_binary shellenv $(shell-name) 2>/dev/null)"
     if [[ -d "$HOMEBREW_PREFIX" ]]; then
       .tick-sh-rc "... homebrew shellenv properly set HOMEBREW_PREFIX=$HOMEBREW_PREFIX"
     else
@@ -188,8 +188,14 @@
     alias gstat='eval-quiet git st2'
     alias gstatu='eval-quiet git st3'
     #
-    alias gacp='eval-quiet git status && git add --verbose . && git commit -F - && git push'
-
+    gacp() {
+      eval-quiet git status
+      printf 'Press RETURN for git add/stage, or Ctrl-C to abort: '; IFS= read -r reply || return 0
+      eval-quiet git add --verbose . || return 1
+      eval-quiet git commit --verbose -F - || return 1
+      printf 'Press RETURN for git push, or Ctrl-C to abort: '; IFS= read -r reply || return 0
+      eval-quiet git push --verbose
+    }
   }
   .setup-git
 
@@ -205,10 +211,6 @@
   idea() {
     open -a 'IntelliJ IDEA' $@ 2> /dev/null || open -a 'IntelliJ IDEA CE' $@
   }
-  #
-  # Make key env vars available to UI apps, esp. IntelliJ
-  launchctl setenv PATH "$PATH"
-  launchctl setenv JAVA_HOME "$JAVA_HOME"
 
   #
   ### JAVA
@@ -224,6 +226,9 @@
     local try_java_home="$(/usr/libexec/java_home -F -v $1 2> /dev/null)"
     [[ -z "$try_java_home" ]] && echo-stderr "jh: unable to locate a Java Runtime that supports: $1" && return 1
     eval-quiet export JAVA_HOME="$try_java_home"
+
+    # Let apps launched after this see the updated JAVA_HOME value.
+    eval-quiet launchctl setenv JAVA_HOME "$JAVA_HOME"
   }
 
   #
@@ -447,6 +452,13 @@
     .tick-sh-rc "... [end] initialized starship, STARSHIP_SHELL=$STARSHIP_SHELL"
   }
   .setup-starship
+
+
+  # Set JDK to 17 unless oveerriden by _DOT_JAVA_VERSION.
+  _QUIET=1 jh ${_DOT_JAVA_VERSION:=17}
+
+  # Make key env vars available to UI apps, esp. IntelliJ
+  _QUIET=1 launchctl-copyenvs PATH JAVA_HOME
 
 
   .dot-source-extra-files $dot_fname

@@ -53,20 +53,12 @@ source ~/.sh_bootstrap
 
       # See: https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins
       plugins+=(colored-man-pages)
-      plugins+=(gcloud)
       plugins+=(git-extras)
-      plugins+=(git-prompt)
-      plugins+=(vi-mode)
       
       .tick-and-source .tick-zprofile "$ZSH/oh-my-zsh.sh"
       
       # See: https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/vi-mode
       VI_MODE_SET_CURSOR=true
-
-      # See: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git-prompt
-      ZSH_THEME_GIT_PROMPT_PREFIX='('
-      ZSH_THEME_GIT_PROMPT_SUFFIX=')'
-      ZSH_THEME_GIT_PROMPT_CLEAN="%{$fg_bold[green]%}%{✔%G%}"
 
       .tick-zprofile "[end] .setup-oh-my-zsh, plugins=$plugins"
     }
