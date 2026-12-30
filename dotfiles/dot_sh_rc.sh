@@ -87,6 +87,13 @@
       .tick-sh-rc "... prepended $openssl_home/bin to PATH"
     fi
 
+    brew-bundle-dump() {
+      brew bundle dump --file=~/Brewfile --force
+    }
+    brew-bundle-install() {
+      brew bundle install --file=~/Brewfile
+      brew bundle check --file=~/Brewfile   # verify, no changes
+    }
     .tick-sh-rc "[end] .setup-homebrew"
   }
   .setup-homebrew
