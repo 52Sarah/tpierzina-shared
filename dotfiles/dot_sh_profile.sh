@@ -18,12 +18,18 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_SH_PROFILE_LOADED )) && return 0
+
+source ~/.sh_bootstrap
+
 sh-profile-wrapper() {
-  local dot_fname='.sh_profile'
+  local dot_fname=~/.sh_profile
 
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-sh-profile() { .dot-reset-mtimes; eval-quiet source ~/.sh_profile; }
+  .reload-sh-profile() { 
+    unset _DOT_SH_PROFILE_LOADED
+    eval-quiet source ~/.sh_profile
+  }
 
   .tick-sh-profile() { .tick -s ".sh_profile" "$@"; }
   .tick-start-line .tick-sh-profile $dot_fname
@@ -32,12 +38,12 @@ sh-profile-wrapper() {
   #
   # Insert shell-agnostic initialization here.
   #
+  .tick-sh-profile "... nothing to initialize in $dot_fname"
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_SH_PROFILE_LOADED=1
   .tick-end-line .tick-sh-profile $dot_fname
-
 }
 sh-profile-wrapper && unset -f sh-profile-wrapper

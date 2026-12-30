@@ -7,20 +7,23 @@
 #   4. ~/.zlogin for login shells; should only include late-init items
 # See: https://zsh.sourceforge.io/Doc/Release/Files.html
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_ZSHRC_LOADED )) && return 0
+
 source ~/.sh_bootstrap
 
 .zshrc-wrapper() {
-  local dot_fname='.zshrc'
+  local dot_fname=~/.zshrc
 
-  # Do not execute scripts if they have already been run this session and are not modified since.
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-zshrc() { .dot-reset-mtimes; eval-quiet source ~/.zshrc; }
-  alias .rlzrc='eval-verbose .reload-zshrc'
+  .reload-zshrc() {
+    unset _DOT_ZSHRC_LOADED
+    eval-quiet source ~/.zshrc
+  }
 
   .tick-zshrc() { .tick -s '.zshrc' "$@"; }
   .tick-start-line .tick-zshrc $dot_fname
 
+  # Source shell-agnostic dotfile.
   .tick-and-source .tick-zshrc ~/.sh_rc
 
 
@@ -144,8 +147,8 @@ source ~/.sh_bootstrap
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_ZSHRC_LOADED=1
   .tick-end-line .tick-zshrc $dot_fname
 }
 .zshrc-wrapper && unset -f .zshrc-wrapper

@@ -21,20 +21,21 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
-.sh-rc-wrapper() {
-  local dot_fname='.sh_rc'
+# Do not execute scripts if they have already been run this session.
+(( _DOT_SH_RC_LOADED )) && return 0
 
-  # Do not execute scripts if they have already been run this session and are not modified since.
-  .dot-ok-to-skip ~/$dot_fname && return 
+source ~/.sh_bootstrap
+
+.sh-rc-wrapper() {
+  local dot_fname=~/.sh_rc
 
   .reload-sh-rc() {
-    .dot-reset-mtimes
+    unset _DOT_SH_RC_LOADED
     eval-quiet source ~/.sh_rc
   }
 
   .tick-sh-rc() { .tick -s '.sh_rc' "$@"; }
   .tick-start-line .tick-sh-rc $dot_fname
-
 
    # Private env vars, etc. can be in the optional file ~/.secrets.
    .tick-and-source .tick-sh-rc ~/.secrets
@@ -101,7 +102,9 @@
   #
   ### ASDF
   #
-  [[ -e ~/.asdf/asdf.sh ]] && .tick-and-source .tick-sh-rc ~/.asdf/asdf.sh
+  if [[ -e ~/.asdf/asdf.sh ]]; then
+    .tick-and-source .tick-sh-rc ~/.asdf/asdf.sh
+  fi
 
   #
   ### DOCKER
@@ -292,7 +295,6 @@
   #
   .setup-kubectl() {
     ! is-command kubectl && return
-
     .tick-sh-rc '[start] .setup-kubectl'
 
     k-less()      { qeval kubectl $@ | less; }
@@ -357,6 +359,7 @@
         " > $ns-$app.$now.log.json"
       ls -pghF "$ns-$app.${now:0:8}_"*
     }
+    .tick-sh-rc "[end] .setup-kubectl"
   }
   .setup-kubectl
 
@@ -452,16 +455,16 @@
   #
   .setup-starship() {
     [[ -n "$_DOT_SKIP_STARSHIP_SETUP" ]] && return 0
-    .tick-sh-rc '... [start] initializing starship'
+    .tick-sh-rc '[start] initializing starship'
 
     eval "$(starship init "$(shell-name)")"   # zsh or bash
 
-    .tick-sh-rc "... [end] initialized starship, STARSHIP_SHELL=$STARSHIP_SHELL"
+    .tick-sh-rc "[end] initialized starship, STARSHIP_SHELL=$STARSHIP_SHELL"
   }
   .setup-starship
 
 
-  # Set JDK to 17 unless oveerriden by _DOT_JAVA_VERSION.
+  # Set JDK to 17 unless overriden by _DOT_JAVA_VERSION.
   _QUIET=1 jh ${_DOT_JAVA_VERSION:=17}
 
   # Make key env vars available to UI apps, esp. IntelliJ
@@ -469,8 +472,8 @@
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_SH_RC_LOADED=1
   .tick-end-line .tick-sh-rc $dot_fname
 }
 .sh-rc-wrapper && unset -f .sh-rc-wrapper

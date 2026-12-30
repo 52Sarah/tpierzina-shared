@@ -18,137 +18,60 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
-#
-### Shell detection helpers
-#
-shell-name() {
-  if [ -n "$BASH_VERSION" ]; then
-    echo "bash"
-  elif [ -n "$ZSH_VERSION" ]; then
-    echo "zsh"
-  fi
-}
-shell-path() {
-  lsof -a -p $$ -d txt -Fn 2>/dev/null | awk '/^n/ { print substr($0, 2); exit }'
-}
-shell-version() {
-  if [ -n "$BASH_VERSION" ]; then
-    echo "$BASH_VERSION"
-  elif [ -n "$ZSH_VERSION" ]; then
-    echo "$ZSH_VERSION"
-  fi
-}
-#
-is-zsh() { [[ -n "$ZSH_VERSION" ]]; }
-is-bash() { [[ -n "$BASH_VERSION" ]]; }
-is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
-#
-is-shell-interactive() { [[ "$-" =~ i ]]; }
-is-shell-login() { 
-  if [ -n "$BASH_VERSION" ]; then
-    shopt -q login_shell
-  elif [[ -n "$ZSH_VERSION" ]]; then
-   [[ -o login ]]
-  else
-    [[ "$0" =~ ^-.+ ]]
-  fi
-}
-#
-shell-types() {
-  local login="login" interactive="interactive"
-  is-shell-login || login="!login"
-  is-shell-interactive || interactive="!interactive"
-  echo "$login $interactive"
-}
 
-#
-### Minimize redundant startup file execution, based on whether script modified since last run.
-#
-file-mtime() {
-  local opt_link=
-  [[ "$1" == "-L" ]] && opt_link='-L' && shift 1
-  [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: file-mtime [-L] path' && return 1
-  stat -f '%Sm' -t '%Y%m%d%H%M.%S' $opt_link "$1"
-}
-#
-.dot-no-dot-basename() {
-  local dot_file="$1"
-  local dot_file_basename="${dot_file##*/}"
-  echo "${dot_file_basename//./_}"
-}
-#
-.dot-ok-to-skip() {
-  [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: .dot-ok-to-skip dot_file' && return 1
-  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $*; _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR, _DOT_MTIMES_IGNORE=$_DOT_MTIMES_IGNORE"
-
-  local dot_file dot_file_mtime nodot_mtime_file cached_mtime
-
-  dot_file="$1"
-  [[ ! -e "$dot_file" ]] && echo >&2 ".dot-ok-to-skip: $dot_file: No such file" && return 1
-
-  (( _DOT_MTIMES_IGNORE )) && return 1
-  [[ ! -d "$_DOT_MTIMES_DIR" ]] && return 1
-
-  dot_file_mtime="$(file-mtime -L "$dot_file")"
-  nodot_mtime_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file").$$"
-  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file, dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file'"
-  [[ ! -e "$nodot_mtime_file" ]] && return 1
-
-  cached_mtime=$(file-mtime "$nodot_mtime_file")
-  # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file, dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file', cached_mtime='$cached_mtime'"
-  [[ -z "$cached_mtime" ]] && return 1
-
-  if [[ "$dot_file_mtime" == "$cached_mtime" ]]; then
-    # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file: OK to skip"
-    return 0
-  else
-    # echo >&2 ".sh_bootstrap: .dot-ok-to-skip $dot_file: NOT OK to skip"
-    return 1
-  fi
-}
-#
-.dot-store-mtime() {
-  [[ -z "$1" ]] && echo >&2 'usage: .dot-store-mtime dot_file' && return 1
-  # echo >&2 ".sh_bootstrap: .dot-store-mtime $*; _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR, _DOT_MTIMES_IGNORE=$_DOT_MTIMES_IGNORE"
-
-  local dot_file dot_file_mtime nodot_mtime_file
-
-  dot_file="$1"
-  if [[ ! -e "$dot_file" ]]; then
-    # echo >&2 ".dot-store-mtime: $dot_file: No such file"
-    return 1
-  fi
-
-  (( _DOT_MTIMES_IGNORE )) && return 1
-
-  mkdir -p "$_DOT_MTIMES_DIR"
-
-  dot_file_mtime=$(file-mtime -L "$dot_file")
-  nodot_mtime_file="${_DOT_MTIMES_DIR}/$(.dot-no-dot-basename "$dot_file").$$"
-  # echo >&2 ".sh_bootstrap: .dot-store-mtime $dot_file; dot_file_mtime='$dot_file_mtime', nodot_mtime_file='$nodot_mtime_file'"
-  touch -m -t "$dot_file_mtime" "$nodot_mtime_file"
-}
-#
-.dot-reset-mtimes() {
-  # echo >&2 ".sh_bootstrap: .dot-reset-mtimes _DOT_MTIMES_DIR=$_DOT_MTIMES_DIR"
-  export _DOT_MTIMES_DIR='/var/tmp/_dot_mtimes'
-  rm -rf "$_DOT_MTIMES_DIR"
-}
-#
-[[ -z "$_DOT_MTIMES_DIR" ]] && .dot-reset-mtimes
-
+# Do not execute scripts if they have already been run this session.
+[[ -n "$_DOT_SH_BOOTSTRAP_LOADED" ]] && return 0
 
 .sh-bootstrap-wrapper() {
-  local dot_fname='.sh_bootstrap'
-
-  # Do not execute scripts if they have already been run this session and are not modified since.
-  .dot-ok-to-skip ~/$dot_fname && return 0
+  local dot_fname=~/.sh_bootstrap
 
   .reload-sh-bootstrap() {
-    .dot-reset-mtimes
+    unset _DOT_SH_BOOTSTRAP_LOADED
     eval-quiet source ~/.sh_bootstrap
   }
 
+  #
+  ### Shell detection helpers
+  #
+  shell-name() {
+    if [ -n "$BASH_VERSION" ]; then
+      echo "bash"
+    elif [ -n "$ZSH_VERSION" ]; then
+      echo "zsh"
+    fi
+  }
+  shell-path() {
+    lsof -a -p $$ -d txt -Fn 2>/dev/null | awk '/^n/ { print substr($0, 2); exit }'
+  }
+  shell-version() {
+    if [ -n "$BASH_VERSION" ]; then
+      echo "$BASH_VERSION"
+    elif [ -n "$ZSH_VERSION" ]; then
+      echo "$ZSH_VERSION"
+    fi
+  }
+  #
+  is-zsh() { [[ -n "$ZSH_VERSION" ]]; }
+  is-bash() { [[ -n "$BASH_VERSION" ]]; }
+  is-bash-3() { [[ "$BASH_VERSION" =~ ^3 ]]; }
+  #
+  is-shell-interactive() { [[ "$-" =~ i ]]; }
+  is-shell-login() { 
+    if [ -n "$BASH_VERSION" ]; then
+      shopt -q login_shell
+    elif [[ -n "$ZSH_VERSION" ]]; then
+     [[ -o login ]]
+    else
+      [[ "$0" =~ ^-.+ ]]
+    fi
+  }
+  #
+  shell-types() {
+    local login="login" interactive="interactive"
+    is-shell-login || login="!login"
+    is-shell-interactive || interactive="!interactive"
+    echo "$login $interactive"
+  }
 
   #
   ### Environment variables used to enable verbose or debug "log" output, or quiet "normal" info output.
@@ -388,6 +311,13 @@ file-mtime() {
         eval-verbose source "$script_path"
       fi
     done
+  }
+
+  file-mtime() {
+    local opt_link=
+    [[ "$1" == "-L" ]] && opt_link='-L' && shift 1
+    [[ -z "$1" || -n "$2" ]] && echo >&2 'usage: file-mtime [-L] path' && return 1
+    stat -f '%Sm' -t '%Y%m%d%H%M.%S' $opt_link "$1"
   }
 
   #
@@ -939,8 +869,8 @@ file-mtime() {
   .dot-source-extra-files() {
     [[ -z "$1" ]] && echo-stderr "usage: .dot-source-extra-files PREFIX [tick_fn]" && return 1
     local tick_fn="$2"
-    if glob-path-exists "$HOME/$1.*"; then
-      for f in $HOME/$1.*; do
+    if glob-path-exists "$1.*"; then
+      for f in $1.*; do
         if [[ ! "$f" =~ \.(bck|bak|BAK)$ ]]; then
           if [[ -n "$tick_fn" ]] && is-command $tick_fn; then
             .tick-and-source $tick_fn $f
@@ -952,18 +882,25 @@ file-mtime() {
     fi
   }
 
-
   [[ -f ~/.tick ]] && ! is-command .tick && source ~/.tick
 
-
   .reload-shell() {
-    .dot-reset-mtimes
+    if is-zsh; then
+      eval-verbose unset -m '_DOT_*_LOADED'
+    else
+      eval-verbose unset \
+        _DOT_SH_BOOTSTRAP_LOADED _DOT_SH_PROFILE_LOADED _DOT_SH_LOGIN_LOADED \
+        _DOT_ZPROFILE_LOADED _DOT_ZSHRC_LOADED _DOT_ZLOGIN_LOADED \
+        _DOT_BASHRC_LOADED _DOT_BASH_PROFILE_LOADED \
+        _DOT_PROFILE_LOADED
+    fi
     eval-quiet exec $(shell-path) -l
   }
   alias .rs='eval-verbose .reload-shell'
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
+
+  export _DOT_SH_BOOTSTRAP_LOADED=1
 }
 .sh-bootstrap-wrapper && unset -f .sh-bootstrap-wrapper

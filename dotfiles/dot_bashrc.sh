@@ -9,15 +9,18 @@
 #     - interactive shells: $ENV file (set here to ~/.profile)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_BASHRC_LOADED )) && return 0
+
 source ~/.sh_bootstrap
 
 .bashrc-wrapper() {
-  local dot_fname='.bashrc'
+  local dot_fname=~/.bashrc
 
-  # Do not execute scripts if they have already been sourced this session.
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-bashrc() { .dot-reset-mtimes; eval-quiet source ~/.bashrc; }
+  .reload-bashrc() { 
+    unset _DOT_BASHRC_LOADED
+    eval-quiet source ~/.bashrc
+  }
 
   .tick-bashrc() { .tick -s '.bashrc' "$@"; }
   .tick-start-line .tick-bashrc $dot_fname
@@ -25,6 +28,7 @@ source ~/.sh_bootstrap
   # Local overrides might be in ~.zshenv; since Bash has no equivalent, read that file here too.
   .tick-and-source .tick-bashrc ~/.zshenv
 
+  # Source shell-agnostic dotfile.
   .tick-and-source .tick-bashrc ~/.sh_rc
 
   
@@ -42,8 +46,8 @@ source ~/.sh_bootstrap
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_BASHRC_LOADED=1
   .tick-end-line .tick-bashrc $dot_fname
 }
 .bashrc-wrapper && unset -f .bashrc-wrapper

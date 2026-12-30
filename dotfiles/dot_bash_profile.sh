@@ -9,21 +9,23 @@
 #     - interactive shells: $ENV file (set here to ~/.profile)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_BASH_PROFILE_LOADED )) && return 0
+
 source ~/.sh_bootstrap
 
 .bash-profile-wrapper() {
-  local dot_fname='.bash_profile'
-
-  .dot-ok-to-skip ~/$dot_fname && return 
+  local dot_fname=~/.bash_profile
 
   .reload-bash-profile() {
-    .dot-reset-mtimes
-    eval-quiet . ~/.bash_profile
+    unset _DOT_BASH_PROFILE_LOADED
+    eval-quiet source ~/.bash_profile
   }
 
   .tick-bash-profile() { .tick -s ".bash_profile" "$@"; }
   .tick-start-line .tick-bash-profile $dot_fname
 
+  # Source shell-agnostic dotfile.
   .tick-and-source .tick-bash-profile ~/.sh_profile
 
   # A non-interactive login shell requires the interactive environment setup.
@@ -49,7 +51,7 @@ source ~/.sh_bootstrap
   export BASH_ENV=~/.bashrc
 
   # Interactive shell scripts will read this file.
-  export ENV=~/.bash_profile
+  export ENV=$dot_fname
 
   # Exclude from tab completion
   FIGNORE='.DS_Store:Icon\r'
@@ -98,8 +100,8 @@ source ~/.sh_bootstrap
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_BASH_PROFILE_LOADED=1
   .tick-end-line .tick-bash-profile $dot_fname
 }
 .bash-profile-wrapper && unset -f .bash-profile-wrapper

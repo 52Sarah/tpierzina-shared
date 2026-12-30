@@ -19,13 +19,18 @@
 #   * non-interactive shells: $BASH_ENV (set here to ~/.bashrc)
 # See: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_SH_LOGIN_LOADED )) && return 0
+
+source ~/.sh_bootstrap
+
 .sh-login-wrapper() {
-  local dot_fname='.sh_login'
+  local dot_fname=~/.sh_login
 
-  # Do not execute scripts if they have already been sourced this session.
-  .dot-ok-to-skip ~/$dot_fname && return 
-
-  .reload-sh-login() { .dot-reset-mtimes; eval-quiet source ~/.sh_login; }
+  .reload-sh-login() { 
+    unset _DOT_SH_LOGIN_LOADED
+    eval-quiet source ~/.sh_login
+  }
 
   export _TICK_INDENT=
   .tick-sh-login() { .tick -s ".sh_login" "$@"; }
@@ -33,14 +38,14 @@
 
 
   #
-  ### Insert .*login specific setup here.
+  ### Insert shell-agnostic .*login specific setup here.
   #
+  .tick-sh-login "... nothing to initialize in $dot_fname"
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
-
+  
+  export _DOT_SH_LOGIN_LOADED=1
   .tick-end-line .tick-sh-login $dot_fname
-
 }
 .sh-login-wrapper && unset -f .sh-login-wrapper

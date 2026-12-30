@@ -7,21 +7,25 @@
 #   4. ~/.zlogin for login shells; should only include late-init items
 # See: https://zsh.sourceforge.io/Doc/Release/Files.html
 
+
+# Do not execute scripts if they have already been run this session.
+(( _DOT_ZPROFILE_LOADED )) && return 0
+
 source ~/.sh_bootstrap
 
 .zprofile-wrapper() {
-  local dot_fname='.zprofile'
-
-  .dot-ok-to-skip ~/$dot_fname && return 
+  local dot_fname=~/.zprofile
 
   .reload-zprofile() {
-    .dot-reset-mtimes
+    unset plugins
+    unset _DOT_ZPROFILE_LOADED
     eval-quiet source ~/.zprofile
   }
 
   .tick-zprofile() { .tick -s ".zprofile" "$@"; }
   .tick-start-line .tick-zprofile $dot_fname
 
+  # Source shell-agnostic dotfile.
   .tick-and-source .tick-zprofile ~/.sh_profile
 
 
@@ -67,8 +71,8 @@ source ~/.sh_bootstrap
 
 
   .dot-source-extra-files $dot_fname
-  .dot-store-mtime ~/$dot_fname
 
+  export _DOT_ZPROFILE_LOADED=1
   .tick-end-line .tick-zprofile $dot_fname
 }
 .zprofile-wrapper && unset -f .zprofile-wrapper

@@ -48,7 +48,10 @@
   fi
 
   # If delta is 10+ seconds, presume we've re-executed .tick in a new train of thought
-  local datetime_ms="$(datetime-plus-ms 3 '%D %T')" epoch_ms="$(datetime-epoch-ms)" delta=0
+  local datetime_ms epoch_ms delta
+  datetime_ms="$(datetime-plus-ms 3 '%D %T')"
+  epoch_ms="$(datetime-epoch-ms)" 
+  delta=0
   if ((_TICK_LAST_MS)); then
     delta=$((epoch_ms - _TICK_LAST_MS))
     ((delta >= 10000)) && delta=0
@@ -78,12 +81,12 @@
 .tick-start-line() {
   [[ -z "$2" ]] && echo-error "usage: .tick-start-line tick_fn dot_fname"
   local tick_fn=$1 dot_fname=$2
-  $tick_fn "[START-FILE] shell:[$(shell-name), $(shell-types)], \$PPID=$PPID, mtime=$(file-mtime ~/$dot_fname)"
+  $tick_fn "[START-FILE] shell:[$(shell-name), $(shell-types)], \$\$=$$, \$PPID=$PPID"
 }
 .tick-end-line() {
   [[ -z "$2" ]] && echo-error "usage: .tick-end-line tick_fn dot_fname"
   local tick_fn=$1 dot_fname=$2
-  $tick_fn "[END-FILE] $dot_fname"
+  $tick_fn "[END-FILE]"
 }
 #
 # Source the given file if it exists, logging before and after using the given .tick-* function.
@@ -115,6 +118,6 @@ datetime-epoch-ms() {
 .ticklog-less()  { touch ~/.tick.log; eval-quiet less $@ ~/.tick.log; }
 .ticklog-rm()    { eval-quiet rm -v $@ ~/.tick.log; }
 
-.tick -s ".tick" "loaded"
+.tick -s ".tick" "Loaded .tick"
 
 alias .reload-tick='eval-quiet . ~/.tick'

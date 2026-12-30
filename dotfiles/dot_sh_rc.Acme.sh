@@ -3,7 +3,16 @@
 # Acme is not a real former employer, but is commonly used to represent a company.
 # The Acme-specific dotfiles are meant as templates for future hooks.
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_SH_RC_ACME_LOADED )) && return 0
+
 .sh-rc-Acme-wrapper() {
+  local dot_fname=~/.sh_rc.Acme
+
+  .reload-sh-rc-Acme() {
+    unset _DOT_SH_RC_ACME_LOADED
+    eval-quiet source ~/.sh_rc.Acme
+  }
 
   #
   ### GCLOUD aliases

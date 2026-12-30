@@ -3,25 +3,32 @@
 # Acme is not a real former employer, but is commonly used to represent a company.
 # The Acme-specific dotfiles are meant as templates for future hooks.
 
+# Do not execute scripts if they have already been run this session.
+(( _DOT_BASHRC_ACME_LOADED )) && return 0
+
 .bashrc-Acme-wrapper() {
-  local dot_fname='.bashrc.Acme'
+  local dot_fname=~/.bashrc.Acme
 
-  # Do not execute scripts if they have already been sourced this session.
-  .dot-ok-to-skip ~/$dot_fname && return 
+  .reload-bashrc-Acme() {
+    unset _DOT_BASHRC_ACME_LOADED
+    eval-quiet source ~/.bashrc.Acme
+  }
 
-  .reload-bashrc-Acme() { .dot-reset-mtimes; eval-quiet source ~/.bashrc.Acme; }
+  .tick-start-line .tick-bashrc $dot_fname
 
-  .tick-bashrc-Acme() { .tick -s '.bashrc.Acme' "$@"; }
-  .tick-start-line .tick-bashrc-Acme $dot_fname
-
-  .tick-bashrc-Acme "\$0=$0 BASH_SOURCE=$BASH_SOURCE)"
+  # Source shell-agnostic dotfile.
+  .tick-and-source .tick-bashrc ~/.bashrc
 
 
-  # Insert initialization here.
-  .tick-bashrc-Acme "... nothing to initialize in ~/$dot_fname"
+  .tick-bashrc "\$0=$0 BASH_SOURCE=$BASH_SOURCE)"
 
-  .dot-store-mtime ~/$dot_fname
-  .tick-end-line .tick-bashrc-Acme $dot_fname
+
+  # Insert Acme-specific initialization here.
+  .tick-bashrc "... nothing to initialize in $dot_fname"
+
+
+  export _DOT_BASHRC_ACME_LOADED=1
+  .tick-end-line .tick-bashrc $dot_fname
 }
 .bashrc-Acme-wrapper && unset -f .bashrc-Acme-wrapper
 
