@@ -1,0 +1,215 @@
+tap "homebrew/core"
+tap "homebrew/services"
+# Codec library for encoding and decoding AV1 video streams
+brew "aom"
+# Get/set bluetooth power and discoverable state
+brew "blueutil"
+# Ultralightweight JSON parser in ANSI C
+brew "cjson"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# TIFF library and utilities
+brew "libtiff"
+# Color management engine supporting ICC profiles
+brew "little-cms2"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Pack, ship and run any application as a lightweight container
+brew "docker", link: false
+# Bash, Zsh and Fish completion for Docker
+brew "docker-completion"
+# Read, write, modify, and display EXIF data on the command-line
+brew "exif"
+# EXIF and IPTC metadata manipulation library and tools
+brew "exiv2"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Ogg Bitstream Library
+brew "libogg"
+# Free lossless audio codec
+brew "flac"
+# Minimalistic plugin API for video effects
+brew "frei0r"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Small git utilities
+brew "git-extras"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
+# Bash and Zsh completion for Gradle
+brew "gradle-completion"
+# Tools for manipulating HTML and XML files
+brew "html-xml-utils"
+# New file format for still image compression
+brew "jpeg-xl"
+# Bash completion for Launchctl
+brew "launchctl-completion"
+# Library for JPEG-2000 image manipulation
+brew "openjpeg"
+# Image processing and image analysis library
+brew "leptonica"
+# Multi-format archive and compression library
+brew "libarchive"
+# Implementation of the Unicode line- and word-breaking algorithms
+brew "libunibreak"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
+# Blu-Ray disc playback library for media players like VLC
+brew "libbluray"
+# Light HTTP/1.1 server library
+brew "libmicrohttpd"
+# X.Org: pthread-stubs.pc
+brew "libpthread-stubs"
+# Reliable Internet Stream Transport (RIST)
+brew "librist"
+# C library for files containing sampled sound
+brew "libsndfile"
+# NaCl networking and cryptography library
+brew "libsodium"
+# Transcode video stabilization plugin
+brew "libvidstab"
+# Bash completion for Maven
+brew "maven-completion"
+# Cryptographic & SSL/TLS library
+brew "mbedtls"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Bash completion for open
+brew "open-completion"
+# Development kit for the Java programming language
+brew "openjdk"
+# Development kit for the Java programming language
+brew "openjdk@21"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Package compiler and linker metadata toolkit
+brew "pkgconf", link: false
+# Python version management
+brew "pyenv"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Fastest and safest AV1 video encoder
+brew "rav1e"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Audio time stretcher tool and library
+brew "rubberband"
+# Compression/decompression library aiming for high speed
+brew "snappy"
+# Secure Reliable Transport
+brew "srt"
+# Cross-shell prompt for astronauts
+brew "starship"
+# OCR (Optical Character Recognition) engine
+brew "tesseract"
+# Open video compression format
+brew "theora"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
+# File synchronization tool
+brew "unison"
+# Download YouTube videos from the command-line
+brew "youtube-dl"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
+# High-performance, asynchronous messaging library
+brew "zeromq"
+# Scaling, colorspace conversion, and dithering library
+brew "zimg"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
+# Command-line interface for 1Password
+cask "1password-cli"
+# Application launcher and productivity software
+cask "alfred"
+# Compare files and folders
+cask "beyond-compare"
+# Web browser focusing on privacy
+cask "brave-browser"
+# Contacts manager
+cask "cardhop"
+cask "cheatsheet"
+# Customise menu item keyboard shortcuts
+cask "customshortcuts"
+# Disk space visualiser
+cask "daisydisk"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Calendar software
+cask "fantastical"
+# Hack patched with Nerd Fonts developer icons
+cask "font-hack-nerd-font"
+# Client for the Google Drive storage service
+cask "google-drive"
+# Native desktop AI assistant from Google
+cask "google-gemini"
+# Vector graphics editor
+cask "inkscape"
+# IDE for Java development - community edition
+cask "intellij-idea-ce"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Quick Look plug-in that renders source code with syntax highlighting
+cask "jpc-qlcolorcode"
+# Automation software
+cask "keyboard-maestro"
+# Access the menu from anywhere
+cask "menuwhere"
+# Open-source music notation software
+cask "musescore"
+cask "qlimagesize"
+# Quick Look generator for Markdown files
+cask "qlmarkdown"
+# Quick Look plugin for plaintext files without an extension
+cask "qlstephen"
+# Quick Look plugin for CSV files
+cask "quicklook-csv"
+cask "quicklook-json"
+# Thumbnails, static previews, cover art and metadata for video files
+cask "quicklook-video"
+# Move and resize windows using keyboard shortcuts or snap areas
+cask "rectangle"
+# Text editor for code, markup and prose
+cask "sublime-text"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin@25"
+# Binary releases of VS Code without MS branding/telemetry/licensing
+cask "vscodium"
+vscode "42crunch.vscode-openapi"
+vscode "alexcvzz.vscode-sqlite"
+vscode "amazonwebservices.aws-toolkit-vscode"
+vscode "christian-kohler.npm-intellisense"
+vscode "dbaeumer.vscode-eslint"
+vscode "eamodio.gitlens"
+vscode "ecmel.vscode-html-css"
+vscode "editorconfig.editorconfig"
+vscode "eg2.vscode-npm-script"
+vscode "golang.go"
+vscode "humao.rest-client"
+vscode "k--kato.intellij-idea-keybindings"
+vscode "mads-hartmann.bash-ide-vscode"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-kubernetes-tools.vscode-kubernetes-tools"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "mtxr.sqltools"
+vscode "rangav.vscode-thunder-client"
+vscode "redhat.java"
+vscode "redhat.vscode-yaml"
+vscode "vmware.vscode-spring-boot"
+vscode "vscjava.vscode-gradle"
+vscode "vscjava.vscode-java-dependency"
+vscode "vscjava.vscode-spring-initializr"
+npm "@bchatard/alfred-jetbrains"
+npm "alfred-coolors"
+npm "create-react-app"
+npm "yarn"
